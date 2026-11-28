@@ -26,7 +26,7 @@ var road = el("div", "road adv-road"); var svg = document.createElementNS("http:
     var w = el("div", "lv"); w.style.setProperty("--c", lv.color);
     w.innerHTML = '<a class="lv-card" style="text-decoration:none"><span class="badge"></span><img class="im-icon" src="assets/int-icons/' + lv.id.replace(/^adv-/, "") + '.png" alt="" aria-hidden="true" width="72" height="72" onerror="this.remove()"><h2></h2><div class="lv-meta"></div><div class="lv-bar"><i></i></div></a>';
     var c = w.querySelector(".lv-card"), live = (typeof isLive !== "function") || isLive(lv.id);
-    if (live) c.href = "level.html?l=" + lv.id; else { w.classList.add("soon"); c.setAttribute("aria-disabled", "true"); var stg = el("span", "soon-tag", "Coming soon"); c.insertBefore(stg, c.firstChild); }
+    c.href = "level.html?l=" + lv.id; if (!live) { w.classList.add("soon"); var stg = el("span", "soon-tag", "Coming soon"); c.insertBefore(stg, c.firstChild); }
     w.querySelector(".badge").textContent = "Advanced " + (i + 1);
     w.querySelector("h2").textContent = lv.title;
     w.querySelector(".lv-meta").textContent = !live ? "Coming soon" : L.length ? L.length + " lessons \u00B7 " + dn + " / " + L.length + " done" : "Lessons coming soon";

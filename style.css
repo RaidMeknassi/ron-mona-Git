@@ -1396,9 +1396,7 @@ a.cert-node-card.ct-tree:hover { box-shadow: 0 0 24px -6px #ef4444; transform: t
 .ms-pyr .ms-legend { margin-top: 14px; }
 /* Release switch: modules that are not released yet */
 .lv.soon { opacity: .5; filter: grayscale(.55); }
-.lv.soon .lv-card, .lv.soon .lv-card * { cursor: default; }
 .lv.soon .lv-card:hover { transform: none; filter: none; }
-.lv.soon:hover .flyout { display: none; }
 .soon-tag { display: inline-block; margin-right: 8px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,.18); color: #fff; border-radius: 999px; padding: 3px 10px; }
 .soon-box { max-width: 520px; margin: 30px auto; text-align: center; padding: 30px 24px; border: 1px dashed rgba(255,255,255,.25); border-radius: 18px; background: rgba(255,255,255,.04); }
 .soon-box .soon-ico { font-size: 42px; display: block; }
@@ -1435,3 +1433,10 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 .cx-vendors span { width: 100%; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cx-vendors a { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; color: #fff; border: 1px solid color-mix(in srgb, var(--vc) 60%, transparent); background: color-mix(in srgb, var(--vc) 16%, transparent); }
 .cx-vendors a:hover { background: color-mix(in srgb, var(--vc) 30%, transparent); }
+/* modules not released yet: can be opened to preview the lessons, but stay grey */
+.lv.soon .lv-card, .lv.soon .lv-card * { cursor: pointer; }
+.lv.soon .fl-item.is-soon { opacity: .55; cursor: default; }
+.lv-soon-list a.lc { opacity: .5; filter: grayscale(.6); }
+.lv-soon-list a.lc .lc-check, a.lc.is-soon .lc-check { display: none; }
+.soon-banner { display: flex; flex-direction: column; gap: 4px; max-width: 760px; margin: 10px auto 16px; padding: 14px 18px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.28); background: rgba(255,255,255,.05); text-align: center; }
+.soon-banner span { color: var(--muted, #b6bad0); font-size: 14px; }

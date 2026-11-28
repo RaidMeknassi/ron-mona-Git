@@ -84,11 +84,11 @@
     if (cn) lv.insertBefore(cn, lv.querySelector(".flyout"));
 
     var card = lv.querySelector(".lv-card");
-    if (live) card.addEventListener("click", function (e) {
+    card.addEventListener("click", function (e) {
       e.stopPropagation();
       location.href = "level.html?l=" + info.id;
     });
-    else { lv.querySelector(".flyout").remove(); card.removeAttribute("aria-haspopup"); card.setAttribute("aria-disabled", "true"); var stg = document.createElement("span"); stg.className = "soon-tag"; stg.textContent = "Coming soon"; card.insertBefore(stg, card.firstChild); card.addEventListener("click", function (e) { e.stopPropagation(); }); }
+    if (!live) { var stg = document.createElement("span"); stg.className = "soon-tag"; stg.textContent = "Coming soon"; card.insertBefore(stg, card.firstChild); }
 
     var en = {
       info: info, lv: lv, card: card, sugg: lv,   /* lines leave from under the last box (languages, tools, certificates) */
@@ -100,9 +100,9 @@
     entries.push(en);
 
     var list = lv.querySelector(".fl-list");
-    if (live) info.lessons.forEach(function (row) {
+    info.lessons.forEach(function (row) {
       var n = row[0];
-      total++;
+      if (live) total++;
       var b = document.createElement("button");
       b.type = "button"; b.className = "fl-item";
       b.innerHTML = '<span class="ico"></span><span class="fl-num"></span><span class="fl-title"></span>';
@@ -112,10 +112,11 @@
       ic.innerHTML = '<img src="assets/lesson-icons/' + n + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
       b.addEventListener("click", function (e) {
         e.stopPropagation();
-        location.href = "lesson.html?n=" + encodeURIComponent(n);
+        if (live) location.href = "lesson.html?n=" + encodeURIComponent(n);
       });
+      if (!live) b.classList.add("is-soon");
       list.appendChild(b);
-      en.items.push({ el: b, n: n });
+      if (live) en.items.push({ el: b, n: n });
     });
     return en;
   }

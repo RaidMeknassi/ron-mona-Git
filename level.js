@@ -15,13 +15,7 @@
   document.title = lv.name + " · " + lv.title + " · 10-Minute IT Roadmap";
   document.body.style.setProperty("--c", lv.color);
   $("lv-badge").textContent = lv.name; $("lv-title").textContent = lv.title;
-  if (typeof isLive === "function" && !isLive(lv.id)) {   // module not released yet
-    var soonHome = /^adv-/.test(lv.id) ? ["advanced.html", "\u2190 Back to Advanced"] : /^im\d+$/.test(lv.id) ? ["intermediate.html", "\u2190 Back to Intermediate"] : ["index.html#map", "\u2190 Back to the road map"];
-    $("lv-meta").textContent = "Coming soon"; $("lv-bar").style.display = "none"; $("lv-nav").style.display = "none";
-    $("level-list").appendChild(comingSoonBox(soonHome[0], soonHome[1]));
-    var yy = $("year"); if (yy) yy.textContent = new Date().getFullYear();
-    return;
-  }
+  var soonLv = typeof isLive === "function" && !isLive(lv.id);   // module not released yet: lessons are shown greyed and locked
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function tag(t, cls) { return el("span", "tg " + cls, t); }
   var list = $("level-list");
@@ -108,6 +102,12 @@
     });
     $("lv-meta").textContent = lv.lessons.length + " lessons · " + c + " / " + lv.lessons.length + " done";
     document.querySelector("#lv-bar i").style.width = (c / lv.lessons.length * 100) + "%";
+    if (soonLv) {
+      $("lv-meta").textContent = "\uD83D\uDEA7 Coming soon \u00B7 " + lv.lessons.length + " lessons"; $("lv-bar").style.display = "none";
+      list.classList.add("lv-soon-list"); list.querySelectorAll("a.lc").forEach(function (x) { markSoon(x); });
+      var bn = el("div", "soon-banner"); bn.innerHTML = "<b>\uD83D\uDEA7 Coming soon</b><span>This module is still being recorded. Here is a preview of its lessons. They will open as soon as they are ready.</span>";
+      list.parentNode.insertBefore(bn, list);
+    }
 
     var tbx = levelToolsBox(lv.id);
     if (tbx) { var th = el("h3", "cert-rec-title", (/^(im\d+|adv-)/.test(lv.id) ? "\uD83D\uDEE0 Recommended tools to learn" : "\uD83D\uDEE0 Tools for this level")); var wrap = el("div", "lv-toolsbox"); wrap.appendChild(th); wrap.appendChild(tbx); list.parentNode.insertBefore(wrap, list.nextSibling); }
