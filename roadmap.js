@@ -452,6 +452,13 @@ const VIDEOS = {
   "itil.e.5": "5HOj_MvRHzE", // ITIL 2.E5
   "itil.e.6": "83rxotT4Dh8", // ITIL 2.E6
   "itil.e.8": "7OW-fBQW350", // ITIL 2.E8
+  "im10.1": "JChJe3Ocaq4", // Understanding Virtualization
+  "im10.2": "5WqriDsFiqQ", // Virtual Machines and Hypervisors
+  "im10.3": "mzGoOMPi2Yc", // VirtualBox, VMware and Hyper-V
+  "im10.4": "QNb8mcNauL8", // Virtual Networks and Virtual Storage
+  "im10.5": "0kDzvdvxbs8", // Understanding Containers
+  "im10.6": "oIAcQoQPYaE", // Docker Fundamentals
+  "im10.7": "FuVRCZsIbPU", // Containers vs Virtual Machines
   "im8.1": "AqCOvcC05Zg", // How the Web Works
   "im8.2": "XyYoTcyDv9Y", // HTML Fundamentals
   "im8.3": "4-nRU3UecGE", // CSS Fundamentals
