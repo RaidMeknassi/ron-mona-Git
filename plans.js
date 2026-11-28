@@ -29,7 +29,7 @@
         '<p class="pl-soon" id="donate-soon" hidden>The donation link is coming soon. Thank you for wanting to help!</p>' +
       '</article>' +
     '</div>';
-  var DONATE_URL = "";   // put your donation link here (Buy Me a Coffee, Ko-fi, PayPal...)
+  var DONATE_URL = "https://ko-fi.com/10minitroadmap";   // put your donation link here (Buy Me a Coffee, Ko-fi, PayPal...)
   var b = document.getElementById("subscribe-btn");
   if (b) { if (DONATE_URL) { b.href = DONATE_URL; b.target = "_blank"; b.rel = "noopener"; } else b.addEventListener("click", function (e) { e.preventDefault(); var n = document.getElementById("donate-soon"); if (n) n.hidden = false; }); }
 })();
