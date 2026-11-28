@@ -23,7 +23,7 @@
         '<h3>BUY US A COFFEE ☕</h3><div class="pl-line"></div>' +
         '<p class="pl-title">Did our lessons help you?</p>' +
         '<p class="pl-msg">If you learned something here, or we were part of the reason you got your first IT job, please consider a small donation.</p>' +
-        '<p class="pl-msg">We are a small team working on a personal budget. Our only income is YouTube, and your support helps us keep every lesson free for everyone.</p>' +
+        '<p class="pl-msg">We are a small team working on a personal budget. We hope to earn from YouTube in the future, but for now your support is what helps us keep every lesson free for everyone.</p>' +
         '<p class="pl-msg"><b>Any amount helps. Thank you! 🙏</b></p>' +
         '<a class="pl-btn pl-btn-main" href="#" id="subscribe-btn">☕ DONATE</a>' +
         '<p class="pl-soon" id="donate-soon" hidden>The donation link is coming soon. Thank you for wanting to help!</p>' +
