@@ -509,6 +509,15 @@ const VIDEOS = {
   "im5.5": "OFYuM76K4lY", // Kerberos Authentication Explained
   "im5.6": "jybyokJXAaQ", // LDAP Explained
   "im5.7": "3GAMUVEyujs", // Active Directory Administration
+  "im11.1": "nLmnMxs4xUI", // Understanding Cloud Computing
+  "im11.2": "6vno8x79S4Y", // IaaS, PaaS and SaaS
+  "im11.3": "9BUXK499URI", // Public, Private and Hybrid Cloud
+  "im11.4": "SQui9I5QJng", // Cloud Infrastructure and Virtual Networks
+  "im11.5": "Njvvz0jydEs", // Cloud Storage and Compute
+  "im11.6": "2TT0b45vh7s", // Microsoft Azure Fundamentals
+  "im11.7": "WOzdCqd2KM4", // AWS Fundamentals
+  "im11.9": "THPNHitegdQ", // Google Cloud Platform (GCP) Fundamentals
+  "im11.8": "khysMiInPLY", // Cloud Security and Identity Basics
   "im4.13": "HXJjk7_T0qk", // IP Addressing
   "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
   "im4.3": "W-da6yjDtkI", // What is Subnetting?
