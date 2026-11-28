@@ -323,6 +323,7 @@ const PATH_CERTS = [
 const VIDEOS = {
   "0.2": "oOPpmy0bbOg", // What Is IT?
   "0.3": "fwtvIdJAo8w", // Careers in IT
+  "0.4": "Cxleu_NBkkM", // How to Learn IT | A Beginner's Guide to Learning Technology
   "1":   "vAC-H0WmxtM", // What Is a Computer?
   "2":   "INuCWyL0C40", // What Is Hardware?
   "3":   "r6trL01su2w", // What Is Software?
