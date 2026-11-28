@@ -1404,7 +1404,7 @@ a.cert-node-card.ct-tree:hover { box-shadow: 0 0 24px -6px #ef4444; transform: t
 .soon-box p { color: var(--muted, #b6bad0); }
 .soon-back { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--c, #fb923c); }
 /* dark page base: no white flash when the phone over-scrolls at the top or bottom */
-html { background-color: #070812; }
+:root { color-scheme: dark; }   /* dark browser canvas (no white over-scroll) without covering the background mesh */
 /* match quiz: the answer column looks different from the items */
 .m-head { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .m-head-r { color: var(--qc); }
