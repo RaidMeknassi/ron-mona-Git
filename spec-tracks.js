@@ -8,7 +8,7 @@ var SPEC_TREE = {
   sp2: { title: "Systems Engineering Learning Roadmap", sub: "From managing one server to running a company's whole infrastructure. Start with the foundations, then pick the career that fits you.",
     base: [["Windows Administration", "level.html?l=im2", "Intermediate Module 2"], ["Linux Administration", "level.html?l=im3", "Intermediate Module 3"]], note: "Systems Engineering Career Skills" },
   sp3: { title: "Cloud Computing Learning Roadmap", sub: "Learn one cloud well first. The ideas are the same in Azure, AWS and Google Cloud, only the names change.",
-    base: [["Networking and Linux Basics", "intermediate.html", "Intermediate Modules 1 and 3"], ["Cloud Computing Fundamentals", "level.html?l=im11", "Intermediate Module 8"]], note: "Cloud Career Skills" },
+    base: [["Networking and Linux Basics", "intermediate.html", "Intermediate Modules 1 and 3", ["im4", "im3"]], ["Cloud Computing Fundamentals", "level.html?l=im11", "Intermediate Module 8"]], note: "Cloud Career Skills" },
   sp4: { title: "DevOps and Automation Learning Roadmap", sub: "DevOps joins development and operations: build, test, release and run software automatically and reliably.",
     base: [["Linux Administration", "level.html?l=im3", "Intermediate Module 3"], ["Virtualization and Containers", "level.html?l=im10", "Intermediate Module 6"]], note: "DevOps Career Skills" },
   sp5: { title: "Software Development Learning Roadmap", sub: "Learn to build software: start with one language and the web basics, then choose what you want to build.",
