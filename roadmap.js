@@ -172,6 +172,7 @@ const INTERMEDIATE_LEVELS = [
       ["im9.1","Security Principles and CIA Triad"],["im9.2","Authentication and Access Control"],
       ["im9.3","Encryption and Hashing"],["im9.4","Firewalls and Endpoint Security"],
       ["im9.5","Vulnerabilities and Vulnerability Assessment"],["im9.6","Security Monitoring and Logging"],
+      ["im9.9","Incident Response Basics"],
       ["im9.lab","Lab: Secure a Computer and Investigate an Alert"]
     ]},
 ];
@@ -518,6 +519,13 @@ const VIDEOS = {
   "im11.7": "WOzdCqd2KM4", // AWS Fundamentals
   "im11.9": "THPNHitegdQ", // Google Cloud Platform (GCP) Fundamentals
   "im11.8": "khysMiInPLY", // Cloud Security and Identity Basics
+  "im9.1": "j2G1iSzFhU0", // Security Principles and the CIA Triad
+  "im9.2": "LRub3oWAduc", // Authentication and Access Control
+  "im9.3": "9EF0JsRQ-sk", // Encryption and Hashing
+  "im9.4": "skAUuoiumAE", // Firewalls and Endpoint Security
+  "im9.5": "q8nihg0AHnA", // Vulnerabilities and Vulnerability Assessment
+  "im9.6": "DD64VwOOXt8", // Security Monitoring and Logging
+  "im9.9": "48BcbX__nlc", // Incident Response for Beginners
   "im4.13": "HXJjk7_T0qk", // IP Addressing
   "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
   "im4.3": "W-da6yjDtkI", // What is Subnetting?
