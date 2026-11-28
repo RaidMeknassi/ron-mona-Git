@@ -502,6 +502,13 @@ const VIDEOS = {
   "im4.14": "hy5FD9k1Hd8", // MAC Addresses Explained
   "im1.1": "0VVAza-8CUY", // Understanding the Kernel
   "im4.12": "qOhK8otyr2Q", // The OSI Model — A Deeper Look at the 7 Layers
+  "im5.1": "Y0ibns8gOhU", // What is Active Directory? AD DS
+  "im5.2": "eu9-6Jc51t4", // Active Directory Domains, Trees & Forests
+  "im5.3": "t7g9Sn3lFCA", // Active Directory Users, Groups & OUs
+  "im5.4": "5Ka1UxF1Hi4", // Group Policy Explained
+  "im5.5": "OFYuM76K4lY", // Kerberos Authentication Explained
+  "im5.6": "jybyokJXAaQ", // LDAP Explained
+  "im5.7": "3GAMUVEyujs", // Active Directory Administration
   "im4.13": "HXJjk7_T0qk", // IP Addressing
   "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
   "im4.3": "W-da6yjDtkI", // What is Subnetting?

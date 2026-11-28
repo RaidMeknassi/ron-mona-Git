@@ -10,7 +10,7 @@ var RELEASE = {
   "im4":  "live",   // Networking
   "im2":  "live",   // Windows Administration
   "im3":  "live",   // Linux Administration
-  "im5":  "soon",   // Active Directory
+  "im5":  "live",   // Active Directory
   "im8":  "live",   // Web Fundamentals
   "im10": "live",   // Virtualization and Containers
   "im7":  "soon",   // Database Fundamentals
