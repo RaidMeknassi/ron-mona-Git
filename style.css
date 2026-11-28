@@ -1440,3 +1440,14 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 .lv-soon-list a.lc .lc-check, a.lc.is-soon .lc-check { display: none; }
 .soon-banner { display: flex; flex-direction: column; gap: 4px; max-width: 760px; margin: 10px auto 16px; padding: 14px 18px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.28); background: rgba(255,255,255,.05); text-align: center; }
 .soon-banner span { color: var(--muted, #b6bad0); font-size: 14px; }
+/* home page notice (top right) */
+.site-notice { position: fixed; top: 96px; right: 18px; z-index: 60; width: 300px; padding: 16px 18px 14px; border-radius: 16px; background: rgba(14,16,30,.94); border: 1px solid rgba(255,255,255,.12); border-left: 4px solid #a78bfa; box-shadow: 0 18px 40px -12px rgba(0,0,0,.7), 0 0 30px -14px #a78bfa; color: #e7e9f5; font-size: 13.5px; line-height: 1.45; backdrop-filter: blur(8px); opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s; }
+.site-notice.sn-in { opacity: 1; transform: none; }
+.site-notice.sn-hide { opacity: 0; transform: translateY(-8px); }
+.site-notice b { display: block; font-size: 15px; margin-bottom: 6px; padding-right: 22px; }
+.site-notice p { margin: 0 0 6px; color: #c4c7da; }
+.site-notice p:last-child { margin-bottom: 0; }
+.site-notice .sn-link { color: #c4b5fd; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sn-x { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.sn-x:hover { background: rgba(255,255,255,.18); }
+@media (max-width: 720px) { .site-notice { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; } }
