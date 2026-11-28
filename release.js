@@ -7,7 +7,7 @@
    To release a module, change its word from "soon" to "live". Anything not listed here is live. */
 var RELEASE = {
   /* Intermediate modules */
-  "im4":  "soon",   // Networking
+  "im4":  "live",   // Networking
   "im2":  "live",   // Windows Administration
   "im3":  "live",   // Linux Administration
   "im5":  "soon",   // Active Directory

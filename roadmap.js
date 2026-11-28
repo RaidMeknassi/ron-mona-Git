@@ -503,6 +503,17 @@ const VIDEOS = {
   "im1.1": "0VVAza-8CUY", // Understanding the Kernel
   "im4.12": "qOhK8otyr2Q", // The OSI Model — A Deeper Look at the 7 Layers
   "im4.13": "HXJjk7_T0qk", // IP Addressing
+  "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
+  "im4.3": "W-da6yjDtkI", // What is Subnetting?
+  "im4.4": "whFqM6YS9BQ", // What is ARP?
+  "im4.6": "0F576vFtWYc", // What is DHCP?
+  "im4.5": "78cRI8OC_4w", // What is DNS?
+  "im4.7": "AyKJAzFls38", // What are TCP and UDP?
+  "im4.8": "Gy7_qht2I2c", // What is a Port?
+  "im4.24": "wHJvocTaAIA", // What is Routing?
+  "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
+  "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
+  "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
   "im3.14": "xM5UZDypWmA", // Linux Explained for Beginners
   "im3.13": "5paBuSF4d7I", // Your First Steps in Linux
   "im3.12": "gfmTXPaEIhI", // Linux Folders Made Simple
