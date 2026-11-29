@@ -1466,3 +1466,7 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 .is-soon.soon-open, .is-soon.soon-open * { cursor: pointer !important; }
 .is-soon.soon-open:hover { opacity: .7; }
 .tp-panel.lv-soon-list .exam-sec { opacity: .6; }
+/* vendor roadmap pages: official logo on a light card */
+.vendor-logo-hero { background: #fff; box-shadow: 0 20px 50px -24px #0ea5e9; align-items: center; }
+.vendor-logo-hero img { width: min(240px, 60%); height: auto; display: block; margin: 4px auto 0; }
+.vendor-logo-hero span { color: #0b5c86; font-weight: 700; }
