@@ -252,7 +252,7 @@ const SPEC_LESSONS = {
   "Operating System Internals": { path: "Systems Engineering", tag: "OS", lessons: [
     ["im1.1", "Understanding the Kernel"], ["im1.2", "Understanding Processes"], ["im1.3", "Understanding Threads"],
     ["im1.4", "Memory Management"], ["im1.5", "CPU Scheduling"], ["im1.6", "File Systems and Storage Management"],
-    ["im1.8", "User Mode vs Kernel Mode"], ["im1.7", "System Calls"]
+    ["im1.8", "User Mode vs Kernel Mode"], ["im1.7", "System Calls"], ["im1.9", "BIOS, UEFI and Firmware Settings"]
   ]},
   "Switching Technologies": { path: "Network Engineering", tag: "SW", lessons: [
     ["nw.sw.1", "How Ethernet Switching Works"], ["nw.sw.2", "VLAN Configuration and Management"], ["nw.sw.3", "Trunking and 802.1Q"], ["nw.sw.4", "Spanning Tree Protocol (STP)"], ["nw.sw.5", "Link Aggregation"], ["nw.sw.6", "VLAN Troubleshooting"]
@@ -532,6 +532,14 @@ const VIDEOS = {
   "im7.7": "sTXNhhfqRGc", // Database Relationships
   "im7.4": "wm9qmYsMjxA", // SQL Fundamentals
   "im7.8": "MEqBCsecnQg", // Database Backup & Recovery
+  "im1.2": "67BngL6bF1U", // Understanding Processes (Deep Operating System)
+  "im1.3": "4CbXYvWZFXg", // Understanding Threads (Deep Operating System)
+  "im1.4": "0RwGa7Iryqg", // Memory Management (Deep Operating System)
+  "im1.5": "EqtRu5Pvp7U", // CPU Scheduling (Deep Operating System)
+  "im1.6": "A88yEOisHw8", // File Systems and Storage Management (Deep Operating System)
+  "im1.8": "vqpmnwh_0L4", // User Mode vs Kernel Mode (Deep Operating System)
+  "im1.7": "EFoI2HoHVJg", // System Calls (Deep Operating System)
+  "im1.9": "CmmK5IUtgV0", // BIOS, UEFI and Firmware Settings (Deep Operating System)
   "im4.13": "HXJjk7_T0qk", // IP Addressing
   "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
   "im4.3": "W-da6yjDtkI", // What is Subnetting?
