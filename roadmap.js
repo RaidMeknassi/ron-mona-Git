@@ -252,7 +252,7 @@ const SPEC_LESSONS = {
   "Operating System Internals": { path: "Systems Engineering", tag: "OS", lessons: [
     ["im1.1", "Understanding the Kernel"], ["im1.2", "Understanding Processes"], ["im1.3", "Understanding Threads"],
     ["im1.4", "Memory Management"], ["im1.5", "CPU Scheduling"], ["im1.6", "File Systems and Storage Management"],
-    ["im1.7", "System Calls"], ["im1.8", "User Mode vs Kernel Mode"]
+    ["im1.8", "User Mode vs Kernel Mode"], ["im1.7", "System Calls"]
   ]},
   "Switching Technologies": { path: "Network Engineering", tag: "SW", lessons: [
     ["nw.sw.1", "How Ethernet Switching Works"], ["nw.sw.2", "VLAN Configuration and Management"], ["nw.sw.3", "Trunking and 802.1Q"], ["nw.sw.4", "Spanning Tree Protocol (STP)"], ["nw.sw.5", "Link Aggregation"], ["nw.sw.6", "VLAN Troubleshooting"]
@@ -696,7 +696,7 @@ const TRACKS = {
 const ADV_NEW = {"im2": {"tag": "AWN", "lessons": [[1, "Windows Server Roles and Features"], [2, "DNS and DHCP on Windows Server"], [3, "Advanced PowerShell Scripting"], [4, "PowerShell Remoting and Automation"], [5, "Windows Performance Monitoring"], [6, "Windows Security Hardening"], [7, "Windows Server Backup and Recovery"], [8, "Troubleshooting Windows Boot and Startup Problems"]]}, "im5": {"tag": "AAD", "lessons": [[1, "Active Directory Sites and Replication"], [2, "FSMO Roles"], [3, "Advanced Group Policy Design and Troubleshooting"], [4, "Kerberos in Depth"], [5, "Active Directory Security and Tiered Administration"], [6, "Hybrid Identity with Microsoft Entra ID Connect"], [7, "Active Directory Backup and Disaster Recovery"]]}, "im8": {"tag": "AWB", "lessons": [[1, "TLS and Certificates in Depth"], [2, "Nginx and Apache Configuration"], [3, "Reverse Proxies and Load Balancers"], [4, "Caching and CDNs"], [5, "Web Application Security and the OWASP Top 10"], [6, "HTTP/2 and HTTP/3"], [7, "Web Performance and Troubleshooting"]]}, "im10": {"tag": "AVC", "lessons": [[1, "VMware vSphere and Hyper-V Administration"], [2, "Live Migration and High Availability for Virtual Machines"], [3, "Docker Images and Dockerfiles"], [4, "Docker Networking and Volumes"], [5, "Docker Compose"], [6, "Kubernetes Fundamentals"], [7, "Container Security"]]}, "im7": {"tag": "ADB", "lessons": [[1, "Advanced SQL: Joins, Subqueries and Window Functions"], [2, "Indexes and Query Optimization"], [3, "Transactions, ACID and Locking"], [4, "Database Replication and High Availability"], [5, "Database Security and Auditing"], [6, "NoSQL Databases in Practice"], [7, "Backup Strategies and Point-in-Time Recovery"]]}, "im11": {"tag": "ACL", "lessons": [[1, "Cloud Identity and Access Management"], [2, "Infrastructure as Code with Terraform"], [3, "Cloud Monitoring and Logging"], [4, "Cloud High Availability and Disaster Recovery"], [5, "Serverless Computing"], [6, "Containers in the Cloud"], [7, "Cloud Cost Management (FinOps)"], [8, "Cloud Security Posture Management"]]}};
 const ADV_FROM_SPEC = {
   im4: ["Switching Technologies", "Routing Technologies", "Network Security", "Troubleshooting and Monitoring", "High Availability"],
-  im3: ["Linux Server", "Operating System Internals"],
+  im3: ["Linux Server"],
   im9: ["SIEM and Incident Response"]
 };
 const ADV_SEC_NAME = { "Switching Technologies": "Advanced Switching", "Routing Technologies": "Advanced Routing", "Troubleshooting and Monitoring": "Troubleshooting" };
@@ -711,3 +711,11 @@ const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   var t = ADV_TITLE[lv.id] || lv.title.replace(/^Intermediate /, "");
   return { id: "adv-" + lv.id, name: "Advanced Module " + (INTERMEDIATE_LEVELS.indexOf(lv) + 1), title: t, color: lv.color, desc: "Go deeper in " + t + ".", lessons: rows, sections: sections.length > 1 ? sections : [] };
 });
+/* Advanced Module 2: Operating System Internals (between Networking and the Windows / Linux split).
+   Same lessons as the "Operating System Internals" path of the Systems Engineering specialization, so progress is shared. */
+(function () {
+  var S = SPEC_LESSONS["Operating System Internals"]; if (!S) return;
+  ADVANCED_LEVELS.splice(1, 0, { id: "adv-im1", title: "Operating System Internals", color: "#2dd4bf",
+    desc: "How an operating system works inside: the kernel, processes, threads, memory, scheduling and system calls.", lessons: S.lessons, sections: [] });
+  ADVANCED_LEVELS.forEach(function (l, i) { l.name = "Advanced Module " + (i + 1); });
+})();
