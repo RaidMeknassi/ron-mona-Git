@@ -67,8 +67,10 @@ var COMPTIA_REC = {
   /* Cybersecurity specialization: certificates for each career */
   "spec-analyst": ["cysa", "sc900"], "spec-pentester": ["pentest"], "spec-engineer": ["secot"], "spec-ai": ["secai"], "adv-im7": ["data", "dataai"], "adv-im11": ["cloudnetx", "awssaa"]
 };
+var CISCO_BADGES = ["ccna", "ccstnet", "ccnacyber", "ccnaauto", "ccstsec", "ccstit"];   /* official badge images in assets/cisco */
 function comptiaBadge(id, size) {
   var x = COMPTIA[id] && COMPTIA[id][4];
+  if (x && x.vendor === "Cisco" && CISCO_BADGES.indexOf(id) >= 0) return '<img class="ct-badge cs-badge-img" src="assets/cisco/' + id + '.png" alt="" width="' + size + '" height="' + size + '">';
   if (x) return '<span class="ct-badge ct-vbadge" style="--vb:' + x.color + ';width:' + size + 'px;height:' + size + 'px"><small>' + x.vendor + '</small><b>' + COMPTIA[id][0] + '</b></span>';
   return '<img class="cr-badge" src="assets/comptia/' + id + '.png" alt="" width="' + size + '" height="' + size + '">'; }
 /* card(s) shown under a level / module on the trees */

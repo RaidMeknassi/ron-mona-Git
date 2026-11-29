@@ -25,7 +25,8 @@
   ];
   var VALID = { Entry: "Valid 5 years if earned from 15 July 2025 (earlier CCSTs are valid for life). Renew by passing any Cisco exam.", Associate: "Valid 3 years. Renew with Cisco continuing education credits or by passing an exam.", Professional: "Valid 3 years. Renew with Cisco continuing education credits or by passing an exam.", Expert: "Valid 3 years. Renew with continuing education credits or exams." };
   var root = document.getElementById("cs-levels"), detail = document.getElementById("cr-detail"), chips = {};
-  function badge(id) { var c = C[id]; return '<span class="ct-badge ct-vbadge" style="--vb:#0ea5e9;width:56px;height:56px"><small>Cisco</small><b>' + c[0].replace(/^CCST |^CCNA |^CCNP /, function (m) { return m; }).split(" ")[0] + '</b></span>'; }
+  function badge(id) { return '<img class="ct-badge cs-badge-img" src="assets/cisco/' + id + '.png" alt="" width="56" height="56">'; }
+  function badgeOld(id) { var c = C[id]; return '<span class="ct-badge ct-vbadge" style="--vb:#0ea5e9;width:56px;height:56px"><small>Cisco</small><b>' + c[0].replace(/^CCST |^CCNA |^CCNP /, function (m) { return m; }).split(" ")[0] + '</b></span>'; }
   function show(id, scroll) {
     var c = C[id]; if (!c) return;
     Object.keys(chips).forEach(function (k) { chips[k].classList.toggle("on", k === id); });

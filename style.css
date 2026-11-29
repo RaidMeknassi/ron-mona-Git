@@ -1470,3 +1470,8 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 .vendor-logo-hero { background: #fff; box-shadow: 0 20px 50px -24px #0ea5e9; align-items: center; }
 .vendor-logo-hero img { width: min(240px, 60%); height: auto; display: block; margin: 4px auto 0; }
 .vendor-logo-hero span { color: #0b5c86; font-weight: 700; }
+/* official Cisco badge images (white background): rounded white tile */
+.cs-badge-img { display: block; object-fit: contain; background: #fff; border-radius: 12px; padding: 0; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+img[src*="assets/cisco/"].cx-img-tool { width: 116px; height: 116px; background: #fff; border-radius: 16px; object-fit: contain; }
+.cr-detail .cs-badge-img { width: 72px; height: 72px; flex: none; }
+.cr-tile .cs-badge-img { width: 76px; height: 76px; }

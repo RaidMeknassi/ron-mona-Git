@@ -63,7 +63,7 @@
    ["Google Professional Cloud Architect", "Google", "PCA", "a", ["Cloud Computing"]], ["Google Professional Cloud Security Engineer", "Google", "PCSE", "a", ["Cybersecurity", "Cloud Computing"]], ["Google Professional Data Engineer", "Google", "PDE", "a", ["Data and Artificial Intelligence"]]].forEach(function (x) { C.push([x[0], x[1], x[2], [x[3]], x[4]]); });
   C.forEach(function (c) { if (c[5]) return; if (c[1] === "AWS") c[5] = "aws.html#" + c[2].toLowerCase(); if (c[1] === "Google" && /Cloud|Professional/.test(c[0]) && !/Certificate/.test(c[0])) c[5] = "gcloud.html#" + c[2].toLowerCase(); });
   var CS_ID = { "Cisco CCNA": "ccna", "Cisco CCNP Enterprise": "ccnpent", "Cisco CCNP Security": "ccnpsec", "Cisco CCST Networking": "ccstnet", "Cisco CCNA Cybersecurity": "ccnacyber", "Cisco CCNA Automation": "ccnaauto", "Cisco CCNP Cybersecurity": "ccnpcyber" };
-  C.forEach(function (c) { if (CS_ID[c[0]]) c[5] = c[5] || "cisco.html#" + CS_ID[c[0]]; });
+  C.forEach(function (c) { if (CS_ID[c[0]]) { c[5] = c[5] || "cisco.html#" + CS_ID[c[0]]; c[8] = "assets/cisco/" + CS_ID[c[0]] + ".png"; } });
   var CT_ID = { "Tech+": "tech", "A+": "a", "N+": "network", "SEC+": "security", "LNX+": "linux", "CySA+": "cysa", "PT+": "pentest", "Server+": "server", "Cloud+": "cloud", "Project+": "project",
     "DataSys+": "datasys", "Data+": "data", "DataAI": "dataai", "SecAI+": "secai", "SecOT+": "secot", "SecurityX": "securityx", "CloudNetX": "cloudnetx" };
   C.forEach(function (c) { var id = c[1] === "CompTIA" && CT_ID[c[2]]; if (id) { c[5] = c[5] || "comptia.html#" + id; c[8] = "assets/comptia/" + id + ".png"; } });
