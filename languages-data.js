@@ -31,7 +31,7 @@ const LANGS = [
              ["Batch File Basics", "Variables and Parameters", "IF, FOR and GOTO", "Calling Programs and Error Levels", "Useful Admin Commands (net, sc, tasklist)"],
              ["Automating Support Tasks with Batch", "Logging and Output Handling", "Scheduled Batch Jobs", "Batch vs PowerShell: When to Switch", "Troubleshooting Batch Scripts"]] },
   { id: "python", name: "Python", abbr: "Py", color: "#3776ab", group: "scripting", desc: "An easy, powerful language used for automation, networking, security, data and AI.",
-    levels: [[["im6.1", "Introduction to Programming"], "What Is Python and Why Learn It?", "Installing Python and Your First Script", ["im6.2", "Variables, Data Types and Operators"], ["im6.3", "Conditions and Loops"],
+    levels: [[["im6.1", "Introduction to Programming"], "What Is Python, Why Learn It, and Your First Script", ["im6.2", "Variables, Data Types and Operators"], ["im6.3", "Conditions and Loops"],
               ["im6.4", "Functions and Modules"], ["im6.5", "Lists, Dictionaries and Data Structures"], ["im6.6", "Working with Files"], ["im6.8", "Error Handling"], ["im6.9", "Python Automation and Practical Scripts"]],
              ["Sets, Tuples and Comprehensions", "CSV and Excel Files", "pip and Virtual Environments", "Regular Expressions in Python", "Working with APIs and JSON"],
              ["Advanced IT Automation Projects", "Python for Networking", "Python for Security and Log Analysis", "Object-Oriented Python", "Testing and Packaging Your Code"]] },
