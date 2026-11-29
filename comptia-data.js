@@ -67,7 +67,7 @@ var COMPTIA_REC = {
   /* Cybersecurity specialization: certificates for each career */
   "spec-analyst": ["cysa", "sc900"], "spec-pentester": ["pentest"], "spec-engineer": ["secot"], "spec-ai": ["secai"], "adv-im7": ["data", "dataai"], "adv-im11": ["cloudnetx", "awssaa"]
 };
-var IMG_BADGES = { ab900: "assets/cert-badges/microsoft365-1.png?v=3" };   /* certificates that already have an official badge image on the site */
+var IMG_BADGES = { ab900: "assets/cert-badges/microsoft365-1.png?v=4", az900: "assets/microsoft/az900.png", sc900: "assets/microsoft/sc900.png", dp900: "assets/microsoft/dp900.png", ai901: "assets/microsoft/ai901.png", ghf: "assets/microsoft/ghf.png" };   /* certificates that already have an official badge image on the site */
 var ISC2_BADGES = { isc2cc: "cc", sscp: "sscp" };   /* official ISC2 badge images in assets/isc2 */
 var CISCO_BADGES = ["ccna", "ccstnet", "ccnacyber", "ccnaauto", "ccstsec", "ccstit"];   /* official badge images in assets/cisco */
 function comptiaBadge(id, size) {

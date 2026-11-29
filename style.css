@@ -1483,3 +1483,17 @@ img[src*="assets/isc2/"].cx-img-tool { width: 116px; height: 116px; background: 
 /* greyed certificate cards on the trees: dim the contents, keep the card solid so the road lines don't show through */
 a.cert-node-card.is-soon { opacity: 1; filter: none; }
 a.cert-node-card.is-soon > * { opacity: .5; filter: grayscale(.6); }
+/* vendor logos at the top of the roadmap pages */
+.ms-logo-hero { box-shadow: 0 20px 50px -24px #38bdf8; }
+.ms-logo-hero img { width: min(300px, 70%); }
+.ms-logo-hero span { color: #0f5d8f; }
+.aws-logo-hero { background: #f99a1f; align-items: center; padding-top: 0; overflow: hidden; }
+.aws-logo-hero img { width: min(170px, 45%); height: auto; display: block; margin: 0 auto; }
+.aws-logo-hero span { color: #3b1d00; font-weight: 800; }
+.gc-logo-hero { box-shadow: 0 20px 50px -24px #34a853; }
+.gc-logo-hero img { width: min(190px, 50%); }
+.gc-logo-hero .gc-name { color: #3c4043; font-size: clamp(24px, 5vw, 34px); text-transform: none; letter-spacing: 0; margin-top: -4px; }
+.gc-logo-hero span { color: #1e8e3e; }
+.ct-logo-hero { background: #ee3124; align-items: center; box-shadow: 0 20px 50px -24px #ef4444; }
+.ct-logo-hero img { width: min(300px, 70%); height: auto; display: block; margin: 0 auto; }
+.ct-logo-hero span { color: #fff; font-weight: 800; }

@@ -65,7 +65,8 @@
   var root = document.getElementById("cs-levels"), chips = {}, byId = {}, areaOf = {}, byArea = {}, detail = null;
   function id(c) { return c[0].toLowerCase(); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function badge(c, size) { return '<span class="ct-badge ct-vbadge" style="--vb:' + LVC[c[2]] + ';width:' + size + 'px;height:' + size + 'px"><small>Microsoft</small><b>' + c[0] + '</b></span>'; }
+  var MS_IMG = { "az-900": "az900", "sc-900": "sc900", "dp-900": "dp900", "ai-901": "ai901", "gh-900": "ghf" };
+  function badge(c, size) { var im = MS_IMG[c[0].toLowerCase()]; if (im) return '<img class="cr-badge ms-badge-img" src="assets/microsoft/' + im + '.png" alt="" width="' + size + '" height="' + size + '">'; return '<span class="ct-badge ct-vbadge" style="--vb:' + LVC[c[2]] + ';width:' + size + 'px;height:' + size + 'px"><small>Microsoft</small><b>' + c[0] + '</b></span>'; }
   TR.forEach(function (t) { byArea[t.id] = t; t.certs.forEach(function (c) { byId[id(c)] = c; areaOf[id(c)] = t.id; }); });
   function show(k, scroll) {
     var c = byId[k]; if (!c || !detail) return;
@@ -108,6 +109,7 @@
       row.querySelector(".pyr-shape").style.clipPath = "polygon(" + (50 - 50 * top) + "% 0," + (50 + 50 * top) + "% 0," + (50 + 50 * bot) + "% 100%," + (50 - 50 * bot) + "% 100%)";
       row.querySelector(".pyr-num").textContent = "L" + k;
       row.querySelector(".pyr-l").textContent = c[0];
+      var pim = MS_IMG[c[0].toLowerCase()]; if (pim) { var bi = document.createElement("img"); bi.className = "pyr-badge"; bi.src = "assets/microsoft/" + pim + ".png"; bi.alt = ""; row.querySelector(".pyr-l").prepend(bi); }
       row.querySelector(".pyr-r").textContent = c[1].replace(" (beta)", "") + (c[2] === "S" ? " (side specialty)" : "");
       row.onclick = function (e) { e.preventDefault(); pyr.classList.add("has-sel"); show(id(c), true); };
       chips[id(c)] = row; pyr.appendChild(row);
