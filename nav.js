@@ -32,7 +32,9 @@
   seen = get();
   function check() { var now = get(); if (now !== seen) { seen = now; location.reload(); } }
   window.__progressSaved = function () { seen = get(); };   // a page that just saved its own change
-  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+  window.addEventListener("pageshow", check);   // Back button: also when the browser restores the page silently
+  window.addEventListener("focus", check);
+  setInterval(function () { if (document.visibilityState === "visible") check(); }, 2000);
   window.addEventListener("storage", function (e) { if (e.key === KEY) check(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") check(); });
 })();

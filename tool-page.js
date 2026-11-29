@@ -126,6 +126,12 @@
     if (user) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   if (tool.single) sel = 0;
+  /* after a lesson is ticked from the list: update the pyramid ticks and the panel without reloading */
+  window.__progressRefresh = function () {
+    try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
+    pyr.querySelectorAll(".pyr-row").forEach(function (r) { var i = parseInt(r.dataset.i, 10), l = tool.levels[i], d = rowsDone(l.lessons.concat(l.exam || [])); r.classList.toggle("is-done", d); r.querySelector(".pyr-num").textContent = d ? "\u2713" : "L" + i; });
+    if (sel >= 0) pick(sel, false);
+  };
   pick(sel, false);
   if (sel >= 0 && !tool.single) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();

@@ -33,8 +33,11 @@
     if (on) d[k] = true; else delete d[k];
     save(d);
     card.classList.toggle("done", on); b.setAttribute("aria-checked", on ? "true" : "false"); b.title = on ? "Completed · click to undo" : "Mark as done";
-    b.classList.remove("pop"); void b.offsetWidth; if (on) b.classList.add("pop");
-    recount(card);
+    if (window.__progressRefresh) {   /* pages that can redraw themselves: update every tick, count and "completed" label */
+      var y = window.scrollY; window.__progressRefresh(); window.scrollTo(0, y);
+      if (on) document.querySelectorAll("a.lc").forEach(function (x) { if (keyOf(x) === k) { var c2 = x.querySelector(".lc-check"); if (c2) c2.classList.add("pop"); } });
+      decorate();
+    } else { b.classList.remove("pop"); void b.offsetWidth; if (on) b.classList.add("pop"); recount(card); }
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("a.lc .lc-check"); if (b) toggle(b, e); }, true);
   document.addEventListener("keydown", function (e) { var b = e.target.closest && e.target.closest("a.lc .lc-check"); if (b && (e.key === " " || e.key === "Enter")) toggle(b, e); }, true);

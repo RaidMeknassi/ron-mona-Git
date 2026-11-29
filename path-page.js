@@ -91,6 +91,11 @@
     panel.appendChild(nav);
     if (user) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  window.__progressRefresh = function () {   /* after a lesson is ticked from the list */
+    try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
+    rm.querySelectorAll("[data-m]").forEach(function (b) { var c = byId[b.dataset.m]; if (c) b.classList.toggle("is-done", rowsDone(c.lessons.concat(c.examLessons || []))); });
+    pick(sel, false);
+  };
   pick(sel, false);
   if (qs.get("c")) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();

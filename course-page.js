@@ -139,6 +139,11 @@
     panel.appendChild(nav);
     if (user) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  window.__progressRefresh = function () {   /* after a lesson is ticked from the list */
+    try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
+    rm.querySelectorAll("[data-m]").forEach(function (b) { b.classList.toggle("is-done", modDone(b.dataset.m)); });
+    pick(sel, false);
+  };
   pick(sel, false);
   if (location.hash) setTimeout(function () { var t = document.querySelector(location.hash); if (t) t.scrollIntoView({ block: "start" }); }, 50);
   else if (qs.get("m")) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
