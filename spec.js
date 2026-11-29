@@ -136,8 +136,11 @@
       g.paths.forEach(function (pt, pi) {
         col.appendChild(link());
         var SL = cfg && typeof SPEC_LESSONS !== "undefined" && SPEC_LESSONS[pt.name] && SPEC_LESSONS[pt.name].path === P.name && (typeof specPathReady !== "function" || specPathReady(pt.name)) ? SPEC_LESSONS[pt.name] : null;   // this path already has lessons
-        col.appendChild(lvCard(SL ? pathCard(pt.name, "lesson.html?t=" + tid + "&g=" + gi + "&p=" + pi, g.color, SL.lessons.length + " lessons")
-          : pathCard(pt.name, null, g.color, pt.topics.length + " topics · coming soon"), pt.name));
+        var slDone = 0; if (SL) { var dmS = {}; try { dmS = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) {} SL.lessons.forEach(function (r) { if (dmS[r[0]]) slDone++; }); }
+        var pcard = SL ? pathCard(pt.name, "lesson.html?t=" + tid + "&g=" + gi + "&p=" + pi, g.color, SL.lessons.length + " lessons \u00B7 " + (slDone === SL.lessons.length ? "\u2713 Completed" : slDone + " / " + SL.lessons.length + " done"))
+          : pathCard(pt.name, null, g.color, pt.topics.length + " topics · coming soon");
+        if (SL) { pcard.querySelector(".sp-bar i").style.width = (slDone / SL.lessons.length * 100) + "%"; if (slDone === SL.lessons.length) pcard.classList.add("is-done"); }
+        col.appendChild(lvCard(pcard, pt.name));
       });
       /* tools and certificates for this career */
       var key = "spec-" + (CIMG[g.name] || tid + "-" + gi);
