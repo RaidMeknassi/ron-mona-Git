@@ -113,7 +113,7 @@
       n++;
       var col = V[c[1]] || "#a78bfa", card = el(c[5] ? "a" : "div", "cx-card" + (c[5] ? " cx-link" : "")); if (c[5]) card.href = c[5]; card.style.setProperty("--vc", col);
       var certDone = c[7] && typeof rowsDone === "function" && rowsDone(c[7]()); if (certDone) card.classList.add("is-done");
-      var certSoon = typeof rowsReady === "function" && (c[7] ? !rowsReady(c[7]()) : !certLinkReady(c[5])); if (certSoon) { if (c[5]) markSoon(card); else card.classList.add("is-soon"); }
+      var certSoon = typeof rowsReady === "function" && (c[7] ? !rowsReady(c[7]()) : !certLinkReady(c[5])); if (certSoon) { if (c[5]) markSoonOpen(card); else card.classList.add("is-soon"); }
       var badge = el("div", "cx-badge"); badge.appendChild(el("small", "", c[1])); badge.appendChild(el("b", "", c[2]));
       if (c[8]) { var bi = el("img", "cx-img cx-img-tool"); bi.src = c[8]; bi.alt = c[2]; card.appendChild(bi); } else
       if (c[6] && typeof itilBadgeImg === "function") { var w = document.createElement("div"); w.innerHTML = itilBadgeImg(c[6], 106, "cx-img"); card.appendChild(w.firstChild); } else card.appendChild(badge);

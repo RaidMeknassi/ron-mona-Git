@@ -58,6 +58,11 @@ function certLinkReady(href) { return /^course\.html\?c=itil(#|$)/.test(href || 
 function lockCertLinks(node) {
   if (!node) return node;
   var list = [].slice.call(node.querySelectorAll ? node.querySelectorAll("a") : []); if (node.tagName === "A") list.unshift(node);
-  list.forEach(function (a) { if (!certLinkReady(a.getAttribute("href"))) markSoon(a); });
+  list.forEach(function (a) { if (!certLinkReady(a.getAttribute("href"))) markSoonOpen(a); });
   return node;
 }
+
+/* grey "coming soon" look, but the link still opens (languages, tools, certifications) */
+function markSoonOpen(a) { a.classList.add("is-soon", "soon-open"); a.title = (a.title ? a.title + " \u00B7 " : "") + "Coming soon"; return a; }
+/* preview of lessons that are not ready: greyed and locked */
+function lockLessonCards(box) { if (!box) return; box.classList.add("lv-soon-list"); box.querySelectorAll("a.lc").forEach(function (x) { markSoon(x); }); }

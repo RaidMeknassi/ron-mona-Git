@@ -111,7 +111,8 @@
     all.forEach(function (r) { if (done[r[0]]) c++; });
     panel.appendChild(head(t, t.desc + (id === "master" ? "" : " Needs ITIL Foundation first (ITIL 4 Foundation counts).")));
     var ab = certAbout(id); if (ab) panel.appendChild(ab);
-    if (typeof rowsReady === "function" && !rowsReady(all)) { panel.appendChild(soonNote()); return; }
+    var msoon = typeof rowsReady === "function" && !rowsReady(all);
+    if (msoon) panel.appendChild(soonNote("The lessons for this certification are being recorded. Here is a preview of what you will learn."));
     panel.appendChild(el("p", "lv-meta", all.length + " lessons · " + c + " / " + all.length + " done"));
     var list = el("div", "lvlist"); t.lessons.forEach(function (r) { list.appendChild(card(r)); }); panel.appendChild(list);
     if (t.examLessons.length) {
@@ -122,6 +123,7 @@
       var l2 = el("div", "lvlist"); t.examLessons.forEach(function (r) { l2.appendChild(card(r)); }); ex.appendChild(l2);
       panel.appendChild(ex);
     }
+    if (msoon) lockLessonCards(panel);
   }
   var ORDER = ["foundation", "transformation", "msf", "pic", "cai", "product", "service", "experience", "strategy", "master", "aigov"];
   function pick(id, user) {

@@ -1462,3 +1462,7 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 .site-notice .sn-stripes svg { width: 52px; height: 52px; margin-top: -10px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
 .site-notice .sn-x { top: 13px; right: 15px; width: 24px; height: 24px; background: #ffc61a; color: #111; font-weight: 900; font-size: 16px; }
 .site-notice .sn-x:hover { background: #fff; }
+/* greyed but still opens (languages, tools, certifications) */
+.is-soon.soon-open, .is-soon.soon-open * { cursor: pointer !important; }
+.is-soon.soon-open:hover { opacity: .7; }
+.tp-panel.lv-soon-list .exam-sec { opacity: .6; }
