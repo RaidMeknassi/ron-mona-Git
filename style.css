@@ -1475,3 +1475,6 @@ a.lc .lc-check.pop { animation: tickpop .35s ease; }
 img[src*="assets/cisco/"].cx-img-tool { width: 116px; height: 116px; background: #fff; border-radius: 16px; object-fit: contain; }
 .cr-detail .cs-badge-img { width: 72px; height: 72px; flex: none; }
 .cr-tile .cs-badge-img { width: 76px; height: 76px; }
+.isc2-logo-hero { box-shadow: 0 20px 50px -24px #84cc16; }
+.isc2-logo-hero span { color: #3f6212; }
+.isc2-logo-hero img { width: min(200px, 55%); margin-top: 10px; }
