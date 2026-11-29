@@ -1479,3 +1479,7 @@ img[src*="assets/cisco/"].cx-img-tool { width: 116px; height: 116px; background:
 .isc2-logo-hero span { color: #3f6212; }
 .isc2-logo-hero img { width: min(200px, 55%); margin-top: 10px; }
 img[src*="assets/isc2/"].cx-img-tool { width: 116px; height: 116px; background: #fff; border-radius: 16px; object-fit: contain; }
+.ms-badge-img { display: block; object-fit: contain; flex: none; }
+/* greyed certificate cards on the trees: dim the contents, keep the card solid so the road lines don't show through */
+a.cert-node-card.is-soon { opacity: 1; filter: none; }
+a.cert-node-card.is-soon > * { opacity: .5; filter: grayscale(.6); }
