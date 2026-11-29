@@ -151,9 +151,9 @@ const INTERMEDIATE_LEVELS = [
     desc: "Understand how applications store and manage data.",
     lessons: [
       ["im7.1","Understanding Databases"],["im7.2","Relational vs Non-Relational Databases"],
-      ["im7.3","Tables, Rows and Columns"],["im7.4","SQL Fundamentals"],
+      ["im7.3","Tables, Rows and Columns"],
       ["im7.6","Primary Keys and Foreign Keys"],
-      ["im7.7","Database Relationships"],["im7.8","Database Backup and Recovery"],
+      ["im7.7","Database Relationships"],["im7.4","SQL Fundamentals"],["im7.8","Database Backup and Recovery"],
       ["im7.lab","Lab: Create Your First Database and Run SQL Queries"]
     ]},
   { id: "im11", name: "Module 11", title: "Cloud Computing Fundamentals", color: "#22d3ee",
@@ -525,6 +525,13 @@ const VIDEOS = {
   "im9.5": "q8nihg0AHnA", // Vulnerabilities and Vulnerability Assessment
   "im9.6": "DD64VwOOXt8", // Security Monitoring and Logging
   "im9.9": "48BcbX__nlc", // Incident Response for Beginners
+  "im7.1": "FgD13uQapgU", // Understanding Databases
+  "im7.2": "PoFxe9hTASY", // Relational vs Non-Relational Databases
+  "im7.3": "ZzGWMLy5OrQ", // Tables, Rows and Columns
+  "im7.6": "LsWSm78DSM0", // Primary & Foreign Keys
+  "im7.7": "sTXNhhfqRGc", // Database Relationships
+  "im7.4": "wm9qmYsMjxA", // SQL Fundamentals
+  "im7.8": "MEqBCsecnQg", // Database Backup & Recovery
   "im4.13": "HXJjk7_T0qk", // IP Addressing
   "im4.19": "8fNruiAWESs", // IPv4 and IPv6 Addresses Explained
   "im4.3": "W-da6yjDtkI", // What is Subnetting?

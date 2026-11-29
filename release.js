@@ -13,7 +13,7 @@ var RELEASE = {
   "im5":  "live",   // Active Directory
   "im8":  "live",   // Web Fundamentals
   "im10": "live",   // Virtualization and Containers
-  "im7":  "soon",   // Database Fundamentals
+  "im7":  "live",   // Database Fundamentals
   "im11": "live",   // Cloud Computing
   "im9":  "live",   // Cybersecurity Practices
   /* Advanced modules */
