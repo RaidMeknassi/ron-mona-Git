@@ -67,9 +67,11 @@ var COMPTIA_REC = {
   /* Cybersecurity specialization: certificates for each career */
   "spec-analyst": ["cysa", "sc900"], "spec-pentester": ["pentest"], "spec-engineer": ["secot"], "spec-ai": ["secai"], "adv-im7": ["data", "dataai"], "adv-im11": ["cloudnetx", "awssaa"]
 };
+var ISC2_BADGES = { isc2cc: "cc", sscp: "sscp" };   /* official ISC2 badge images in assets/isc2 */
 var CISCO_BADGES = ["ccna", "ccstnet", "ccnacyber", "ccnaauto", "ccstsec", "ccstit"];   /* official badge images in assets/cisco */
 function comptiaBadge(id, size) {
   var x = COMPTIA[id] && COMPTIA[id][4];
+  if (x && x.vendor === "ISC2" && ISC2_BADGES[id]) return '<img class="ct-badge cs-badge-img" src="assets/isc2/' + ISC2_BADGES[id] + '.png" alt="" width="' + size + '" height="' + size + '">';
   if (x && x.vendor === "Cisco" && CISCO_BADGES.indexOf(id) >= 0) return '<img class="ct-badge cs-badge-img" src="assets/cisco/' + id + '.png" alt="" width="' + size + '" height="' + size + '">';
   if (x) return '<span class="ct-badge ct-vbadge" style="--vb:' + x.color + ';width:' + size + 'px;height:' + size + 'px"><small>' + x.vendor + '</small><b>' + COMPTIA[id][0] + '</b></span>';
   return '<img class="cr-badge" src="assets/comptia/' + id + '.png" alt="" width="' + size + '" height="' + size + '">'; }

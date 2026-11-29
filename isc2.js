@@ -20,7 +20,8 @@
   ];
   var VALID = { Entry: "3-year cycle: earn CPE credits and pay the yearly ISC2 fee.", Practitioner: "3-year cycle: earn CPE credits and pay the yearly ISC2 fee.", Professional: "3-year cycle: earn CPE credits and pay the yearly ISC2 fee.", Expert: "3-year cycle: earn CPE credits and pay the yearly ISC2 fee." };
   var root = document.getElementById("cs-levels"), detail = document.getElementById("cr-detail"), chips = {};
-  function badge(id) { return '<span class="ct-badge ct-vbadge" style="--vb:#84cc16;width:56px;height:56px"><small>ISC2</small><b>' + C[id][0] + '</b></span>'; }
+  function badge(id) { return '<img class="ct-badge cs-badge-img" src="assets/isc2/' + id + '.png" alt="" width="56" height="56">'; }
+  function badgeOld(id) { return '<span class="ct-badge ct-vbadge" style="--vb:#84cc16;width:56px;height:56px"><small>ISC2</small><b>' + C[id][0] + '</b></span>'; }
   function show(id, scroll) {
     var c = C[id]; if (!c) return;
     Object.keys(chips).forEach(function (k) { chips[k].classList.toggle("on", k === id); });
