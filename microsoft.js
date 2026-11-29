@@ -65,7 +65,7 @@
   var root = document.getElementById("cs-levels"), chips = {}, byId = {}, areaOf = {}, byArea = {}, detail = null;
   function id(c) { return c[0].toLowerCase(); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  var MS_IMG = { "az-900": "az900", "sc-900": "sc900", "dp-900": "dp900", "ai-901": "ai901", "gh-900": "ghf" };
+  var MS_IMG = { "az-900": "az900", "sc-900": "sc900", "dp-900": "dp900", "ai-901": "ai901", "gh-900": "ghf", "ab-900": "ab900", "md-102": "md102", "ms-700": "ms700", "ms-721": "ms721", "ab-650": "ab650" };
   function badge(c, size) { var im = MS_IMG[c[0].toLowerCase()]; if (im) return '<img class="cr-badge ms-badge-img" src="assets/microsoft/' + im + '.png" alt="" width="' + size + '" height="' + size + '">'; return '<span class="ct-badge ct-vbadge" style="--vb:' + LVC[c[2]] + ';width:' + size + 'px;height:' + size + 'px"><small>Microsoft</small><b>' + c[0] + '</b></span>'; }
   TR.forEach(function (t) { byArea[t.id] = t; t.certs.forEach(function (c) { byId[id(c)] = c; areaOf[id(c)] = t.id; }); });
   function show(k, scroll) {
