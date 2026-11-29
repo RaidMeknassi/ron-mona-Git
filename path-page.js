@@ -85,7 +85,7 @@
     ex.querySelector("p").textContent = "Get ready for the " + c.title + " exam (" + c.vendor + "): know the format, check every objective, practise, then take a full mock exam.";
     var l2 = el("div", "lvlist"); c.examLessons.forEach(function (r) { l2.appendChild(card(r)); }); ex.appendChild(l2); panel.appendChild(ex);
     }
-    if (psoon) lockLessonCards(panel);
+    panel.classList.remove("lv-soon-list"); if (psoon) lockLessonCards(panel);
     var k = ORDER.indexOf(id), nav = el("nav", "lv-nav");
     function nb(j, txt) { var x = el("a", "lv-nl", txt); x.href = "path.html?p=agile&c=" + ORDER[j]; x.style.setProperty("--c", byId[ORDER[j]].color); x.addEventListener("click", function (e) { e.preventDefault(); pick(ORDER[j], true); }); return x; }
     nav.appendChild(k > 0 ? nb(k - 1, "← " + byId[ORDER[k - 1]].code) : el("span"));

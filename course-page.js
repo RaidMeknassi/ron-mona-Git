@@ -123,7 +123,7 @@
       var l2 = el("div", "lvlist"); t.examLessons.forEach(function (r) { l2.appendChild(card(r)); }); ex.appendChild(l2);
       panel.appendChild(ex);
     }
-    if (msoon) lockLessonCards(panel);
+    panel.classList.remove("lv-soon-list"); if (msoon) lockLessonCards(panel);
   }
   var ORDER = ["foundation", "transformation", "msf", "pic", "cai", "product", "service", "experience", "strategy", "master", "aigov"];
   function pick(id, user) {

@@ -53,7 +53,7 @@
     var lsoon = typeof rowsReady === "function" && !rowsReady(rows);
     if (lsoon) panel.appendChild(soonNote("The lessons for this level are being recorded. Here is a preview of what you will learn."));
     var list = el("div", "lvlist"); rows.forEach(function (r) { list.appendChild(lessonCard(r)); }); panel.appendChild(list);
-    if (lsoon) lockLessonCards(list);
+    list.classList.remove("lv-soon-list"); if (lsoon) lockLessonCards(list);
     var nav = el("nav", "lv-nav");
     function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "language.html?l=" + L.id + "&v=" + (j + 1); a.style.setProperty("--c", LANG_LEVELS[j].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); }); return a; }
     nav.appendChild(i > 0 ? nb(i - 1, "← " + LANG_LEVELS[i - 1].name) : el("span"));

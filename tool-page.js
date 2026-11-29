@@ -117,7 +117,7 @@
       panel.appendChild(ex);
     }
     }
-    if (!lvReady) lockLessonCards(panel);
+    panel.classList.remove("lv-soon-list"); if (!lvReady) lockLessonCards(panel);
     var nav = el("nav", "lv-nav");
     function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "tool.html?t=" + tool.id + "&l=" + j; a.style.setProperty("--c", tool.levels[j].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); panel.scrollIntoView({ behavior: "smooth", block: "start" }); }); return a; }
     if (!tool.single) nav.appendChild(i > 0 ? nb(i - 1, "← Level " + (i - 1)) : el("span"));
