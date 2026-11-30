@@ -141,7 +141,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
-      en.items.push({ el: b, lesson: lesson });
+      if (typeof isUnready === "function" && isUnready(lesson.n)) { b = soonItem(b); total--; } else en.items.push({ el: b, lesson: lesson });
     });
   });
 
@@ -194,7 +194,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
-      en.items.push({ el: b, lesson: lesson });
+      if (typeof isUnready === "function" && isUnready(lesson.n)) { b = soonItem(b); total--; } else en.items.push({ el: b, lesson: lesson });
     });
   });
   // tool chips under Level 5 (job-search platforms) and Level 5.2 (ticketing systems)
@@ -216,7 +216,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
-      en.items.push({ el: b, lesson: lesson });
+      if (typeof isUnready === "function" && isUnready(lesson.n)) { b = soonItem(b); total--; } else en.items.push({ el: b, lesson: lesson });
     });
   });
   // Level 5.2: Communication & Remote Support Tools (entries[11] in code order, drawn between Level 5.1 and Microsoft 365)
@@ -235,7 +235,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
-      en.items.push({ el: b, lesson: lesson });
+      if (typeof isUnready === "function" && isUnready(lesson.n)) { b = soonItem(b); total--; } else en.items.push({ el: b, lesson: lesson });
     });
   });
   // Level 5.4: Google Workspace for Everyday Support (entries[10], placed after Microsoft 365)
@@ -256,7 +256,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
-      en.items.push({ el: b, lesson: lesson });
+      if (typeof isUnready === "function" && isUnready(lesson.n)) { b = soonItem(b); total--; } else en.items.push({ el: b, lesson: lesson });
     });
   });
 

@@ -100,8 +100,10 @@
       if (!has && !QUIZZES[n] && !hasLab(n)) { tg.appendChild(tag("Coming soon", "t-soon")); if (typeof markSoon === "function") { markSoon(a); a.classList.add("lc-one-soon"); } }
       list.appendChild(a);
     });
-    $("lv-meta").textContent = lv.lessons.length + " lessons · " + c + " / " + lv.lessons.length + " done";
-    document.querySelector("#lv-bar i").style.width = (c / lv.lessons.length * 100) + "%";
+    var rdy = typeof readyRows === "function" ? readyRows(lv.lessons) : lv.lessons, rN = rdy.length || lv.lessons.length;
+    c = rdy.filter(function (r) { return done[r[0]]; }).length;
+    $("lv-meta").textContent = rN + " lessons · " + c + " / " + rN + " done" + (rN < lv.lessons.length ? " · " + (lv.lessons.length - rN) + " coming soon" : "");
+    document.querySelector("#lv-bar i").style.width = (c / rN * 100) + "%";
     if (soonLv) {
       $("lv-meta").textContent = "\uD83D\uDEA7 Coming soon \u00B7 " + lv.lessons.length + " lessons"; $("lv-bar").style.display = "none";
       list.classList.add("lv-soon-list"); list.querySelectorAll("a.lc").forEach(function (x) { markSoon(x); });
