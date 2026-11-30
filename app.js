@@ -141,6 +141,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
       en.items.push({ el: b, lesson: lesson });
     });
   });
@@ -194,6 +195,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
       en.items.push({ el: b, lesson: lesson });
     });
   });
@@ -216,6 +218,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
       en.items.push({ el: b, lesson: lesson });
     });
   });
@@ -235,6 +238,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
       en.items.push({ el: b, lesson: lesson });
     });
   });
@@ -256,6 +260,7 @@
       b.querySelector(".fl-title").textContent = lesson.title;
       b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
       list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
       en.items.push({ el: b, lesson: lesson });
     });
   });

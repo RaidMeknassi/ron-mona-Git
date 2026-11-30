@@ -66,3 +66,7 @@ function lockCertLinks(node) {
 function markSoonOpen(a) { a.classList.add("is-soon", "soon-open"); a.title = (a.title ? a.title + " \u00B7 " : "") + "Coming soon"; return a; }
 /* preview of lessons that are not ready: greyed and locked */
 function lockLessonCards(box) { if (!box) return; box.classList.add("lv-soon-list"); box.querySelectorAll("a.lc").forEach(function (x) { markSoon(x); }); }
+
+/* a single lesson with no video, quiz or lab yet (labs excluded): shown greyed and locked, but still counted in progress */
+function isUnready(n) { return typeof lessonReady === "function" && !lessonReady(n) && !/lab/.test(n); }
+function soonItem(b) { var nb = b.cloneNode(true); nb.classList.add("is-soon"); nb.title = "Coming soon"; if (b.parentNode) b.parentNode.replaceChild(nb, b); return nb; }
