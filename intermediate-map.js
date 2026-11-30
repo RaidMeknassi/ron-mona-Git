@@ -9,9 +9,8 @@
   var done = {}; try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
   var IL = INTERMEDIATE_LEVELS;   // 0 Networking, 1 Windows, 2 Linux, 3 AD, 4 Web, 5 Virtualization, 6 Databases, 7 Cloud, 8 Cybersecurity
   var total = 0, doneN = 0;
-  function rl(lv) { return typeof readyRows === "function" ? readyRows(lv.lessons) : lv.lessons; }
-  function stats(lv) { var d = 0; rl(lv).forEach(function (r) { if (done[r[0]]) d++; }); return d; }
-  IL.forEach(function (lv) { total += rl(lv).length; doneN += stats(lv); });
+  function stats(lv) { var d = 0; lv.lessons.forEach(function (r) { if (done[r[0]]) d++; }); return d; }
+  IL.forEach(function (lv) { total += lv.lessons.length; doneN += stats(lv); });
   var pt = document.getElementById("int-progress-text"), bf = document.getElementById("int-bar-fill");
   if (pt) pt.textContent = doneN + " / " + total + " lessons"; if (bf) bf.style.width = (total ? doneN / total * 100 : 0) + "%";
   var yr = document.getElementById("int-year"); if (yr) yr.textContent = new Date().getFullYear();
@@ -22,7 +21,7 @@
   function node(lv, wide) {
     var n = el("a", "nt-node" + (wide ? " nt-wide" : "")); n.href = "#" + lv.id; n.style.setProperty("--c", lv.color);
     n.appendChild(el("b", "", lv.name + " · " + lv.title));
-    n.appendChild(el("small", "", rl(lv).length + " lessons · " + stats(lv) + " / " + rl(lv).length + " done"));
+    n.appendChild(el("small", "", lv.lessons.length + " lessons · " + stats(lv) + " / " + lv.lessons.length + " done"));
     return n;
   }
   function chain(a, b) {

@@ -104,7 +104,6 @@
       else if (/^intermediate\.html/.test(href)) { rows = []; im.forEach(function (x) { if (live(x.id) && (!only || only.indexOf(x.id) >= 0)) rows = rows.concat(x.lessons); }); }
       else if ((m = /language\.html\?l=([^&#]+)/.exec(href)) && typeof langById === "function") { var L = langById(m[1]); if (!L) return null; soon = typeof langReady === "function" && !langReady(L); rows = L.lv[0].concat(L.lv[1], L.lv[2]); }
       if (!rows) return null;
-      if (typeof readyRows === "function" && !soon) rows = readyRows(rows);
       var dm = {}; try { dm = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) {}
       var seen = {}, n = 0, c = 0; rows.forEach(function (r) { if (seen[r[0]]) return; seen[r[0]] = 1; n++; if (dm[r[0]]) c++; });
       return { n: n, c: c, soon: soon };
