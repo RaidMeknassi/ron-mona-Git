@@ -44,7 +44,7 @@ var road = el("div", "road adv-road"); var svg = document.createElementNS("http:
   [[2, 4], [3, 5]].forEach(function (pair) {
     var col = el("div", "trunk"); col.style.gap = "50px"; col.style.width = "100%"; two.appendChild(col); pair.forEach(function (i) { card(i, col); });
   });
-  [6, 7, 8, 9].forEach(single);
+  [6, 7, 8, 9, 10].forEach(single);
   root.appendChild(road);
   function draw() {
     var base = road.getBoundingClientRect(), out = "";
@@ -52,7 +52,7 @@ var road = el("div", "road adv-road"); var svg = document.createElementNS("http:
     function pt(i, bottom) { var r = (bottom ? cards[i].el.parentNode : cards[i].el).getBoundingClientRect(); return [r.left + r.width / 2 - base.left, (bottom ? r.bottom : r.top) - base.top]; }
     function ln(i, j) { var a = pt(i, true), b = pt(j, false), my = (a[1] + b[1]) / 2;
       out += '<path stroke="' + cards[j].color + '" d="M' + a[0] + " " + a[1] + (Math.abs(a[0] - b[0]) < 1 ? " L" + b[0] + " " + b[1] : " C" + a[0] + " " + my + "," + b[0] + " " + my + "," + b[0] + " " + b[1]) + '"/>'; }
-    [[0, 1], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], [6, 7], [7, 8], [8, 9]].forEach(function (e) { ln(e[0], e[1]); });
+    [[0, 1], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10]].forEach(function (e) { ln(e[0], e[1]); });
     svg.innerHTML = out;
   }
   window.addEventListener("load", draw); window.addEventListener("resize", draw); draw();
