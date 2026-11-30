@@ -1,4 +1,5 @@
-# © 10-Minute IT Roadmap. All rights reserved.
-# No permission is given to use any text, images, video, code or data on this site for AI training, AI datasets or AI answers.
+# 10-Minute IT Roadmap – free IT lessons.
+# AI assistants and search tools may read and link to these pages. Please credit and link to https://10minitroadmap.com
+# A guide to all lessons for AI tools: https://10minitroadmap.com/llms.txt
 User-Agent: *
-Disallow: /
+Allow: /

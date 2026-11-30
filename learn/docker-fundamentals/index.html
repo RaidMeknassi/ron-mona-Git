@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Fundamentals – Free 10-Minute IT Lesson</title>
+<meta name="description" content="Docker uses a client and the Docker engine to pull images and run containers. A container's life cycle is created, running, stopped and removed. docker run…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://10minitroadmap.com/learn/docker-fundamentals/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Docker Fundamentals – Free 10-Minute IT Lesson">
+<meta property="og:description" content="Docker uses a client and the Docker engine to pull images and run containers. A container's life cycle is created, running, stopped and removed. docker run…">
+<meta property="og:url" content="https://10minitroadmap.com/learn/docker-fundamentals/">
+<meta property="og:site_name" content="10-Minute IT Roadmap">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Docker Fundamentals","description":"Docker uses a client and the Docker engine to pull images and run containers. A container's life cycle is created, running, stopped and removed. docker run…","url":"https://10minitroadmap.com/learn/docker-fundamentals/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Video lesson","timeRequired":"PT10M","educationalLevel":"Intermediate","teaches":"Run, inspect, stop and remove containers with Docker, and build an image with a Dockerfile.","isPartOf":{"@type":"Course","name":"Intermediate · Module 10: Virtualization and Containers","url":"https://10minitroadmap.com/level.html?l=im10","provider":{"@type":"Organization","name":"10-Minute IT Roadmap","url":"https://10minitroadmap.com"}},"video":{"@type":"VideoObject","name":"Docker Fundamentals","description":"Docker uses a client and the Docker engine to pull images and run containers. A container's life cycle is created, running, stopped and removed. docker run…","thumbnailUrl":"https://i.ytimg.com/vi/oIAcQoQPYaE/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/oIAcQoQPYaE"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a0a14;color:#e7e7f0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:#7dd3fc}main{max-width:820px;margin:0 auto;padding:24px 16px 60px}header{border-bottom:1px solid #22223a;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{color:#fff}header a{text-decoration:none;color:#c4c4d8;font-size:14px}.crumb{font-size:14px;color:#9a9ab3}.crumb a{color:#9a9ab3}h1{font-size:30px;line-height:1.2;margin:10px 0 6px}h2{font-size:20px;margin:28px 0 8px}.goal{background:#1b1424;border-left:4px solid #f472b6;padding:10px 14px;border-radius:8px}.video{display:block;position:relative;border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:16/9;background:#13131f}.video img{width:100%;height:100%;object-fit:cover;display:block}.video span{position:absolute;inset:auto 12px 12px auto;background:#e11d48;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}.cta{display:inline-block;background:#f472b6;color:#14101c;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}.cta.alt{background:#1e1e33;color:#e7e7f0}details{background:#13131f;border:1px solid #22223a;border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}ol.opts{margin:6px 0}.ans{color:#4ade80}footer{color:#77779a;font-size:13px;text-align:center;padding:30px 16px}ul.list li{margin:3px 0}</style>
+</head>
+<body>
+<header><a href="/"><b>10-Minute IT Roadmap</b></a><a href="/learn/">All lessons</a><a href="/index.html#map">Road map</a><a href="/certs.html">Certifications</a><a href="/tools.html">Tools</a></header>
+<main>
+<p class="crumb"><a href="/learn/">All lessons</a> › <a href="/level.html?l=im10">Intermediate · Module 10: Virtualization and Containers</a></p>
+<h1>Docker Fundamentals</h1>
+<p class="crumb">Lesson M6.6 · 10 minutes · free</p>
+<p class="goal"><b>Objective:</b> by the end of this lesson you will be able to run, inspect, stop and remove containers with Docker, and build an image with a Dockerfile.</p>
+<a class="video" href="https://www.youtube.com/watch?v=oIAcQoQPYaE" rel="noopener"><img src="https://i.ytimg.com/vi/oIAcQoQPYaE/hqdefault.jpg" alt="Docker Fundamentals video lesson" width="480" height="360" loading="lazy"><span>▶ Watch on YouTube</span></a>
+<p><a class="cta" href="/lesson.html?n=im10.6">Open the interactive lesson</a><a class="cta alt" href="/level.html?l=im10">See the whole module</a></p>
+<h2>Summary</h2>
+<p>Docker uses a client and the Docker engine to pull images and run containers. A container's life cycle is created, running, stopped and removed. docker run -d -p 8080:80 nginx starts a web server you can open at localhost:8080; docker ps lists containers, docker logs and docker exec look inside, and docker stop and docker rm clean up. Container data is lost when it is removed unless you use volumes. A Dockerfile describes how to build your own image with docker build -t my-app .</p>
+<h2>Key points</h2>
+<ul class="list"><li>docker run, ps, logs, exec</li><li>Port mapping: -p 8080:80</li><li>Volumes keep data</li><li>Dockerfile + docker build</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. Which command lists running containers?</summary><ol class="opts" type="A"><li>docker list-all-files</li><li>docker ps</li><li>ipconfig</li><li>ls</li></ol><p class="ans"><b>Answer:</b> docker ps</p><p>docker ps -a also shows stopped ones.</p></details>
+<details><summary>2. What does -p 8080:80 do?</summary><ol class="opts" type="A"><li>Maps port 8080 on the host to port 80 in the container</li><li>Starts 80 containers</li><li>Sets the password</li><li>Uses 8080 MB of RAM</li></ol><p class="ans"><b>Answer:</b> Maps port 8080 on the host to port 80 in the container</p><p>You then open localhost:8080.</p></details>
+<details><summary>3. How do you keep data after a container is removed?</summary><ol class="opts" type="A"><li>Use a volume</li><li>You cannot</li><li>Restart Docker</li><li>Rename the container</li></ol><p class="ans"><b>Answer:</b> Use a volume</p><p>Volumes store data outside the container.</p></details>
+<details><summary>4. What file describes how to build your own image?</summary><ol class="opts" type="A"><li>Dockerfile</li><li>hosts</li><li>README</li><li>config.ini</li></ol><p class="ans"><b>Answer:</b> Dockerfile</p><p>docker build reads the Dockerfile.</p></details>
+<p style="margin-top:28px">← <a href="/learn/understanding-containers/">Understanding Containers</a> &nbsp;·&nbsp; <a href="/learn/containers-vs-virtual-machines/">Containers vs Virtual Machines</a> →</p>
+</main>
+<footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>
+</body>
+</html>
