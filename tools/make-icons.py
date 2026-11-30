@@ -217,6 +217,80 @@ GLYPHS.update({
     "nw.ns.5": netsec, "nw.ns.1": firewall, "nw.ns.2": acl, "nw.ns.3": vpn, "nw.ns.4": segment, "nw.ns.6": securemgmt,
     "nw.tr.2": diag, "nw.tr.3": wireshark, "nw.tr.4": snmp, "nw.tr.5": perf, "nw.ha.1": hsrp, "nw.ha.2": redundant, "nw.ha.3": failover,
 })
+
+# ---- AI path glyphs ----
+def _brain(d, cx=48, cy=60, col=W):
+    dot(d, cx - 9, cy, 10, col); dot(d, cx + 9, cy, 10, col); L(d, [(cx, cy - 8), (cx, cy + 8)], (60, 90, 160), 2)
+def aiwhat(d): _brain(d); text(d, (48, 60), "AI", 9, (20, 40, 90))
+def llm(d):
+    R(d, 18, 46, 78, 74, W, 5); text(d, (48, 60), "LLM", 12, (20, 40, 90))
+def prompt(d):
+    R(d, 16, 46, 80, 74, W, 5); text(d, (36, 60), ">_", 11, (20, 40, 90), True); L(d, [(54, 60), (70, 60)], Y, 3)
+def halluc(d):
+    _brain(d, 48, 62, W); text(d, (48, 62), "?", 14, P)
+def safe(d):
+    R(d, 28, 52, 68, 76, W, 5); arc(d, 48, 52, 12, 180, 360, W, 4); dot(d, 48, 64, 4, (20, 40, 90))
+def support(d):
+    dot(d, 48, 56, 10, W); R(d, 30, 68, 66, 78, W, 5); text(d, (48, 56), "?", 10, (20, 40, 90)); dot(d, 72, 48, 5, Y)
+def scriptai(d):
+    R(d, 16, 46, 80, 76, W, 4); text(d, (40, 61), "</>", 10, (20, 40, 90), True); dot(d, 68, 61, 5, Y)
+def copilot(d):
+    for k, col in enumerate((C, G, Y, P)):
+        R(d, 24 + (k % 2) * 25, 46 + (k // 2) * 17, 45 + (k % 2) * 25, 61 + (k // 2) * 17, col, 3)
+def workflow(d):
+    for x in (24, 48, 72): dot(d, x, 60, 7, W)
+    arrow(d, 31, 60, 41, 60, Y, 3); arrow(d, 55, 60, 65, 60, Y, 3)
+def review(d):
+    R(d, 22, 46, 70, 76, W, 4); L(d, [(30, 58), (56, 58)], (20, 40, 90), 2); L(d, [(30, 66), (48, 66)], (20, 40, 90), 2); L(d, [(60, 68), (66, 74), (78, 58)], G, 4)
+def triage(d):
+    for k, y in enumerate((50, 60, 70)): R(d, 20, y - 4, 60, y + 4, W, 3); dot(d, 70, y, 4, (P, Y, G)[k])
+def seccopilot(d):
+    R(d, 28, 46, 68, 76, W, 8); L(d, [(38, 60), (46, 68), (60, 52)], G, 4)
+def kql(d):
+    R(d, 16, 46, 80, 76, W, 4); text(d, (48, 61), "KQL", 12, (20, 40, 90))
+def aithreat(d):
+    _brain(d, 48, 62, P); L(d, [(30, 76), (66, 46)], W, 3); dot(d, 66, 46, 4, Y)
+def secai(d):
+    safe(d); text(d, (48, 66), "", 6, W)
+def cloudai(d):
+    dot(d, 36, 62, 11, W); dot(d, 54, 58, 14, W); dot(d, 68, 64, 9, W); R(d, 30, 62, 72, 74, W, 4); text(d, (52, 62), "AI", 10, (20, 40, 90))
+def cloudaws(d): cloudai(d); L(d, [(34, 80), (70, 80)], Y, 3)
+def cloudgcp(d): cloudai(d); dot(d, 34, 80, 3, G); dot(d, 48, 80, 3, Y); dot(d, 62, 80, 3, P)
+def visionai(d):
+    arc(d, 48, 60, 20, 0, 360, W, 3); dot(d, 48, 60, 9, C); dot(d, 48, 60, 4, (20, 40, 90))
+def costai(d):
+    dot(d, 48, 60, 18, Y); text(d, (48, 60), "$", 16, (90, 60, 0))
+def apicall(d):
+    R(d, 16, 48, 44, 72, W, 4); text(d, (30, 60), "py", 10, (20, 40, 90), True); arrow(d, 46, 60, 62, 60, Y, 3); dot(d, 72, 60, 8, C)
+def rag(d):
+    R(d, 18, 46, 40, 74, W, 3); L(d, [(23, 54), (35, 54)], (20, 40, 90), 2); L(d, [(23, 61), (35, 61)], (20, 40, 90), 2); arrow(d, 42, 60, 56, 60, Y, 3); dot(d, 68, 60, 9, C)
+def embed(d):
+    for x, y in ((28, 52), (44, 70), (60, 48), (70, 66), (52, 58)): dot(d, x, y, 5, W)
+    L(d, [(28, 52), (52, 58), (60, 48)], C, 2)
+def agent(d):
+    R(d, 28, 48, 68, 72, W, 7); dot(d, 40, 60, 4, (20, 40, 90)); dot(d, 56, 60, 4, (20, 40, 90)); L(d, [(48, 48), (48, 42)], Y, 3); dot(d, 48, 40, 3, Y)
+def evalai(d):
+    for k, h in enumerate((10, 18, 26)): R(d, 24 + k * 16, 76 - h, 36 + k * 16, 76, (C, G, Y)[k], 2)
+    L(d, [(22, 46), (34, 40), (58, 44)], W, 2)
+def responsible(d):
+    L(d, [(48, 44), (48, 76)], W, 3); L(d, [(26, 52), (70, 52)], W, 3); R(d, 20, 56, 36, 62, Y, 2); R(d, 60, 56, 76, 62, Y, 2)
+def gdpr(d):
+    safe(d); text(d, (48, 66), "EU", 6, (20, 40, 90))
+def euact(d):
+    arc(d, 48, 60, 18, 0, 360, W, 3)
+    for k in range(8):
+        a = k * math.pi / 4; dot(d, 48 + 18 * math.cos(a), 60 + 18 * math.sin(a), 3, Y)
+def policy(d):
+    R(d, 26, 44, 70, 78, W, 4); L(d, [(34, 54), (62, 54)], (20, 40, 90), 2); L(d, [(34, 62), (62, 62)], (20, 40, 90), 2); L(d, [(46, 70), (50, 74), (60, 66)], G, 3)
+
+GLYPHS.update({
+    "ai.f.1": aiwhat, "ai.f.2": llm, "ai.f.3": prompt, "ai.f.4": halluc, "ai.f.5": safe,
+    "ai.it.1": support, "ai.it.2": scriptai, "ai.it.3": copilot, "ai.it.4": workflow, "ai.it.5": review,
+    "ai.sec.1": triage, "ai.sec.2": seccopilot, "ai.sec.3": kql, "ai.sec.4": aithreat, "ai.sec.5": secai,
+    "ai.cl.1": cloudai, "ai.cl.2": cloudaws, "ai.cl.3": cloudgcp, "ai.cl.4": visionai, "ai.cl.5": costai,
+    "ai.b.1": apicall, "ai.b.2": rag, "ai.b.3": embed, "ai.b.4": agent, "ai.b.5": evalai,
+    "ai.g.1": responsible, "ai.g.2": gdpr, "ai.g.3": euact, "ai.g.4": policy,
+})
 # lessons that reuse the icon of the matching Intermediate lesson
 COPY = {"av.im4.dhcp": "im4.6", "av.im4.dns": "im4.5", "av.im4.natvlan": "im4.10", "nw.tr.tcp": "im4.7", "im4.23": "im4.8"}
 

@@ -155,7 +155,14 @@ TRACKS.sp6 = [
   { name: "AI and Machine Learning Engineer", color: "#a78bfa", icon: IC.brain, blurb: "Build and run systems that learn from data, including generative AI.", tools: [], certs: ["dataai", "ai901"], paths: [
     T("Machine Learning Fundamentals", "Supervised and unsupervised learning", "Training and test data", "Common algorithms", "Evaluating a model", "Overfitting"),
     T("Generative AI", "How large language models work", "Prompting", "Retrieval-augmented generation", "Fine-tuning basics", "Evaluating AI output"),
-    T("MLOps and Responsible AI", "Deploying a model", "Monitoring drift", "Versioning data and models", "Bias and fairness", "AI governance") ] }
+    T("MLOps and Responsible AI", "Deploying a model", "Monitoring drift", "Versioning data and models", "Bias and fairness", "AI governance") ] },
+  { name: "AI Professional", color: "#f472b6", icon: IC.brain, blurb: "Use AI well and safely in IT, security and the cloud, and learn to build with it.", tools: [], certs: ["ai901"], paths: [
+    T("AI Foundations", "What Is AI? Machine Learning, Deep Learning and LLMs", "How Large Language Models Work", "Prompting: Getting Good Answers from AI", "Hallucinations, Bias and the Limits of AI", "Using AI Safely at Work: Privacy and Data Leaks"),
+    T("AI for IT Support and Administration", "AI Assistants for IT Support", "Writing Scripts and Commands with AI", "AI Copilots in Microsoft 365", "Automating IT Tasks with AI Workflows", "Reviewing and Testing AI-Generated Code"),
+    T("AI in Security Operations", "AI for Alert Triage and Investigation", "Microsoft Security Copilot", "Writing KQL and Detection Rules with AI", "AI-Powered Threats: Phishing, Deepfakes and Prompt Injection", "Securing AI Systems"),
+    T("AI Cloud Services", "Azure AI Services and Azure OpenAI", "AWS AI: Bedrock and SageMaker", "Google Cloud AI: Vertex AI and Gemini", "Vision, Speech and Language AI Services", "Costs and Limits of Cloud AI"),
+    T("Building with AI", "Calling an AI API with Python", "Retrieval-Augmented Generation (RAG)", "Embeddings and Vector Databases", "AI Agents and Tools", "Evaluating AI Output"),
+    T("AI Governance and Safety", "Responsible AI Principles", "AI, Privacy and Data Protection (GDPR)", "The EU AI Act in Plain Words", "Company AI Policy and Risk Assessment") ] }
 ];
 TRACKS.sp7 = [
   { name: "Help Desk Technician", color: "#2dd4bf", icon: IC.headset, blurb: "The first person users call. Fix common problems and pass on the hard ones well.", tools: ["servicenow", "jira"], certs: ["a", "itilf"], paths: [

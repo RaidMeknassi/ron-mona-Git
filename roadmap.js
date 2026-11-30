@@ -234,7 +234,7 @@ const PATHS = [
   { name: "Cloud Computing", color: "#22d3ee", items: ["Microsoft Azure", "Amazon AWS", "Google Cloud", "Cloud Security", "Cloud Administration"] },
   { name: "DevOps and Automation", color: "#a78bfa", items: ["Git and GitHub", "CI/CD", "Docker and Containers", "Kubernetes", "Infrastructure as Code"] },
   { name: "Software Development", color: "#4ade80", items: ["Programming", "Web Development", "Backend Development", "APIs", "Application Development"] },
-  { name: "Data and Artificial Intelligence", color: "#fbbf24", items: ["Databases and SQL", "Data Analysis", "Data Engineering", "Machine Learning", "Artificial Intelligence"] },
+  { name: "Data and Artificial Intelligence", color: "#fbbf24", items: ["Databases and SQL", "Data Analysis", "Data Engineering", "Machine Learning", "AI Foundations", "AI for IT Support and Administration", "AI in Security Operations", "AI Cloud Services", "Building with AI", "AI Governance and Safety"] },
   { name: "IT Support Engineering", color: "#2dd4bf", items: ["Help Desk", "Desktop Support", "Hardware Troubleshooting", "Technical Support"] },
   { name: "Enterprise Systems", title: "Enterprise Systems · SAP & Salesforce Learning Roadmap", color: "#1b90ff",
     items: ["SAP Fundamentals", "SAP Functional Consultant", "SAP Technical Administration", "SAP Development", "SAP Security",
@@ -246,6 +246,12 @@ const PATHS = [
 ];
 /* short focus line shown under a specialization path */
 const PATH_NOTES = {
+  "AI Foundations": "What AI is, how it works and how to use it safely",
+  "AI for IT Support and Administration": "Use AI to work faster as an IT professional",
+  "AI in Security Operations": "AI for the SOC, and defending against AI attacks",
+  "AI Cloud Services": "Azure, AWS and Google Cloud AI services",
+  "Building with AI": "Build simple AI apps, RAG and agents",
+  "AI Governance and Safety": "Privacy, rules and risk when using AI",
   "SAP Fundamentals": "Understand ERP, SAP and S/4HANA",
   "SAP Functional Consultant": "Finance, procurement, sales, HR",
   "SAP Technical Administration": "SAP Basis, HANA, system administration",
@@ -306,6 +312,24 @@ const SPEC_LESSONS = {
   ]},
   "Network Architecture and Design": { path: "Network Engineering", tag: "ARC", lessons: [
     ["nw.ar.1", "Enterprise Network Architecture"], ["nw.ar.2", "Campus Network Design"], ["nw.ar.3", "Capacity Planning"], ["nw.ar.4", "Redundancy and Scalability Design"], ["nw.ar.5", "Network Documentation"]
+  ]},
+  "AI Foundations": { path: "Data and Artificial Intelligence", tag: "AIF", lessons: [
+    ["ai.f.1", "What Is AI? Machine Learning, Deep Learning and LLMs"], ["ai.f.2", "How Large Language Models Work"], ["ai.f.3", "Prompting: Getting Good Answers from AI"], ["ai.f.4", "Hallucinations, Bias and the Limits of AI"], ["ai.f.5", "Using AI Safely at Work: Privacy and Data Leaks"]
+  ]},
+  "AI for IT Support and Administration": { path: "Data and Artificial Intelligence", tag: "AIT", lessons: [
+    ["ai.it.1", "AI Assistants for IT Support"], ["ai.it.2", "Writing Scripts and Commands with AI"], ["ai.it.3", "AI Copilots in Microsoft 365"], ["ai.it.4", "Automating IT Tasks with AI Workflows"], ["ai.it.5", "Reviewing and Testing AI-Generated Code"]
+  ]},
+  "AI in Security Operations": { path: "Data and Artificial Intelligence", tag: "AIS", lessons: [
+    ["ai.sec.1", "AI for Alert Triage and Investigation"], ["ai.sec.2", "Microsoft Security Copilot"], ["ai.sec.3", "Writing KQL and Detection Rules with AI"], ["ai.sec.4", "AI-Powered Threats: Phishing, Deepfakes and Prompt Injection"], ["ai.sec.5", "Securing AI Systems"]
+  ]},
+  "AI Cloud Services": { path: "Data and Artificial Intelligence", tag: "AIC", lessons: [
+    ["ai.cl.1", "Azure AI Services and Azure OpenAI"], ["ai.cl.2", "AWS AI: Bedrock and SageMaker"], ["ai.cl.3", "Google Cloud AI: Vertex AI and Gemini"], ["ai.cl.4", "Vision, Speech and Language AI Services"], ["ai.cl.5", "Costs and Limits of Cloud AI"]
+  ]},
+  "Building with AI": { path: "Data and Artificial Intelligence", tag: "AIB", lessons: [
+    ["ai.b.1", "Calling an AI API with Python"], ["ai.b.2", "Retrieval-Augmented Generation (RAG)"], ["ai.b.3", "Embeddings and Vector Databases"], ["ai.b.4", "AI Agents and Tools"], ["ai.b.5", "Evaluating AI Output"]
+  ]},
+  "AI Governance and Safety": { path: "Data and Artificial Intelligence", tag: "AIG", lessons: [
+    ["ai.g.1", "Responsible AI Principles"], ["ai.g.2", "AI, Privacy and Data Protection (GDPR)"], ["ai.g.3", "The EU AI Act in Plain Words"], ["ai.g.4", "Company AI Policy and Risk Assessment"]
   ]}
 };
 const SPEC_LESSON_KEYS = [];
