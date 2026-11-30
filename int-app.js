@@ -115,7 +115,7 @@
         if (live && !b.classList.contains("is-soon")) location.href = "lesson.html?n=" + encodeURIComponent(n);
       });
       if (!live) b.classList.add("is-soon");
-      if (live && typeof lessonReady === "function" && !lessonReady(n) && !/lab/.test(n)) { b.classList.add("is-soon"); }
+      if (live && typeof lessonReady === "function" && !lessonReady(n)) { b.classList.add("is-soon"); }
       list.appendChild(b);
       if (live) en.items.push({ el: b, n: n });
     });
