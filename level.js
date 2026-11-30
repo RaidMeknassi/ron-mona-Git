@@ -97,7 +97,7 @@
       if (has) tg.appendChild(tag("Lesson", "t-les"));
       if (QUIZZES[n]) tg.appendChild(tag("Quiz", "t-quiz"));
       if (hasLab(n)) tg.appendChild(tag("Lab", "t-lab"));
-      if (!has && !QUIZZES[n] && !hasLab(n)) tg.appendChild(tag("Coming soon", "t-soon"));
+      if (!has && !QUIZZES[n] && !hasLab(n)) { tg.appendChild(tag("Coming soon", "t-soon")); if (typeof markSoon === "function") { markSoon(a); a.classList.add("lc-one-soon"); } }
       list.appendChild(a);
     });
     $("lv-meta").textContent = lv.lessons.length + " lessons · " + c + " / " + lv.lessons.length + " done";

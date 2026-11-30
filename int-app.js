@@ -112,11 +112,12 @@
       ic.innerHTML = '<img src="assets/lesson-icons/' + n + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
       b.addEventListener("click", function (e) {
         e.stopPropagation();
-        if (live) location.href = "lesson.html?n=" + encodeURIComponent(n);
+        if (live && !b.classList.contains("is-soon")) location.href = "lesson.html?n=" + encodeURIComponent(n);
       });
       if (!live) b.classList.add("is-soon");
+      if (live && typeof lessonReady === "function" && !lessonReady(n) && !/lab/.test(n)) { b.classList.add("is-soon"); total--; }
       list.appendChild(b);
-      if (live) en.items.push({ el: b, n: n });
+      if (live && !b.classList.contains("is-soon")) en.items.push({ el: b, n: n });
     });
     return en;
   }

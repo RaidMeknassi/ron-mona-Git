@@ -1497,3 +1497,4 @@ a.cert-node-card.is-soon > * { opacity: .5; filter: grayscale(.6); }
 .ct-logo-hero { background: #ee3124; align-items: center; box-shadow: 0 20px 50px -24px #ef4444; }
 .ct-logo-hero img { width: min(300px, 70%); height: auto; display: block; margin: 0 auto; }
 .ct-logo-hero span { color: #fff; font-weight: 800; }
+a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
