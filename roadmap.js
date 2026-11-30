@@ -609,6 +609,7 @@ const VIDEOS = {
   "nw.tr.tcp": "A28qAyKxKAw", // TCP and UDP Explained
   "im4.23": "HBaDNgnjRQg", // Ports and Network Services Explained
   "im11.lab": "K0IwnB8ER4g", // Lab: Create Your First Cloud Resources
+  "im3.lab": "YCqTrALRcAs", // Linux Server Lab: Install Ubuntu Server in VirtualBox
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
