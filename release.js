@@ -14,6 +14,7 @@ var RELEASE = {
   "im8":  "live",   // Web Fundamentals
   "im10": "live",   // Virtualization and Containers
   "im7":  "live",   // Database Fundamentals
+  "im12": "live",   // Artificial Intelligence
   "im11": "live",   // Cloud Computing
   "im9":  "live",   // Cybersecurity Practices
   /* Advanced modules */
@@ -25,6 +26,7 @@ var RELEASE = {
   "adv-im8":  "soon",   // Web
   "adv-im10": "soon",   // Virtualization and Containers
   "adv-im7":  "soon",   // Databases
+  "adv-im12": "soon",   // Artificial Intelligence
   "adv-im11": "soon",   // Cloud
   "adv-im9":  "soon"    // Cybersecurity
 };

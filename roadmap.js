@@ -173,6 +173,14 @@ const INTERMEDIATE_LEVELS = [
       ["im7.7","Database Relationships"],["im7.4","SQL Fundamentals"],["im7.8","Database Backup and Recovery"],
       ["im7.lab","Lab: Create Your First Database and Run SQL Queries"]
     ]},
+  { id: "im12", name: "Module 8", title: "Artificial Intelligence Fundamentals", color: "#e879f9",
+    desc: "Understand what AI is, how it works and how to use it safely in IT work.",
+    lessons: [
+      ["ai.f.1","What Is AI? Machine Learning, Deep Learning and LLMs"],["ai.f.2","How Large Language Models Work"],
+      ["ai.f.3","Prompting: Getting Good Answers from AI"],["ai.f.4","Hallucinations, Bias and the Limits of AI"],
+      ["ai.f.5","Using AI Safely at Work: Privacy and Data Leaks"],
+      ["im12.lab","Lab: Use AI to Solve a Real IT Problem"]
+    ]},
   { id: "im11", name: "Module 11", title: "Cloud Computing Fundamentals", color: "#22d3ee",
     desc: "Understand cloud infrastructure and services.",
     lessons: [
@@ -234,7 +242,7 @@ const PATHS = [
   { name: "Cloud Computing", color: "#22d3ee", items: ["Microsoft Azure", "Amazon AWS", "Google Cloud", "Cloud Security", "Cloud Administration"] },
   { name: "DevOps and Automation", color: "#a78bfa", items: ["Git and GitHub", "CI/CD", "Docker and Containers", "Kubernetes", "Infrastructure as Code"] },
   { name: "Software Development", color: "#4ade80", items: ["Programming", "Web Development", "Backend Development", "APIs", "Application Development"] },
-  { name: "Data and Artificial Intelligence", color: "#fbbf24", items: ["Databases and SQL", "Data Analysis", "Data Engineering", "Machine Learning", "AI Foundations", "AI for IT Support and Administration", "AI in Security Operations", "AI Cloud Services", "Building with AI", "AI Governance and Safety"] },
+  { name: "Data and Artificial Intelligence", color: "#fbbf24", items: ["Databases and SQL", "Data Analysis", "Data Engineering", "Machine Learning", "Artificial Intelligence"] },
   { name: "IT Support Engineering", color: "#2dd4bf", items: ["Help Desk", "Desktop Support", "Hardware Troubleshooting", "Technical Support"] },
   { name: "Enterprise Systems", title: "Enterprise Systems · SAP & Salesforce Learning Roadmap", color: "#1b90ff",
     items: ["SAP Fundamentals", "SAP Functional Consultant", "SAP Technical Administration", "SAP Development", "SAP Security",
@@ -242,7 +250,8 @@ const PATHS = [
     groups: [
       { title: "SAP", text: "ERP: the system large companies use to run finance, purchasing, sales and HR.", items: ["SAP Fundamentals", "SAP Functional Consultant", "SAP Technical Administration", "SAP Development", "SAP Security"] },
       { title: "Salesforce", text: "CRM: the platform companies use to manage customers, sales and service.", items: ["Salesforce Fundamentals", "Salesforce Administrator", "Salesforce Functional Consultant", "Salesforce Development", "Salesforce Security"] }
-    ] }
+    ] },
+  { name: "Artificial Intelligence", title: "Artificial Intelligence · AI for IT Professionals", color: "#e879f9", items: ["AI Foundations", "AI for IT Support and Administration", "AI in Security Operations", "AI Cloud Services", "Building with AI", "AI Governance and Safety"] }
 ];
 /* short focus line shown under a specialization path */
 const PATH_NOTES = {
@@ -313,22 +322,22 @@ const SPEC_LESSONS = {
   "Network Architecture and Design": { path: "Network Engineering", tag: "ARC", lessons: [
     ["nw.ar.1", "Enterprise Network Architecture"], ["nw.ar.2", "Campus Network Design"], ["nw.ar.3", "Capacity Planning"], ["nw.ar.4", "Redundancy and Scalability Design"], ["nw.ar.5", "Network Documentation"]
   ]},
-  "AI Foundations": { path: "Data and Artificial Intelligence", tag: "AIF", lessons: [
+  "AI Foundations": { path: "Artificial Intelligence", tag: "AIF", lessons: [
     ["ai.f.1", "What Is AI? Machine Learning, Deep Learning and LLMs"], ["ai.f.2", "How Large Language Models Work"], ["ai.f.3", "Prompting: Getting Good Answers from AI"], ["ai.f.4", "Hallucinations, Bias and the Limits of AI"], ["ai.f.5", "Using AI Safely at Work: Privacy and Data Leaks"]
   ]},
-  "AI for IT Support and Administration": { path: "Data and Artificial Intelligence", tag: "AIT", lessons: [
+  "AI for IT Support and Administration": { path: "Artificial Intelligence", tag: "AIT", lessons: [
     ["ai.it.1", "AI Assistants for IT Support"], ["ai.it.2", "Writing Scripts and Commands with AI"], ["ai.it.3", "AI Copilots in Microsoft 365"], ["ai.it.4", "Automating IT Tasks with AI Workflows"], ["ai.it.5", "Reviewing and Testing AI-Generated Code"]
   ]},
-  "AI in Security Operations": { path: "Data and Artificial Intelligence", tag: "AIS", lessons: [
+  "AI in Security Operations": { path: "Artificial Intelligence", tag: "AIS", lessons: [
     ["ai.sec.1", "AI for Alert Triage and Investigation"], ["ai.sec.2", "Microsoft Security Copilot"], ["ai.sec.3", "Writing KQL and Detection Rules with AI"], ["ai.sec.4", "AI-Powered Threats: Phishing, Deepfakes and Prompt Injection"], ["ai.sec.5", "Securing AI Systems"]
   ]},
-  "AI Cloud Services": { path: "Data and Artificial Intelligence", tag: "AIC", lessons: [
+  "AI Cloud Services": { path: "Artificial Intelligence", tag: "AIC", lessons: [
     ["ai.cl.1", "Azure AI Services and Azure OpenAI"], ["ai.cl.2", "AWS AI: Bedrock and SageMaker"], ["ai.cl.3", "Google Cloud AI: Vertex AI and Gemini"], ["ai.cl.4", "Vision, Speech and Language AI Services"], ["ai.cl.5", "Costs and Limits of Cloud AI"]
   ]},
-  "Building with AI": { path: "Data and Artificial Intelligence", tag: "AIB", lessons: [
+  "Building with AI": { path: "Artificial Intelligence", tag: "AIB", lessons: [
     ["ai.b.1", "Calling an AI API with Python"], ["ai.b.2", "Retrieval-Augmented Generation (RAG)"], ["ai.b.3", "Embeddings and Vector Databases"], ["ai.b.4", "AI Agents and Tools"], ["ai.b.5", "Evaluating AI Output"]
   ]},
-  "AI Governance and Safety": { path: "Data and Artificial Intelligence", tag: "AIG", lessons: [
+  "AI Governance and Safety": { path: "Artificial Intelligence", tag: "AIG", lessons: [
     ["ai.g.1", "Responsible AI Principles"], ["ai.g.2", "AI, Privacy and Data Protection (GDPR)"], ["ai.g.3", "The EU AI Act in Plain Words"], ["ai.g.4", "Company AI Policy and Risk Assessment"]
   ]}
 };
@@ -661,6 +670,7 @@ const QUIZZES = {
 
 /* LABS - hands-on lab description per lesson (labs are for subscribers later) */
 const LABS = {
+  "im12.lab": { title: "Lab: Use AI to Solve a Real IT Problem", text: "Pick a real IT problem (a failing script, a confusing error or a ticket to answer). Ask an AI assistant with a clear prompt, check its answer against the official documentation, test the fix in a safe place, and write down what the AI got right and wrong." },
   "im4.lab": { title: "Lab: Build and Test Your Own Small Network", text: "Set up a small network with Cisco Packet Tracer or two virtual machines: give each device an IP address, check it with ipconfig/ip a, test with ping and tracert, look at the ARP table and watch DHCP and DNS at work." },
   "im2.lab": { title: "Lab: Install Windows and Set It Up Like an Admin", text: "Install Windows in a virtual machine, create local users and groups, share a folder with the right NTFS permissions, check services and Event Viewer, and run your first CMD and PowerShell commands." },
   "im3.lab": { title: "Lab: Install Linux and Manage Your First Server", text: "Install Ubuntu or another Linux in a virtual machine, move around the file system, create users and set permissions, install software with the package manager and manage running processes." },
@@ -753,12 +763,13 @@ const TRACKS = {
 /* Advanced level: the same 9 modules as Intermediate. Lessons already published are collected from SPEC_LESSONS; new ones are added below. */
 const ADV_NEW = {"im4": {"tag": "NX", "title": "Addressing, Services and Modern Networks", "lessons": [[1, "VLSM and Address Planning"], [2, "Route Selection"], [3, "IPv6 Transition"], [4, "DHCP Relay and IPv6 SLAAC"], [5, "DNS Zones, Secure DNS and NTP"], [6, "SDN, SD-WAN and VXLAN"], [7, "Zero Trust, SASE and Infrastructure as Code"], [8, "Availability, RTO/RPO and DR Sites"], [9, "Cisco Device Commands"]]}, "im2": {"tag": "AWN", "lessons": [[1, "Windows Server Roles and Features"], [2, "DNS and DHCP on Windows Server"], [3, "Advanced PowerShell Scripting"], [4, "PowerShell Remoting and Automation"], [5, "Windows Performance Monitoring"], [6, "Windows Security Hardening"], [7, "Windows Server Backup and Recovery"], [8, "Troubleshooting Windows Boot and Startup Problems"]]}, "im5": {"tag": "AAD", "lessons": [[1, "Active Directory Sites and Replication"], [2, "FSMO Roles"], [3, "Advanced Group Policy Design and Troubleshooting"], [4, "Kerberos in Depth"], [5, "Active Directory Security and Tiered Administration"], [6, "Hybrid Identity with Microsoft Entra ID Connect"], [7, "Active Directory Backup and Disaster Recovery"]]}, "im8": {"tag": "AWB", "lessons": [[1, "TLS and Certificates in Depth"], [2, "Nginx and Apache Configuration"], [3, "Reverse Proxies and Load Balancers"], [4, "Caching and CDNs"], [5, "Web Application Security and the OWASP Top 10"], [6, "HTTP/2 and HTTP/3"], [7, "Web Performance and Troubleshooting"]]}, "im10": {"tag": "AVC", "lessons": [[1, "VMware vSphere and Hyper-V Administration"], [2, "Live Migration and High Availability for Virtual Machines"], [3, "Docker Images and Dockerfiles"], [4, "Docker Networking and Volumes"], [5, "Docker Compose"], [6, "Kubernetes Fundamentals"], [7, "Container Security"]]}, "im7": {"tag": "ADB", "lessons": [[1, "Advanced SQL: Joins, Subqueries and Window Functions"], [2, "Indexes and Query Optimization"], [3, "Transactions, ACID and Locking"], [4, "Database Replication and High Availability"], [5, "Database Security and Auditing"], [6, "NoSQL Databases in Practice"], [7, "Backup Strategies and Point-in-Time Recovery"]]}, "im11": {"tag": "ACL", "lessons": [[1, "Cloud Identity and Access Management"], [2, "Infrastructure as Code with Terraform"], [3, "Cloud Monitoring and Logging"], [4, "Cloud High Availability and Disaster Recovery"], [5, "Serverless Computing"], [6, "Containers in the Cloud"], [7, "Cloud Cost Management (FinOps)"], [8, "Cloud Security Posture Management"], [9, "Cloud Networking: VPC, NFV and Cloud Gateways"]]}};
 const ADV_FROM_SPEC = {
+  im12: ["AI for IT Support and Administration", "AI in Security Operations", "AI Cloud Services", "Building with AI", "AI Governance and Safety"],
   im4: ["Switching Technologies", "Routing Technologies", "Network Security", "Troubleshooting and Monitoring", "High Availability"],
   im3: ["Linux Server"],
   im9: ["SIEM and Incident Response"]
 };
 const ADV_SEC_NAME = { "Switching Technologies": "Advanced Switching", "Routing Technologies": "Advanced Routing", "Troubleshooting and Monitoring": "Troubleshooting" };
-const ADV_TITLE = { im4: "Advanced Networking" };
+const ADV_TITLE = { im4: "Advanced Networking", im12: "Artificial Intelligence" };
 /* lessons moved here from the Intermediate level (keys unchanged, so videos, quizzes and progress stay) */
 const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
 const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {

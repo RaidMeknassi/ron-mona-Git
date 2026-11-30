@@ -97,6 +97,11 @@ const LEVEL_OBJECTIVES = {
   "Write basic SQL queries",
   "Understand keys, relationships and backups"
  ],
+ "im12": [
+  "Explain what AI, machine learning and large language models are",
+  "Write good prompts and recognise hallucinations and bias",
+  "Use AI at work safely, without leaking private data"
+ ],
  "im11": [
   "Explain the main cloud ideas and service models (IaaS, PaaS, SaaS)",
   "Understand cloud networking and storage",
@@ -142,6 +147,11 @@ const LEVEL_OBJECTIVES = {
   "Write advanced SQL and optimize slow queries",
   "Explain transactions, locking, replication and high availability",
   "Secure, back up and restore databases"
+ ],
+ "adv-im12": [
+  "Use AI for IT support, security operations and automation",
+  "Use Azure, AWS and Google Cloud AI services and build simple AI apps",
+  "Apply privacy rules, the EU AI Act and a company AI policy"
  ],
  "adv-im11": [
   "Manage identities, monitoring and recovery in the cloud",
@@ -398,3 +408,5 @@ const LESSON_OBJECTIVES = {
   Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
 
 (function () { var O = {"im4.34":"Read a subnet mask in binary, find the network and host parts, and write masks in CIDR notation."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
+
+(function () { var O = {"ai.f.1": "Explain AI, machine learning, deep learning and large language models in simple words.", "ai.f.2": "Describe how an LLM predicts text from tokens and what a context window is.", "ai.f.3": "Write clear prompts with a role, context, task and format, and improve weak answers.", "ai.f.4": "Spot hallucinations and bias, and know when not to trust an AI answer.", "ai.f.5": "Use AI at work without leaking passwords, customer data or company secrets.", "ai.it.1": "Use an AI assistant to draft tickets replies and knowledge articles, then check them.", "ai.it.2": "Ask AI for scripts and commands, and understand them before you run them.", "ai.it.3": "Use Microsoft 365 Copilot for mail, documents and meetings, and know its data limits.", "ai.it.4": "Build simple AI workflows that automate repeat IT tasks.", "ai.it.5": "Review, test and secure code written by AI before using it.", "ai.sec.1": "Use AI to sort alerts, summarise incidents and speed up investigation.", "ai.sec.2": "Understand what Microsoft Security Copilot does and how analysts use it.", "ai.sec.3": "Write and check KQL queries and detection rules with AI help.", "ai.sec.4": "Recognise AI-powered phishing, deepfakes and prompt injection, and how to defend.", "ai.sec.5": "Protect AI systems: data, models, access and abuse.", "ai.cl.1": "Know the main Azure AI services and what Azure OpenAI offers.", "ai.cl.2": "Know AWS Bedrock and SageMaker and when to use each.", "ai.cl.3": "Know Vertex AI and Gemini on Google Cloud.", "ai.cl.4": "Use ready-made vision, speech and language AI services.", "ai.cl.5": "Understand cloud AI pricing, quotas and limits, and control the cost.", "ai.b.1": "Call an AI API from Python and handle the answer.", "ai.b.2": "Explain retrieval-augmented generation and how it answers from your own documents.", "ai.b.3": "Explain embeddings and how vector databases find similar content.", "ai.b.4": "Explain how AI agents use tools to complete tasks, and their risks.", "ai.b.5": "Test and score AI output so you can trust and improve it.", "ai.g.1": "Apply the main responsible AI principles: fairness, privacy, safety and accountability.", "ai.g.2": "Handle personal data correctly when using AI under GDPR.", "ai.g.3": "Explain the EU AI Act risk levels in plain words.", "ai.g.4": "Write a simple company AI policy and run a basic AI risk assessment.", "im12.lab": "Apply what you learned in a hands-on lab: ask AI for help with a real IT problem, check the answer, test the fix and note what the AI got wrong."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();

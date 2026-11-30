@@ -8,7 +8,7 @@ var SPEC_TREE = {
   sp2: { title: "Systems Engineering Learning Roadmap", sub: "From managing one server to running a company's whole infrastructure. Start with the foundations, then pick the career that fits you.",
     base: [["Windows Administration", "level.html?l=im2", "Intermediate Module 2"], ["Linux Administration", "level.html?l=im3", "Intermediate Module 3"]], note: "Systems Engineering Career Skills" },
   sp3: { title: "Cloud Computing Learning Roadmap", sub: "Learn one cloud well first. The ideas are the same in Azure, AWS and Google Cloud, only the names change.",
-    base: [["Networking and Linux Basics", "intermediate.html", "Intermediate Modules 1 and 3", ["im4", "im3"]], ["Cloud Computing Fundamentals", "level.html?l=im11", "Intermediate Module 8"]], note: "Cloud Career Skills" },
+    base: [["Networking and Linux Basics", "intermediate.html", "Intermediate Modules 1 and 3", ["im4", "im3"]], ["Cloud Computing Fundamentals", "level.html?l=im11", "Intermediate Module 9"]], note: "Cloud Career Skills" },
   sp4: { title: "DevOps and Automation Learning Roadmap", sub: "DevOps joins development and operations: build, test, release and run software automatically and reliably.",
     base: [["Linux Administration", "level.html?l=im3", "Intermediate Module 3"], ["Virtualization and Containers", "level.html?l=im10", "Intermediate Module 6"]], note: "DevOps Career Skills" },
   sp5: { title: "Software Development Learning Roadmap", sub: "Learn to build software: start with one language and the web basics, then choose what you want to build.",
@@ -18,7 +18,9 @@ var SPEC_TREE = {
   sp7: { title: "IT Support Engineering Learning Roadmap", sub: "The most common way into IT. Grow from answering the first call to running the whole service desk.",
     base: [["Beginner Levels 0 to 5", "index.html#map", "The Beginner road map"], ["IT Support Fundamentals", "level.html?l=l55", "Beginner Level 5.1"]], note: "IT Support Career Skills" },
   sp8: { title: "Enterprise Systems · SAP & Salesforce Learning Roadmap", sub: "The big business systems companies run on. SAP is the ERP (finance, purchasing, HR); Salesforce is the CRM (customers, sales, service).",
-    base: [["Business Process Basics", null, "How companies buy, sell and report"], ["Database Fundamentals", "level.html?l=im7", "Intermediate Module 7"]], note: "Enterprise Systems Career Skills" }
+    base: [["Business Process Basics", null, "How companies buy, sell and report"], ["Database Fundamentals", "level.html?l=im7", "Intermediate Module 7"]], note: "Enterprise Systems Career Skills" },
+  sp9: { title: "Artificial Intelligence Learning Roadmap", sub: "Use AI well in IT, security and the cloud, learn to build with it, and know the rules. Start with the AI basics, then choose your direction.",
+    base: [["AI Fundamentals", "level.html?l=im12", "Intermediate Module 8"], ["Python Basics", "language.html?l=python", "Languages"]], note: "AI Career Skills" }
 };
 var IC = {   // simple line icons for the career headers
   server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
@@ -155,14 +157,7 @@ TRACKS.sp6 = [
   { name: "AI and Machine Learning Engineer", color: "#a78bfa", icon: IC.brain, blurb: "Build and run systems that learn from data, including generative AI.", tools: [], certs: ["dataai", "ai901"], paths: [
     T("Machine Learning Fundamentals", "Supervised and unsupervised learning", "Training and test data", "Common algorithms", "Evaluating a model", "Overfitting"),
     T("Generative AI", "How large language models work", "Prompting", "Retrieval-augmented generation", "Fine-tuning basics", "Evaluating AI output"),
-    T("MLOps and Responsible AI", "Deploying a model", "Monitoring drift", "Versioning data and models", "Bias and fairness", "AI governance") ] },
-  { name: "AI Professional", color: "#f472b6", icon: IC.brain, blurb: "Use AI well and safely in IT, security and the cloud, and learn to build with it.", tools: [], certs: ["ai901"], paths: [
-    T("AI Foundations", "What Is AI? Machine Learning, Deep Learning and LLMs", "How Large Language Models Work", "Prompting: Getting Good Answers from AI", "Hallucinations, Bias and the Limits of AI", "Using AI Safely at Work: Privacy and Data Leaks"),
-    T("AI for IT Support and Administration", "AI Assistants for IT Support", "Writing Scripts and Commands with AI", "AI Copilots in Microsoft 365", "Automating IT Tasks with AI Workflows", "Reviewing and Testing AI-Generated Code"),
-    T("AI in Security Operations", "AI for Alert Triage and Investigation", "Microsoft Security Copilot", "Writing KQL and Detection Rules with AI", "AI-Powered Threats: Phishing, Deepfakes and Prompt Injection", "Securing AI Systems"),
-    T("AI Cloud Services", "Azure AI Services and Azure OpenAI", "AWS AI: Bedrock and SageMaker", "Google Cloud AI: Vertex AI and Gemini", "Vision, Speech and Language AI Services", "Costs and Limits of Cloud AI"),
-    T("Building with AI", "Calling an AI API with Python", "Retrieval-Augmented Generation (RAG)", "Embeddings and Vector Databases", "AI Agents and Tools", "Evaluating AI Output"),
-    T("AI Governance and Safety", "Responsible AI Principles", "AI, Privacy and Data Protection (GDPR)", "The EU AI Act in Plain Words", "Company AI Policy and Risk Assessment") ] }
+    T("MLOps and Responsible AI", "Deploying a model", "Monitoring drift", "Versioning data and models", "Bias and fairness", "AI governance") ] }
 ];
 TRACKS.sp7 = [
   { name: "Help Desk Technician", color: "#2dd4bf", icon: IC.headset, blurb: "The first person users call. Fix common problems and pass on the hard ones well.", tools: ["servicenow", "jira"], certs: ["a", "itilf"], paths: [
@@ -199,4 +194,18 @@ TRACKS.sp8 = [
   { name: "Salesforce Consultant and Developer", color: "#a78bfa", icon: IC.code, blurb: "Design Salesforce solutions and build what clicks cannot do.", tools: [], certs: [], paths: [
     T("Salesforce Functional Consultant", "Discovery and requirements", "Sales process design", "Service process design", "User adoption", "Solution documentation"),
     T("Salesforce Development", "Apex basics", "Lightning Web Components", "SOQL queries", "Integrations", "Testing and deployment") ] }
+];
+
+TRACKS.sp9 = [
+  { name: "AI Practitioner", color: "#e879f9", icon: IC.brain, blurb: "Understand AI and use it every day to work faster and safer in IT.", tools: [], certs: ["ai901"], paths: [
+    T("AI Foundations", "What AI is", "How LLMs work", "Prompting", "Limits and hallucinations", "Using AI safely at work"),
+    T("AI for IT Support and Administration", "AI for support", "Scripts with AI", "Copilots in Microsoft 365", "Automation workflows", "Testing AI code") ] },
+  { name: "AI Security Specialist", color: "#f87171", icon: IC.shield || IC.brain, blurb: "Use AI in the SOC and defend against AI-powered attacks.", tools: [], certs: ["secai"], paths: [
+    T("AI in Security Operations", "Alert triage", "Security Copilot", "KQL with AI", "AI-powered threats", "Securing AI systems") ] },
+  { name: "AI Cloud Engineer", color: "#22d3ee", icon: IC.cloud, blurb: "Run AI services on Azure, AWS and Google Cloud.", tools: [], certs: ["ai901"], paths: [
+    T("AI Cloud Services", "Azure AI", "AWS AI", "Google Cloud AI", "Vision, speech and language", "Costs and limits") ] },
+  { name: "AI Application Builder", color: "#4ade80", icon: IC.terminal, blurb: "Build simple AI apps, search over your own documents and agents.", tools: [], certs: ["dataai"], paths: [
+    T("Building with AI", "AI APIs with Python", "RAG", "Embeddings", "Agents", "Evaluation") ] },
+  { name: "AI Governance Specialist", color: "#fbbf24", icon: IC.layers, blurb: "Keep AI use legal, private and safe for the company.", tools: [], certs: [], paths: [
+    T("AI Governance and Safety", "Responsible AI", "GDPR and privacy", "EU AI Act", "Company AI policy") ] }
 ];

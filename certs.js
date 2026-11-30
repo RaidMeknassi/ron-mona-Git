@@ -5,7 +5,7 @@
 (function () {
   var LEVELS_F = [["b", "Beginner"], ["i", "Intermediate"], ["a", "Advanced"]];
   var STAGE = { l02: "b", l3: "b", l4: "b", l5: "b", l6: "i", l7: "a", b: "b", i: "i", a: "a" };
-  var SPECS_F = ["Cybersecurity", "Network Engineering", "Systems Engineering", "Cloud Computing", "DevOps and Automation", "Software Development", "Data and Artificial Intelligence", "IT Support Engineering"];
+  var SPECS_F = ["Cybersecurity", "Network Engineering", "Systems Engineering", "Cloud Computing", "DevOps and Automation", "Software Development", "Data and Artificial Intelligence", "Artificial Intelligence", "IT Support Engineering"];
   var V = { CompTIA: "#ef4444", Cisco: "#0ea5e9", Microsoft: "#38bdf8", Google: "#34a853", AWS: "#f59e0b", "Red Hat": "#f43f5e", ISC2: "#84cc16", PeopleCert: "#a855f7", "Scrum.org": "#38bdf8", "Scrum Alliance": "#fb923c", PMI: "#a78bfa", "Scaled Agile": "#22d3ee", ServiceNow: "#62d84e", Atlassian: "#2684ff", Salesforce: "#c084fc", HashiCorp: "#8b5cf6", GitHub: "#94a3b8", VMware: "#2dd4bf", "Python Institute": "#facc15", CNCF: "#3b82f6", OffSec: "#fb923c" };
   /* [name, vendor, badge text, levels, specializations] */
   var C = [

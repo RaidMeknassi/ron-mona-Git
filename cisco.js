@@ -6,7 +6,7 @@
     ccstsec: ["CCST Cybersecurity", "Entry", "Security basics: threats, network and endpoint security, vulnerability assessment and incident handling.", ""],
     ccstit: ["CCST IT Support", "Entry", "Help desk skills: hardware, operating systems, troubleshooting and customer support.", ""],
     ccna: ["CCNA", "Associate", "The classic network engineer exam: switching, routing, IP services, security and automation basics.", "Recommended in Advanced Module 1: Networking"],
-    ccnacyber: ["CCNA Cybersecurity", "Associate", "SOC analyst skills: security monitoring, host and network analysis, and incident response. Formerly CyberOps Associate.", "Recommended after Intermediate Module 9: Cybersecurity"],
+    ccnacyber: ["CCNA Cybersecurity", "Associate", "SOC analyst skills: security monitoring, host and network analysis, and incident response. Formerly CyberOps Associate.", "Recommended after Intermediate Module 10: Cybersecurity"],
     ccnaauto: ["CCNA Automation", "Associate", "Network automation and programming: APIs, Python, Cisco platforms and DevOps basics. Formerly DevNet Associate.", ""],
     ccnpent: ["CCNP Enterprise", "Professional", "Enterprise networks: one core exam (ENCOR) plus one concentration such as advanced routing, SD-WAN or wireless.", "Network Engineering specialization"],
     ccnpsec: ["CCNP Security", "Professional", "Network security: firewalls, VPNs, identity and secure access, with a core exam plus one concentration.", "Network Engineering specialization"],

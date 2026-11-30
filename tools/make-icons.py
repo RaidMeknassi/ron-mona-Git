@@ -283,7 +283,10 @@ def euact(d):
 def policy(d):
     R(d, 26, 44, 70, 78, W, 4); L(d, [(34, 54), (62, 54)], (20, 40, 90), 2); L(d, [(34, 62), (62, 62)], (20, 40, 90), 2); L(d, [(46, 70), (50, 74), (60, 66)], G, 3)
 
+def ailab(d):
+    R(d, 30, 44, 66, 56, W, 3); L(d, [(38, 56), (38, 72), (58, 72), (58, 56)], W, 3); dot(d, 48, 66, 4, Y); text(d, (48, 50), "AI", 8, (20, 40, 90))
 GLYPHS.update({
+    "im12.lab": ailab,
     "ai.f.1": aiwhat, "ai.f.2": llm, "ai.f.3": prompt, "ai.f.4": halluc, "ai.f.5": safe,
     "ai.it.1": support, "ai.it.2": scriptai, "ai.it.3": copilot, "ai.it.4": workflow, "ai.it.5": review,
     "ai.sec.1": triage, "ai.sec.2": seccopilot, "ai.sec.3": kql, "ai.sec.4": aithreat, "ai.sec.5": secai,

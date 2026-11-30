@@ -46,6 +46,7 @@
   mapEl.appendChild(br2);
   mapEl.appendChild(mid2);
   var mid3 = document.createElement("div"); mid3.className = "final"; mapEl.appendChild(mid3);
+  var mid6 = document.createElement("div"); mid6.className = "final"; mapEl.appendChild(mid6);   // AI, between Databases and Cloud
   var mid4 = document.createElement("div"); mid4.className = "final"; mapEl.appendChild(mid4);
   var mid5 = document.createElement("div"); mid5.className = "final"; mapEl.appendChild(mid5);
   // recommended ITIL certification at the end of the tree
@@ -132,12 +133,13 @@
   makeLevel(INTERMEDIATE_LEVELS[4], br2,   false); // 4 Web
   makeLevel(INTERMEDIATE_LEVELS[5], mid2,  false); // 5 Virtualization
   makeLevel(INTERMEDIATE_LEVELS[6], mid3,  false); // 6 Databases
-  makeLevel(INTERMEDIATE_LEVELS[7], mid4,  false); // 7 Cloud
-  makeLevel(INTERMEDIATE_LEVELS[8], mid5,  false); // 8 Cybersecurity
+  makeLevel(INTERMEDIATE_LEVELS[7], mid6,  false); // 7 Artificial Intelligence
+  makeLevel(INTERMEDIATE_LEVELS[8], mid4,  false); // 8 Cloud
+  makeLevel(INTERMEDIATE_LEVELS[9], mid5,  false); // 9 Cybersecurity
 
   /* ---- connecting lines ---- */
   function drawRoad() {
-    if (!svg || !road || entries.length < 9) return;
+    if (!svg || !road || entries.length < 10) return;
     var base = road.getBoundingClientRect();
     svg.setAttribute("viewBox", "0 0 " + base.width + " " + base.height);
     var stacked = window.innerWidth <= 720;
@@ -158,12 +160,12 @@
     }
 
     if (stacked) {
-      for (var k = 0; k < 8; k++) link(k, k + 1);   // straight chain on phones
+      for (var k = 0; k < 9; k++) link(k, k + 1);   // straight chain on phones
     } else {
       link(0, 1); link(0, 2);        // Networking splits to Windows & Linux
       link(1, 3); link(2, 4);        // Windows -> AD, Linux -> Web
       link(3, 5); link(4, 5);        // join at Virtualization
-      link(5, 6); link(6, 7); link(7, 8); // Databases -> Cloud -> Cybersecurity
+      link(5, 6); link(6, 7); link(7, 8); link(8, 9); // Databases -> AI -> Cloud -> Cybersecurity
     }
     if (recCard) {
       var rc = recCard.getBoundingClientRect();
@@ -172,7 +174,7 @@
         var x1 = a.left + a.width / 2 - base.left, y1 = a.bottom - base.top, x2 = rc.left + rc.width / 2 - base.left, y2 = rc.top - base.top, my = (y1 + y2) / 2;
         out += '<path stroke="#34d399" stroke-dasharray="6 5" opacity="0.7" d="M' + x1 + " " + y1 + " C" + x1 + " " + my + "," + x2 + " " + my + "," + x2 + " " + y2 + '"/>';
       }
-      dash(8);
+      dash(9);
       var ac = agileCard.getBoundingClientRect();
       out += '<path stroke="#f59e0b" stroke-dasharray="6 5" opacity="0.7" d="M' + (rc.left + rc.width / 2 - base.left) + " " + (rc.bottom - base.top) + " L" + (ac.left + ac.width / 2 - base.left) + " " + (ac.top - base.top) + '"/>';
     }

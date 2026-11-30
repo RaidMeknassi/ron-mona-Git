@@ -36,7 +36,7 @@
   var row = el("div", "nt-row nt-join nt-two"); row.style.setProperty("--n", 2);
   row.appendChild(chain(IL[1], IL[3])); row.appendChild(chain(IL[2], IL[4]));
   map.appendChild(row); map.appendChild(link());
-  [5, 6, 7, 8].forEach(function (k, j) { map.appendChild(node(IL[k], true)); if (j < 3) map.appendChild(link()); });
+  [5, 6, 7, 8, 9].forEach(function (k, j) { map.appendChild(node(IL[k], true)); if (j < 4) map.appendChild(link()); });
   if (typeof itilRecCard === "function") {
     [["itilpath", "#34d399"], ["agile", "#f59e0b"]].forEach(function (c) {
       var card = itilRecCard(c[0]); if (!card) return;
@@ -48,7 +48,7 @@
 
   /* lessons by module */
   var h = el("div", "adv-stage"); h.style.marginTop = "34px"; h.appendChild(el("h2", "", "Lessons by module")); h.appendChild(el("p", "", "Open a lesson, or open the module page for its objective.")); root.appendChild(h);
-  [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function (k) {
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(function (k) {
     var lv = IL[k]; root.appendChild(link());
     var box = el("div", "adv-mod im-mod"); box.id = lv.id; box.style.setProperty("--c", lv.color);
     var hd = el("a", "im-mod-h"); hd.href = "level.html?l=" + lv.id; hd.appendChild(el("h3", "", lv.name + " · " + lv.title)); hd.appendChild(el("span", "", "Objective and lessons →")); box.appendChild(hd);

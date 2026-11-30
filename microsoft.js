@@ -4,7 +4,7 @@
 (function () {
   var TR = [
     { id: "azure", name: "Azure and Infrastructure", sub: "Cloud and server administration", color: "#38bdf8", certs: [
-      ["AZ-900", "Azure Fundamentals", "F", "Cloud concepts, core Azure services, pricing and security basics.", "Recommended after Intermediate Module 8: Cloud"],
+      ["AZ-900", "Azure Fundamentals", "F", "Cloud concepts, core Azure services, pricing and security basics.", "Recommended after Intermediate Module 9: Cloud"],
       ["AZ-104", "Azure Administrator", "A", "Manage Azure identities, storage, virtual machines, networks and monitoring.", ""],
       ["AZ-700", "Azure Network Engineer", "A", "Design and run Azure networking: virtual networks, VPN, load balancing and private access.", "Network Engineering specialization"],
       ["AZ-802", "Windows Server Administrator", "A", "Active Directory, DNS, DHCP, storage and hybrid Windows Server. Replaced AZ-800 and AZ-801.", ""],
