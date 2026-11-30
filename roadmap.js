@@ -566,6 +566,15 @@ const VIDEOS = {
   "im4.7": "AyKJAzFls38", // What are TCP and UDP?
   "im4.8": "Gy7_qht2I2c", // What is a Port?
   "im4.24": "wHJvocTaAIA", // What is Routing?
+  "im4.34": "CIGkYcGbTV4", // Subnet Masks and CIDR Explained Simply
+  "im4.21": "zHVQUa4GWuk", // Subnetting Step by Step
+  "im4.22": "c2WkdUfSK_8", // ARP and the Default Gateway Explained
+  "av.im4.dhcp": "LMf0GoDaklo", // DHCP and DORA Explained
+  "av.im4.dns": "hfNrUw4zJWo", // DNS and Name Resolution Explained
+  "im4.9": "g3TD0LwCU5k", // Routing Fundamentals
+  "im4.11": "eCfj9p-EqIo", // Network Troubleshooting Method
+  "nw.tr.tcp": "A28qAyKxKAw", // TCP and UDP Explained
+  "im4.23": "HBaDNgnjRQg", // Ports and Network Services Explained
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
@@ -727,7 +736,7 @@ const ADV_FROM_SPEC = {
 const ADV_SEC_NAME = { "Switching Technologies": "Advanced Switching", "Routing Technologies": "Advanced Routing", "Troubleshooting and Monitoring": "Troubleshooting" };
 const ADV_TITLE = { im4: "Advanced Networking" };
 /* lessons moved here from the Intermediate level (keys unchanged, so videos, quizzes and progress stay) */
-const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.2", "Subnet Masks and CIDR"], ["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
+const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
 const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   var rows = [], sections = [];
   if (ADV_EXTRA[lv.id]) { var ex = ADV_EXTRA[lv.id]; sections.push({ title: ex.title, from: 0 }); ex.rows.forEach(function (r, k) { LBL[r[0]] = ex.tag + "." + (k + 1); rows.push(r); }); }

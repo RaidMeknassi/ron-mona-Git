@@ -87,6 +87,7 @@
   <url><loc>https://10minitroadmap.com/learn/icmp-how-devices-test-connectivity/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/nat-and-vlans/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/the-osi-model-a-deeper-look/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/subnet-masks-and-cidr/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/what-a-windows-admin-does/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/managing-users-and-groups/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/ntfs-permissions-and-file-sharing/</loc><lastmod>2026-11-30</lastmod></url>
@@ -152,7 +153,15 @@
   <url><loc>https://10minitroadmap.com/learn/firewalls-and-endpoint-security/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/vulnerabilities-and-vulnerability-assessment/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/incident-response-basics/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/subnetting-practice/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/arp-and-default-gateway/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/dhcp-and-the-dora-process/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/nat-and-vlan-fundamentals/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/dns-resolution/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/routing-fundamentals/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/network-troubleshooting-methodology/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/tcp-and-udp-in-action/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/ports-and-network-services/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-the-kernel/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-processes/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-threads/</loc><lastmod>2026-11-30</lastmod></url>

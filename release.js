@@ -17,7 +17,7 @@ var RELEASE = {
   "im11": "live",   // Cloud Computing
   "im9":  "live",   // Cybersecurity Practices
   /* Advanced modules */
-  "adv-im4":  "soon",   // Networking
+  "adv-im4":  "live",   // Networking
   "adv-im1":  "live",   // Operating System Internals
   "adv-im2":  "soon",   // Windows
   "adv-im3":  "soon",   // Linux

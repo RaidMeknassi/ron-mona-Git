@@ -138,6 +138,88 @@ GLYPHS = {
     "av.im4.7": zerotrust, "av.im4.8": avail, "av.im4.9": cisco, "av.im11.9": cloudnet,
 }
 
+# ---------- Advanced Networking (existing lessons) ----------
+def dnsttl(d): R(d, 22, 44, 74, 76, W, 6); text(d, (48, 54), "TTL", 11, (44, 83, 197)); text(d, (48, 68), "300s", 9, O)
+def dnsrec(d):
+    for i, (t, col) in enumerate((("A", C), ("MX", Y), ("CNAME", G))): R(d, 22, 42 + i * 12, 74, 51 + i * 12, col, 2); text(d, (48, 46.5 + i * 12), t, 7, (20, 30, 60))
+def ethsw(d):
+    R(d, 20, 50, 76, 64, W, 3); [R(d, 25 + k * 9, 55, 31 + k * 9, 60, (44, 83, 197), 1) for k in range(6)]
+    arrow(d, 28, 74, 46, 74, G, 3); arrow(d, 68, 44, 50, 44, C, 3)
+def vlancfg(d):
+    for i, col in enumerate((C, Y, G)): R(d, 22, 43 + i * 12, 74, 52 + i * 12, col, 2); text(d, (35, 47.5 + i * 12), "V" + str(10 * (i + 1)), 7, (20, 30, 60))
+def trunk(d):
+    R(d, 18, 52, 34, 68, W, 3); R(d, 62, 52, 78, 68, W, 3)
+    for k, col in enumerate((C, Y, G)): L(d, [(34, 55 + k * 5), (62, 55 + k * 5)], col, 3)
+    text(d, (48, 44), "802.1Q", 7, W)
+def stp(d):
+    pts = [(48, 44), (28, 74), (68, 74)]; L(d, [pts[0], pts[1]], G, 3); L(d, [pts[0], pts[2]], G, 3)
+    L(d, [pts[1], (40, 74)], P, 3); L(d, [(56, 74), pts[2]], P, 3); text(d, (48, 74), "X", 9, P); [dot(d, x, y, 6, W) for x, y in pts]
+def lacp(d):
+    R(d, 18, 50, 32, 70, W, 3); R(d, 64, 50, 78, 70, W, 3)
+    for k in range(4): L(d, [(32, 54 + k * 4), (64, 54 + k * 4)], Y, 2)
+    arc(d, 48, 60, 12, 0, 360, C, 2)
+def vlantrouble(d): vlancfg(d); text(d, (64, 60), "?", 18, P)
+def staticroute(d):
+    dot(d, 26, 60, 7, W); dot(d, 70, 60, 7, W); arrow(d, 33, 60, 62, 60, Y, 4); text(d, (48, 46), "0.0.0.0/0", 7, C)
+def dynroute(d):
+    pts = [(28, 46), (68, 46), (28, 74), (68, 74), (48, 60)]
+    for a in pts[:4]: L(d, [a, pts[4]], C, 2)
+    L(d, [pts[0], pts[1]], C, 2); L(d, [pts[2], pts[3]], C, 2); [dot(d, x, y, 6, W) for x, y in pts]; dot(d, 48, 60, 6, Y)
+def ospf(d): R(d, 20, 46, 76, 74, G, 6); text(d, (48, 60), "OSPF", 13, (10, 50, 30))
+def eigrp(d): R(d, 20, 46, 76, 74, C, 6); text(d, (48, 60), "EIGRP", 11, (20, 40, 90))
+def bgp(d):
+    arc(d, 48, 60, 18, 0, 360, W, 3); L(d, [(30, 60), (66, 60)], W, 2); arc(d, 48, 60, 9, 270, 450, W, 2); arc(d, 48, 60, 9, 90, 270, W, 2)
+    R(d, 54, 66, 78, 78, Y, 3); text(d, (66, 72), "BGP", 7, (60, 40, 0))
+def redistrib(d):
+    R(d, 18, 46, 40, 74, G, 4); text(d, (29, 60), "A", 12, (10, 50, 30)); R(d, 56, 46, 78, 74, C, 4); text(d, (67, 60), "B", 12, (20, 40, 90))
+    arrow(d, 40, 54, 55, 54, W, 2); arrow(d, 56, 66, 41, 66, W, 2)
+def v6route(d): dot(d, 26, 66, 7, W); dot(d, 70, 66, 7, W); arrow(d, 33, 66, 62, 66, C, 4); text(d, (48, 48), "IPv6", 12, C)
+def netsec(d):
+    d.polygon([(48 * S, 40 * S), (70 * S, 47 * S), (68 * S, 64 * S), (48 * S, 80 * S), (28 * S, 64 * S), (26 * S, 47 * S)], fill=C)
+    for x in (40, 48, 56): dot(d, x, 60, 3, (20, 40, 90))
+def firewall(d):
+    for r in range(4):
+        for c in range(3): R(d, 22 + c * 18 + (9 if r % 2 else 0) - (9 if r % 2 and c == 2 else 0), 42 + r * 9, 38 + c * 18 + (9 if r % 2 else 0) - (9 if r % 2 and c == 2 else 0), 49 + r * 9, O, 1)
+def acl(d):
+    for i, (ok, col) in enumerate(((True, G), (False, P), (True, G))):
+        R(d, 22, 43 + i * 12, 74, 52 + i * 12, W, 2); text(d, (30, 47.5 + i * 12), "✓" if ok else "✗", 8, col)
+        R(d, 38, 46 + i * 12, 68, 49 + i * 12, (150, 170, 210), 1)
+def vpn(d):
+    dot(d, 24, 62, 7, W); dot(d, 72, 62, 7, W); R(d, 31, 56, 65, 68, G, 6)
+    R(d, 42, 54, 54, 66, Y, 2); arc(d, 48, 53, 5, 180, 360, Y, 3)
+def segment(d):
+    R(d, 18, 44, 44, 76, C, 4, 3, False); R(d, 52, 44, 78, 76, Y, 4, 3, False)
+    [dot(d, 26 + (k % 2) * 10, 54 + (k // 2) * 12, 3, C) for k in range(4)]; [dot(d, 60 + (k % 2) * 10, 54 + (k // 2) * 12, 3, Y) for k in range(4)]
+def securemgmt(d):
+    R(d, 20, 42, 76, 78, (20, 24, 40), 4); text(d, (40, 54), "ssh", 10, G, True); R(d, 52, 62, 68, 74, Y, 2); arc(d, 60, 62, 5, 180, 360, Y, 3)
+def diag(d):
+    R(d, 20, 42, 76, 78, (20, 24, 40), 4); text(d, (48, 54), "ping", 10, G, True); text(d, (48, 68), "tracert", 8, C, True)
+def wireshark(d):
+    for k, col in enumerate((C, W, Y, W, G)): R(d, 20, 42 + k * 7, 76, 47 + k * 7, col, 1)
+    arc(d, 64, 66, 9, 0, 360, (44, 83, 197), 4); arc(d, 64, 66, 9, 0, 360, W, 2); L(d, [(70, 72), (78, 80)], W, 4)
+def snmp(d):
+    R(d, 20, 42, 76, 78, W, 4)
+    for k, (h, col) in enumerate(((14, G), (24, C), (10, Y), (20, O))): R(d, 27 + k * 12, 72 - h, 35 + k * 12, 72, col, 1)
+def perf(d):
+    arc(d, 48, 68, 24, 180, 360, W, 5); L(d, [(48, 68), (62, 52)], Y, 4); dot(d, 48, 68, 4, Y)
+def hsrp(d):
+    dot(d, 32, 48, 8, G); dot(d, 64, 48, 8, (150, 170, 210)); text(d, (32, 48), "A", 8, (10, 50, 30)); text(d, (64, 48), "S", 8, (40, 50, 80))
+    L(d, [(32, 56), (48, 70)], W, 3); L(d, [(64, 56), (48, 70)], W, 2); dot(d, 48, 74, 6, C)
+def redundant(d):
+    dot(d, 26, 60, 7, W); dot(d, 70, 60, 7, W)
+    arc(d, 48, 72, 26, 205, 335, G, 3); arc(d, 48, 48, 26, 25, 155, C, 3)
+def failover(d):
+    arc(d, 48, 60, 16, 30, 330, G, 5); L(d, [(62, 50), (66, 42)], G, 4); L(d, [(62, 50), (70, 54)], G, 4); dot(d, 48, 60, 5, W)
+
+GLYPHS.update({
+    "av.im4.ttl": dnsttl, "av.im4.rec": dnsrec, "nw.sw.1": ethsw, "nw.sw.2": vlancfg, "nw.sw.3": trunk, "nw.sw.4": stp, "nw.sw.5": lacp, "nw.sw.6": vlantrouble,
+    "nw.rt.2": staticroute, "nw.rt.3": dynroute, "nw.rt.4": ospf, "nw.rt.7": eigrp, "nw.rt.5": bgp, "nw.rt.8": redistrib, "nw.rt.6": v6route,
+    "nw.ns.5": netsec, "nw.ns.1": firewall, "nw.ns.2": acl, "nw.ns.3": vpn, "nw.ns.4": segment, "nw.ns.6": securemgmt,
+    "nw.tr.2": diag, "nw.tr.3": wireshark, "nw.tr.4": snmp, "nw.tr.5": perf, "nw.ha.1": hsrp, "nw.ha.2": redundant, "nw.ha.3": failover,
+})
+# lessons that reuse the icon of the matching Intermediate lesson
+COPY = {"av.im4.dhcp": "im4.6", "av.im4.dns": "im4.5", "av.im4.natvlan": "im4.10", "nw.tr.tcp": "im4.7", "im4.23": "im4.8"}
+
 if __name__ == "__main__":
     tile = base(); made = []
     for key, fn in GLYPHS.items():
@@ -145,4 +227,8 @@ if __name__ == "__main__":
         if os.path.exists(path): continue
         layer = Image.new("RGBA", (96 * S, 96 * S), (0, 0, 0, 0)); fn(ImageDraw.Draw(layer))
         im = tile.copy(); im.alpha_composite(layer.resize((96, 96), Image.LANCZOS)); im.save(path); made.append(key)
+    import shutil
+    for key, src in COPY.items():
+        path = os.path.join(OUT, key + ".png")
+        if not os.path.exists(path): shutil.copy(os.path.join(OUT, src + ".png"), path); made.append(key)
     print("made", len(made), made)
