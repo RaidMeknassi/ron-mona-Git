@@ -611,6 +611,10 @@ const VIDEOS = {
   "im11.lab": "K0IwnB8ER4g", // Lab: Create Your First Cloud Resources
   "im3.lab": "YCqTrALRcAs", // Linux Server Lab: Install Ubuntu Server in VirtualBox
   "im2.lab": "jCP8brgTM-U", // Lab: Install Windows in VirtualBox and Set It Up Like an Admin
+  "im8.lab": "w2rmJ_ADNFA", // Lab: Create Your Own Website and Put It Online Free with GitHub Pages
+  "im5.lab": "9zcaZ5Qxhac", // Lab: Install Active Directory and Build Your First Domain
+  "im7.lab": "46plQDLjkYM", // Lab: Create Your First Database and Run SQL Queries
+  "im10.lab": "-E6SdHkPvP8", // Lab: Create Your First Virtual Machine and Container
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
