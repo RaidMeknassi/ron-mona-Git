@@ -31,14 +31,22 @@
   // pyramid
   var pyr = el("section", "pyr"); pyr.setAttribute("aria-label", tool.name + " levels");
   if (!tool.single) main.appendChild(el("p", "pyr-hint", tool.paths ? "Click a level to see its lessons. Level 0 is the base for everyone; the levels above are separate career paths, so pick the one you want." : "Click a level to see its lessons. Level 0 is the base; the top is expert."));
+  /* tools with up to 3 levels: three rising "signal" bars (red, orange, green) instead of a pyramid */
+  var SIG = !tool.single && N <= 3, SIGCOL = N === 3 ? ["#f00000", "#fca51e", "#34d90a"] : ["#fca51e", "#34d90a"], SIGH = 190;
+  if (SIG) pyr.classList.add("sig");
   for (var j = 0; j < N; j++) {
-    var i = N - 1 - j, lv = tool.levels[i];
+    var i = SIG ? j : N - 1 - j, lv = tool.levels[i];
     var top = j / N, bot = (j + 1) / N;
     var row = el("a", "pyr-row"); row.href = "tool.html?t=" + tool.id + "&l=" + i; row.dataset.i = i; row.style.setProperty("--c", lv.color);
     var lvDone = rowsDone(lv.lessons.concat(lv.exam || [])); if (lvDone) row.classList.add("is-done");
     if (typeof toolLevelReady === "function" && !toolLevelReady(tool, i)) row.classList.add("pyr-soon");
     row.innerHTML = '<span class="pyr-l"></span><span class="pyr-mid"><span class="pyr-shape"></span><span class="pyr-num"></span></span><span class="pyr-r"></span>';
     row.querySelector(".pyr-shape").style.clipPath = "polygon(" + (50 - 50 * top) + "% 0," + (50 + 50 * top) + "% 0," + (50 + 50 * bot) + "% 100%," + (50 - 50 * bot) + "% 100%)";
+    if (SIG) {
+      var hl = SIGH * (0.22 + 0.78 * i / N), hr = SIGH * (0.22 + 0.78 * (i + 1) / N), mid = row.querySelector(".pyr-mid");
+      mid.style.height = hr + "px"; row.querySelector(".pyr-shape").style.clipPath = "polygon(0 " + (hr - hl) + "px, 100% 0, 100% 100%, 0 100%)";
+      row.querySelector(".pyr-shape").style.background = SIGCOL[i]; row.style.setProperty("--c", SIGCOL[i]);
+    }
     row.querySelector(".pyr-num").textContent = lvDone ? "✓" : "L" + i;
     row.querySelector(".pyr-l").textContent = lv.cert ? lv.cert[0] : "Level " + i;
     var pb = toolBadgeSrc(tool.id, i); if (pb) { var pim = el("img", "pyr-badge"); pim.src = pb; pim.alt = ""; row.querySelector(".pyr-l").prepend(pim); }
