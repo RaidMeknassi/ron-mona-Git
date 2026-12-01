@@ -103,7 +103,6 @@ const INTERMEDIATE_LEVELS = [
       ["im4.32","Ethernet Switching and MAC Tables"],
       ["im4.33","Public, Private and Special IP Addresses"],
       ["im4.34","Subnet Masks and CIDR"],
-      ["im4.35","IPv6 Addressing"],
       ["im4.36","Cabling, Fiber and Transceivers"],
       ["im4.37","Network Architectures: Three-Tier, Spine-Leaf and SOHO"],
       ["im4.38","Wireless Networking: Standards, Channels, Antennas and Site Surveys"],
@@ -626,6 +625,7 @@ const VIDEOS = {
   "im4.40": "NsAjIoNSsbk", // Network Documentation, IPAM and Change Management
   "im4.41": "PfFqxnoOzoM", // Troubleshooting Common Network Problems and Tools
   "im4.lab": "TGu2Gl-pSEQ", // Lab: Build and Test Your Own Small Network
+  "im4.35": "PSHCHQLiCkU", // IPv6 Addressing Explained Simply
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
@@ -789,7 +789,7 @@ const ADV_FROM_SPEC = {
 const ADV_SEC_NAME = { "Switching Technologies": "Advanced Switching", "Routing Technologies": "Advanced Routing", "Troubleshooting and Monitoring": "Troubleshooting" };
 const ADV_TITLE = { im4: "Advanced Networking", im12: "Artificial Intelligence" };
 /* lessons moved here from the Intermediate level (keys unchanged, so videos, quizzes and progress stay) */
-const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
+const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["im4.35", "IPv6 Addressing in Depth"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
 const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   var rows = [], sections = [];
   if (ADV_EXTRA[lv.id]) { var ex = ADV_EXTRA[lv.id]; sections.push({ title: ex.title, from: 0 }); ex.rows.forEach(function (r, k) { LBL[r[0]] = ex.tag + "." + (k + 1); rows.push(r); }); }
