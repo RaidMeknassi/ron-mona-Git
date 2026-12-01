@@ -87,7 +87,9 @@
     withCert.forEach(function (x, k) {
       var l = x[0], stage = k === 0 ? "b" : (k === withCert.length - 1 && withCert.length > 2 ? "a" : "i");
       var specs = ["IT Support Engineering"]; if (l.cert[0] === "AZ-140") specs.push("Cloud Computing"); if (t.id === "microsoft365") specs.push("Systems Engineering");
-      C.push([l.cert[1] + " (" + t.name + ")", l.cert[2], l.cert[0], [stage], specs, "tool.html?t=" + t.id + "&l=" + x[1], null, function () { return l.lessons.concat(l.exam || []); }, typeof toolBadgeSrc === "function" ? toolBadgeSrc(t.id, x[1]) : null]);
+      (l.certs2 || [[l.cert[0], l.cert[1]]]).forEach(function (cc) {   // a level can hold two exams (e.g. Jira ACA-900 and ACA-925)
+        C.push([cc[1] + " (" + t.name + ")", l.cert[2], cc[0], [stage], specs, "tool.html?t=" + t.id + "&l=" + x[1], null, function () { return l.lessons.concat(l.exam || []); }, typeof toolBadgeSrc === "function" ? toolBadgeSrc(t.id, x[1]) : null]);
+      });
     });
   });
   C.forEach(function (c) { var o = []; c[3].forEach(function (l) { var t = STAGE[l]; if (o.indexOf(t) < 0) o.push(t); }); c[3] = o; });

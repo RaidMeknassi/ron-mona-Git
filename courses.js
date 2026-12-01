@@ -127,17 +127,19 @@ const TOOLS = [
     ]},
   { id: "jira", name: "Jira Service Management", group: "ticketing", color: "#1868db", tags: ["Helpdesk", "Tickets", "Atlassian"],
     desc: "Atlassian's service desk tool, used by many tech companies and start-ups.",
-    note: "Atlassian certifications go from Associate (agent level) to Professional (admin level).",
+    note: "Atlassian certifications: Foundation (ACH-815), User / Agent (ACA-900 and ACA-925), Project Administrator (ACP-420) and Administrator (ACP-120). ACP-620 is not included: it retires in January 2027 and its content moves into the new ACP-120.",
     levels: [
-      { title: "Jira Service Management Basics", role: "Getting started", color: "#8aa4c8", lessons: ["What Is Jira Service Management?", "Service Projects, Queues and Requests", "Getting a Free Jira Cloud Site", "Handling Your First Request"] },
-      { title: "JSM Agent Essentials", role: "Service Desk Agent", color: "#4c9aff", cert: ["ACA-925", "Jira Service Management Agent Essentials", "Atlassian"],
-        lessons: ["Working Requests in Queues", "Comments, Internal Notes and Customers", "SLAs for Agents", "Linking Knowledge Articles", "ACA-925 Exam Preparation"] },
-      { title: "JSM with AI Fundamentals", role: "ITSM Practitioner", color: "#2684ff", cert: ["ACH-815", "Jira Service Management with AI Fundamentals (replaces ACA-910)", "Atlassian"],
-        lessons: ["ITSM Practices in JSM", "Incident, Problem and Change in JSM", "Assets and the CMDB", "AI Features in JSM", "ACH-815 Exam Preparation"] },
-      { title: "Managing Jira Service Projects", role: "Project Admin", color: "#1868db", cert: ["ACP-420", "Managing Jira Service Projects for Cloud", "Atlassian"],
-        lessons: ["Request Types and Portal", "Workflows and Automation", "SLA Configuration", "Permissions and Customer Access", "Reports", "ACP-420 Exam Preparation"] },
-      { title: "Jira Administration", role: "Jira Administrator", color: "#0c3b8a", cert: ["ACP-120", "Jira Administration for Cloud", "Atlassian"],
-        lessons: ["Global Settings and Schemes", "Users, Groups and Product Access", "Custom Fields and Screens", "Advanced Automation", "ACP-120 Exam Preparation"] }
+      { title: "Jira Service Management Foundation", role: "Foundation", color: "#8aa4c8", beginner: 4, cert: ["ACH-815", "Jira Service Management with AI Fundamentals", "Atlassian"],
+        lessons: ["What Is Jira Service Management?", "Service Projects, Queues and Requests", "Getting a Free Jira Cloud Site", "Handling Your First Request",
+          "ITSM Practices in JSM", "Incident, Problem and Change in JSM", "Assets and the CMDB", "AI Features in JSM"] },
+      { title: "Jira User and Service Desk Agent", role: "User / Agent", color: "#4c9aff", cert: ["ACA-900 · ACA-925", "Jira Essentials · Jira Service Management Agent Essentials", "Atlassian"],
+        certs2: [["ACA-900", "Jira Essentials"], ["ACA-925", "Jira Service Management Agent Essentials"]],
+        lessons: ["Jira Essentials: Projects, Work Items and Boards", "Searching with Filters and JQL", "Working Requests in Queues", "Comments, Internal Notes and Customers", "SLAs for Agents", "Linking Knowledge Articles"],
+        exam: ["How the ACA-900 Exam Works", "ACA-900 Practice Questions", "How the ACA-925 Exam Works", "ACA-925 Practice Questions", "Full Mock Exams and Review", "Booking the Exam and Exam Day Tips"] },
+      { title: "Managing Jira Service Projects", role: "Project Administrator", color: "#1868db", cert: ["ACP-420", "Managing Jira Service Projects for Cloud", "Atlassian"],
+        lessons: ["Request Types and Portal", "Workflows and Automation", "SLA Configuration", "Permissions and Customer Access", "Reports"] },
+      { title: "Jira Administration", role: "Administrator", color: "#0c3b8a", cert: ["ACP-120", "Jira Administration for Cloud", "Atlassian"],
+        lessons: ["Global Settings and Schemes", "Users, Groups and Product Access", "Custom Fields and Screens", "Advanced Automation"] }
     ]},
 
   { id: "microsoft365", name: "Microsoft 365", group: "collab", color: "#d83b01", tags: ["Outlook", "Teams", "OneDrive", "SharePoint", "Copilot"],
@@ -535,10 +537,10 @@ const CERT_INFO = {
   "servicenow-4": ["A bundle certificate for one ServiceNow area, like ITSM, with extra micro-certificates.", "Experienced ServiceNow consultants.", "Senior ServiceNow consultant, application specialist."],
   "servicenow-5": ["Proves you can design large, secure ServiceNow platforms and their integrations.", "Very experienced ServiceNow developers and consultants.", "ServiceNow technical architect, platform architect."],
   "servicenow-6": ["The highest ServiceNow level: leading enterprise architecture, strategy and transformation on ServiceNow.", "Senior architects who already work at CTA level.", "ServiceNow master architect, enterprise architect."],
-  "jira-1": ["Proves you can work requests as an agent in Jira Service Management.", "Service desk agents using Jira.", "Service desk agent, IT support."],
-  "jira-2": ["Proves you understand ITSM practices and AI features inside Jira Service Management.", "Agents and team leads using JSM for ITSM.", "ITSM analyst, service desk lead."],
-  "jira-3": ["Proves you can set up and manage service projects: request types, workflows, SLAs.", "People who configure JSM for their team.", "JSM project admin, ITSM tools specialist."],
-  "jira-4": ["Proves you can administer a whole Jira Cloud site.", "Jira administrators.", "Jira administrator, Atlassian admin."],
+  "jira-0": ["Proves you understand ITSM practices and AI features in Jira Service Management.", "Beginners and agents starting with JSM.", "Service desk agent, ITSM analyst."],
+  "jira-1": ["ACA-900 proves you can work in Jira; ACA-925 proves you can work requests as a service desk agent.", "Jira users and service desk agents.", "Service desk agent, IT support."],
+  "jira-2": ["Proves you can set up and manage service projects: request types, workflows, SLAs.", "People who configure JSM for their team.", "JSM project admin, ITSM tools specialist."],
+  "jira-3": ["Proves you can administer a whole Jira Cloud site.", "Jira administrators.", "Jira administrator, Atlassian admin."],
   "microsoft365-1": ["The basics of Microsoft 365: cloud, productivity, security and AI (replaced MS-900).", "Beginners and anyone supporting Microsoft 365 users.", "IT support, M365 support technician."],
   "microsoft365-2": ["Proves you can manage company devices with Intune and Windows Autopilot.", "Desktop support and endpoint admins.", "Endpoint administrator, desktop engineer, 2nd line support."],
   "microsoft365-3": ["Proves you can set up and manage Microsoft Teams for a company.", "People who run Teams, meetings and calling.", "Teams administrator, collaboration engineer."],
@@ -628,7 +630,7 @@ function levelToolsBox(levelId) {
    Level 5.1: Ticketing Systems     (ServiceNow, Jira Service Management: their beginner lessons)
    A row's 4th value (1) means "tool lesson": it gets a number tile instead of a picture. */
 (function () {
-  function level0(id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0]; return t.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }); }
+  function level0(id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0], L = t.levels[0]; return L.lessons.slice(0, L.beginner || L.lessons.length).map(function (r) { return [r[0], r[1], 0, 1]; }); }
   ["linkedin", "glassdoor", "indeed"].forEach(function (id) { level0(id).forEach(function (r) { LEVELS[5].lessons.push(r); }); });
   LEVELS[5].lbl = function (k) { return "5." + (k + 1); };
   var rst = LEVEL55.lessons.filter(function (r) { return r[0] === "5.5.3"; })[0];   // Remote Support Tools moves to Level 5.2 (first lesson)
