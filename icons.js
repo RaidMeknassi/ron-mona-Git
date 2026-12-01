@@ -139,6 +139,7 @@
   ["0.1","0.2","0.3","0.4"].concat(Array.from({ length: 50 }, function (_, i) { return String(i + 1); })).forEach(function (k) { FILES[k] = 1; });
   window.iconSVG = function (n, color) {
     if (FILES[n]) return '<img src="assets/icons/' + n + '.png" alt="" loading="lazy" decoding="async" width="256" height="256">';
+    if (!G[n]) return '<img src="assets/lesson-icons/' + n + '.png" alt="" loading="lazy" decoding="async" width="96" height="96" style="border-radius:22%">';   // lessons drawn as PNG icons (51+, n3.x)
     defs();
     var g = G[n]; var body = g ? g() : ci(50, 50, 28, "gold");
     var id = "t" + (++uid);
