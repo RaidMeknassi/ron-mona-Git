@@ -616,6 +616,16 @@ const VIDEOS = {
   "im7.lab": "46plQDLjkYM", // Lab: Create Your First Database and Run SQL Queries
   "im10.lab": "-E6SdHkPvP8", // Lab: Create Your First Virtual Machine and Container
   "im9.lab": "UHEQTjspIbs", // Lab: Secure a Windows 11 PC and Investigate a Security Alert
+  "im4.30": "52YPKAd7WeE", // The TCP/IP Model and Encapsulation
+  "im4.31": "g60t3Qv1UFI", // Routers, Switches and Network Appliances
+  "im4.32": "TWTQ7xEIlwI", // Ethernet Switching and MAC Address Tables
+  "im4.36": "rtjBQV6E8xI", // Network Cabling, Fiber and Transceivers
+  "im4.37": "hPA6EmxSPk8", // Network Architectures: Three-Tier, Spine-Leaf and SOHO
+  "im4.38": "rUEoFVTPZaA", // Wireless Networking: Standards, Channels, Antennas and Site Surveys
+  "im4.39": "cyLF7BG8c14", // Network Rooms, Racks and Power: PoE, UPS and Cooling
+  "im4.40": "NsAjIoNSsbk", // Network Documentation, IPAM and Change Management
+  "im4.41": "PfFqxnoOzoM", // Troubleshooting Common Network Problems and Tools
+  "im4.lab": "TGu2Gl-pSEQ", // Lab: Build and Test Your Own Small Network
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
