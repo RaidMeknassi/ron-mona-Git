@@ -624,6 +624,7 @@ const VIDEOS = {
   "im4.35": "PSHCHQLiCkU", // IPv6 Addressing Explained Simply
   "im4.33": "fFxxOfERz3k", // Public, Private and Special IP Addresses Explained
   "n3.10": "rjfRxA4ODb4", // ipconfig, ping, tracert and nslookup (Beginner Networking)
+  "n3.11": "MXZQ_7IfBhg", // No Internet? Basic Network Troubleshooting, Step by Step
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)

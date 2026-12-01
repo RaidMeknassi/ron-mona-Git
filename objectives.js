@@ -418,3 +418,5 @@ const LESSON_OBJECTIVES = {
 (function () { var O = {"im4.33":"Tell public, private and special IPv4 addresses apart and explain why NAT is needed."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
 
 (function () { var O = {"n3.10":"Use ipconfig, ping, tracert and nslookup to check a network connection step by step."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
+
+(function () { var O = {"n3.11":"Fix a \"no internet\" problem step by step: physical checks, IP settings, gateway, internet and DNS."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
