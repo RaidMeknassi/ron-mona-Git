@@ -416,3 +416,5 @@ const LESSON_OBJECTIVES = {
 (function () { var O = {"im4.35":"Read, shorten and classify IPv6 addresses: prefix and interface ID, global, link-local, unique local, multicast and loopback."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
 
 (function () { var O = {"im4.33":"Tell public, private and special IPv4 addresses apart and explain why NAT is needed."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
+
+(function () { var O = {"n3.10":"Use ipconfig, ping, tracert and nslookup to check a network connection step by step."}; Object.keys(O).forEach(function (k) { if (!LESSON_OBJECTIVES[k]) LESSON_OBJECTIVES[k] = O[k]; }); })();
