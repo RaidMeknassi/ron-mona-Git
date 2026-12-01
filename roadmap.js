@@ -615,6 +615,7 @@ const VIDEOS = {
   "im5.lab": "9zcaZ5Qxhac", // Lab: Install Active Directory and Build Your First Domain
   "im7.lab": "46plQDLjkYM", // Lab: Create Your First Database and Run SQL Queries
   "im10.lab": "-E6SdHkPvP8", // Lab: Create Your First Virtual Machine and Container
+  "im9.lab": "UHEQTjspIbs", // Lab: Secure a Windows 11 PC and Investigate a Security Alert
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
