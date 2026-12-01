@@ -656,7 +656,7 @@ var LEVEL53 = (function () {
 })();
 
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */
-var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6] };
+var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [2, 3] };
 function toolBadgeSrc(toolId, i) { var l = TOOL_BADGES[toolId]; return l && l.indexOf(i) >= 0 ? "assets/cert-badges/" + toolId + "-" + i + ".png?v=5" : null; }
 
 /* ---- specialization paths that have lessons (so lesson pages can open them) ---- */
