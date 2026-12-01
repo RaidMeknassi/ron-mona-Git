@@ -597,7 +597,7 @@ var LEVEL52 = (function () {
     lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "5.3." + (k + 1); } };
 })();
 /* tools shown under a level (they also stay in the Tools section) */
-var LEVEL_TOOLS = { "im2": ["wintools"], "im8": ["apache", "postman"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
+var LEVEL_TOOLS = { "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["network"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"],
   "spec-analyst": ["sentinel", "splunk"], "spec-pentester": ["burp"] };
 function levelToolsBox(levelId) {
