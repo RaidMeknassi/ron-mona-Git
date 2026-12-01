@@ -131,7 +131,7 @@ def cloudnet(d):
     for x in (30, 48, 66): L(d, [(48, 62), (x, 74)], W, 2); R(d, x - 5, 72, x + 5, 80, W, 2)
 
 GLYPHS = {
-    "n3.7": cables, "n3.8": wifi, "n3.9": homeoffice, "n3.10": terminal, "n3.11": troubleshoot,
+    "n3.10": terminal, "n3.11": troubleshoot,
     "im4.30": tcpip, "im4.31": appliances, "im4.32": switching, "im4.33": pubpriv, "im4.34": cidr, "im4.35": ipv6,
     "im4.36": fiber, "im4.37": spineleaf, "im4.38": antenna, "im4.39": rackpower, "im4.40": docs, "im4.41": tools,
     "av.im4.1": vlsm, "av.im4.2": routesel, "av.im4.3": v4to6, "av.im4.4": relay, "av.im4.5": dnssec, "av.im4.6": sdn,

@@ -45,9 +45,6 @@ const LEVELS = [
     ["n3.6", "Network Topologies", 0],
     ["17", "IP Addresses and MAC Addresses", 1],
     ["51", "Introduction to the OSI Model", 0],
-    ["n3.7", "Network Cables and Connectors", 0],
-    ["n3.8", "Wi-Fi Basics: Bands, SSIDs and Channels", 0],
-    ["n3.9", "Home vs Office Network: Modem, Router, Switch and Access Point", 0],
     ["n3.10", "Your First Network Commands: ipconfig, ping, tracert and nslookup", 0],
     ["n3.11", "Basic Network Troubleshooting: No Internet, Step by Step", 0]
   ]},
