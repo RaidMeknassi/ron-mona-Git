@@ -90,7 +90,7 @@ const INTERMEDIATE_LEVELS = [
   { id: "im4", name: "Module 4", title: "Intermediate Networking", color: "#a78bfa",
     desc: "Understand how devices communicate, exchange information and access network resources.",
     lessons: [
-      ["im4.14","MAC Addresses — How Devices Find Each Other"],["im4.13","IP Addressing"],["im4.19","IPv4 vs IPv6"],
+      ["im4.14","MAC Addresses — How Devices Find Each Other"],["im4.13","IP Addressing"],["im4.33","Public, Private and Special IP Addresses"],["im4.19","IPv4 vs IPv6"],
       ["im4.3","Subnetting Fundamentals"],
       ["im4.4","What Is ARP and the Default Gateway?"],
       ["im4.6","DHCP — How Devices Get IP Addresses"],["im4.5","DNS — How Domain Names Are Resolved"],
@@ -101,7 +101,6 @@ const INTERMEDIATE_LEVELS = [
       ["im4.30","The TCP/IP Model and Encapsulation"],
       ["im4.31","Routers, Switches and Network Appliances"],
       ["im4.32","Ethernet Switching and MAC Tables"],
-      ["im4.33","Public, Private and Special IP Addresses"],
       ["im4.34","Subnet Masks and CIDR"],
       ["im4.36","Cabling, Fiber and Transceivers"],
       ["im4.37","Network Architectures: Three-Tier, Spine-Leaf and SOHO"],
@@ -626,6 +625,7 @@ const VIDEOS = {
   "im4.41": "PfFqxnoOzoM", // Troubleshooting Common Network Problems and Tools
   "im4.lab": "TGu2Gl-pSEQ", // Lab: Build and Test Your Own Small Network
   "im4.35": "PSHCHQLiCkU", // IPv6 Addressing Explained Simply
+  "im4.33": "fFxxOfERz3k", // Public, Private and Special IP Addresses Explained
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
