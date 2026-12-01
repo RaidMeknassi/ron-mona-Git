@@ -127,15 +127,15 @@ const TOOLS = [
     ]},
   { id: "jira", name: "Jira Service Management", group: "ticketing", color: "#1868db", tags: ["Helpdesk", "Tickets", "Atlassian"],
     desc: "Atlassian's service desk tool, used by many tech companies and start-ups.",
-    note: "Atlassian certifications: Foundation (ACH-815), User / Agent (ACA-900 and ACA-925), Project Administrator (ACP-420) and Administrator (ACP-120). ACP-620 is not included: it retires in January 2027 and its content moves into the new ACP-120.",
+    note: "Atlassian certifications: Foundation (ACH-815), Jira User (ACA-900), Service Desk Agent (ACA-925), Project Administrator (ACP-420) and Administrator (ACP-120). ACP-620 is not included: it retires in January 2027 and its content moves into the new ACP-120.",
     levels: [
       { title: "Jira Service Management Foundation", role: "Foundation", color: "#8aa4c8", beginner: 4, cert: ["ACH-815", "Jira Service Management with AI Fundamentals", "Atlassian"],
         lessons: ["What Is Jira Service Management?", "Service Projects, Queues and Requests", "Getting a Free Jira Cloud Site", "Handling Your First Request",
           "ITSM Practices in JSM", "Incident, Problem and Change in JSM", "Assets and the CMDB", "AI Features in JSM"] },
-      { title: "Jira User and Service Desk Agent", role: "User / Agent", color: "#4c9aff", cert: ["ACA-900 · ACA-925", "Jira Essentials · Jira Service Management Agent Essentials", "Atlassian"],
-        certs2: [["ACA-900", "Jira Essentials"], ["ACA-925", "Jira Service Management Agent Essentials"]],
-        lessons: ["Jira Essentials: Projects, Work Items and Boards", "Searching with Filters and JQL", "Working Requests in Queues", "Comments, Internal Notes and Customers", "SLAs for Agents", "Linking Knowledge Articles"],
-        exam: ["How the ACA-900 Exam Works", "ACA-900 Practice Questions", "How the ACA-925 Exam Works", "ACA-925 Practice Questions", "Full Mock Exams and Review", "Booking the Exam and Exam Day Tips"] },
+      { title: "Jira Essentials", role: "Jira User", color: "#7aa7ff", cert: ["ACA-900", "Jira Essentials", "Atlassian"],
+        lessons: ["Jira Essentials: Projects, Work Items and Boards", "Searching with Filters and JQL", "Working with Workflows and Statuses", "Dashboards and Reports for Users"] },
+      { title: "JSM Agent Essentials", role: "Service Desk Agent", color: "#4c9aff", cert: ["ACA-925", "Jira Service Management Agent Essentials", "Atlassian"],
+        lessons: ["Working Requests in Queues", "Comments, Internal Notes and Customers", "SLAs for Agents", "Linking Knowledge Articles"] },
       { title: "Managing Jira Service Projects", role: "Project Administrator", color: "#1868db", cert: ["ACP-420", "Managing Jira Service Projects for Cloud", "Atlassian"],
         lessons: ["Request Types and Portal", "Workflows and Automation", "SLA Configuration", "Permissions and Customer Access", "Reports"] },
       { title: "Jira Administration", role: "Administrator", color: "#0c3b8a", cert: ["ACP-120", "Jira Administration for Cloud", "Atlassian"],
@@ -538,9 +538,10 @@ const CERT_INFO = {
   "servicenow-5": ["Proves you can design large, secure ServiceNow platforms and their integrations.", "Very experienced ServiceNow developers and consultants.", "ServiceNow technical architect, platform architect."],
   "servicenow-6": ["The highest ServiceNow level: leading enterprise architecture, strategy and transformation on ServiceNow.", "Senior architects who already work at CTA level.", "ServiceNow master architect, enterprise architect."],
   "jira-0": ["Proves you understand ITSM practices and AI features in Jira Service Management.", "Beginners and agents starting with JSM.", "Service desk agent, ITSM analyst."],
-  "jira-1": ["ACA-900 proves you can work in Jira; ACA-925 proves you can work requests as a service desk agent.", "Jira users and service desk agents.", "Service desk agent, IT support."],
-  "jira-2": ["Proves you can set up and manage service projects: request types, workflows, SLAs.", "People who configure JSM for their team.", "JSM project admin, ITSM tools specialist."],
-  "jira-3": ["Proves you can administer a whole Jira Cloud site.", "Jira administrators.", "Jira administrator, Atlassian admin."],
+  "jira-1": ["Proves you can work in Jira: projects, work items, boards, filters and JQL.", "Anyone who uses Jira every day.", "Team member, IT support, junior admin."],
+  "jira-2": ["Proves you can work requests as an agent in Jira Service Management.", "Service desk agents using Jira.", "Service desk agent, IT support."],
+  "jira-3": ["Proves you can set up and manage service projects: request types, workflows, SLAs.", "People who configure JSM for their team.", "JSM project admin, ITSM tools specialist."],
+  "jira-4": ["Proves you can administer a whole Jira Cloud site.", "Jira administrators.", "Jira administrator, Atlassian admin."],
   "microsoft365-1": ["The basics of Microsoft 365: cloud, productivity, security and AI (replaced MS-900).", "Beginners and anyone supporting Microsoft 365 users.", "IT support, M365 support technician."],
   "microsoft365-2": ["Proves you can manage company devices with Intune and Windows Autopilot.", "Desktop support and endpoint admins.", "Endpoint administrator, desktop engineer, 2nd line support."],
   "microsoft365-3": ["Proves you can set up and manage Microsoft Teams for a company.", "People who run Teams, meetings and calling.", "Teams administrator, collaboration engineer."],
@@ -656,7 +657,7 @@ var LEVEL53 = (function () {
 })();
 
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */
-var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [2, 3] };
+var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [3, 4] };
 function toolBadgeSrc(toolId, i) { var l = TOOL_BADGES[toolId]; return l && l.indexOf(i) >= 0 ? "assets/cert-badges/" + toolId + "-" + i + ".png?v=5" : null; }
 
 /* ---- specialization paths that have lessons (so lesson pages can open them) ---- */
