@@ -735,13 +735,18 @@ const NETPLUS_COURSE = {
         ["np.5.13", "Windows and Linux Commands", "VuS5LhGmfkY"],
         ["np.5.14", "Cisco Device Commands", "lKv2I2NoJHo"],
         ["np.5.15", "Practical Troubleshooting Lab", "Pwhnvkom2l4"]
+      ]},
+    { code: "Exam", title: "Exam Assessment", weight: "", color: "#e8253f", exam: true, desc: "Test yourself: a 20-question practice quiz, then a full mock exam with the real number of questions (90) and the real time (90 minutes).",
+      lessons: [
+        ["np.6.1", "Practice Quiz: 20 Exam-Style Questions"],
+        ["np.6.2", "Full Mock Exam: 90 Questions in 90 Minutes"]
       ]}
   ]
 };
 (function () {
   NETPLUS_COURSE.domains.forEach(function (d, i) {
-    d.lessons.forEach(function (r) { VIDEOS[r[0]] = r[2]; LBL[r[0]] = r[0].slice(3); });
-    COURSE_LEVELS.push({ id: "netplus-" + (i + 1), name: "Network+ · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
+    d.lessons.forEach(function (r) { if (r[2]) VIDEOS[r[0]] = r[2]; LBL[r[0]] = d.exam ? "E" + r[0].slice(5) : r[0].slice(3); });
+    COURSE_LEVELS.push({ id: "netplus-" + (i + 1), name: d.exam ? "Network+" : "Network+ · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
       href: "netplus.html?d=" + (i + 1), group: "netplus", crumbs: [["Certifications", "comptia.html"], ["CompTIA Network+", "netplus.html"]] });
   });
 })();

@@ -23,17 +23,17 @@
   hero.querySelector(".np-total small").textContent = all.length + " lessons · " + tc + " / " + all.length + " done";
   main.appendChild(hero);
 
-  main.appendChild(el("p", "pyr-hint", "The five exam domains. Click a domain to see its lessons."));
+  main.appendChild(el("p", "pyr-hint", "The five exam domains, then the exam assessment. Click a card to see its lessons."));
   var grid = el("section", "np-grid"); main.appendChild(grid);
   var panel = el("section", "tp-panel"); main.appendChild(panel);
 
   C.domains.forEach(function (d, i) {
     var c = cnt(d.lessons), a = el("a", "np-dom" + (c === d.lessons.length ? " is-done" : "")); a.href = "netplus.html?d=" + (i + 1); a.style.setProperty("--c", d.color); a.dataset.i = i + 1;
     a.innerHTML = '<span class="np-code"></span><span class="np-w"></span><h3></h3><p></p><div class="lv-bar"><i></i></div><small></small>';
-    a.querySelector(".np-code").textContent = d.code; a.querySelector(".np-w").textContent = d.weight + " of exam";
+    a.querySelector(".np-code").textContent = d.code; a.querySelector(".np-w").textContent = d.exam ? "Practice" : d.weight + " of exam"; if (d.exam) a.classList.add("np-exam");
     a.querySelector("h3").textContent = d.title; a.querySelector("p").textContent = d.desc;
     a.querySelector(".lv-bar i").style.width = (c / d.lessons.length * 100) + "%";
-    a.querySelector("small").textContent = d.lessons.length + " lessons · " + c + " done";
+    a.querySelector("small").textContent = d.exam ? "20-question quiz + 90-question mock exam" : d.lessons.length + " lessons · " + c + " done";
     a.addEventListener("click", function (e) { e.preventDefault(); pick(i + 1, true); });
     grid.appendChild(a);
   });
@@ -43,7 +43,7 @@
     a.innerHTML = '<span class="ico"></span><span class="lc-body"><b></b><small></small></span><span class="lc-tags"></span><span class="lc-check">✓</span>';
     var ic = a.querySelector(".ico"); ic.innerHTML = '<img src="assets/lesson-icons/' + r[0] + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
     ic.querySelector("img").onerror = function () { ic.textContent = LBL[r[0]]; ic.style.fontWeight = "800"; ic.style.fontSize = "12px"; };
-    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min");
+    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = /^np\.6\./.test(r[0]) ? (r[0] === "np.6.2" ? "90 questions · 90 min" : "20 questions · about 20 min") : "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min");
     lessonTags(r[0]).forEach(function (t) { a.querySelector(".lc-tags").appendChild(el("span", "tg " + t[1], t[0])); });
     return a;
   }
@@ -58,8 +58,8 @@
     if (!i) return;
     var d = C.domains[i - 1], c = cnt(d.lessons);
     var head = el("div", "tp-head"); head.innerHTML = '<div class="tp-lvnum"></div><div class="tp-info"><p class="lp-track"></p><h2></h2><p class="tp-cert"></p></div>';
-    head.querySelector(".tp-lvnum").textContent = d.code;
-    head.querySelector(".lp-track").textContent = "Domain " + d.code + " · " + d.weight + " of the exam";
+    head.querySelector(".tp-lvnum").textContent = d.exam ? "✓" : d.code;
+    head.querySelector(".lp-track").textContent = d.exam ? "Exam assessment · test yourself" : "Domain " + d.code + " · " + d.weight + " of the exam";
     head.querySelector("h2").textContent = d.title;
     head.querySelector(".tp-cert").textContent = d.lessons.length + " lessons · " + c + " / " + d.lessons.length + " done";
     panel.appendChild(head);

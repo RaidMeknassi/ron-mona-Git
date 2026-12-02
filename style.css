@@ -1531,3 +1531,4 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .np-dom.on { background: rgba(255,255,255,.07); box-shadow: 0 0 0 1px var(--c), 0 8px 24px rgba(0,0,0,.25); }
 .np-dom.is-done h3::after { content: " ✓"; color: var(--c); }
 .np-go { display: inline-block; margin-top: 12px; text-decoration: none; }
+.np-dom.np-exam { background: linear-gradient(135deg, rgba(232,37,63,.14), rgba(255,255,255,.03)); }
