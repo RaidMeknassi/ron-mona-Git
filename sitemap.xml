@@ -77,10 +77,16 @@
   <url><loc>https://10minitroadmap.com/learn/account-and-password-support/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/common-problems-and-fixes/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/real-support-scenarios/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/the-osi-model-a-deeper-look/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/the-tcp-ip-model-and-encapsulation/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/cabling-fiber-and-transceivers/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/routers-switches-and-network-appliances/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/mac-addresses-how-devices-find-each-other/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/ethernet-switching-and-mac-tables/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/ip-addressing/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/public-private-and-special-ip-addresses/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/ipv4-vs-ipv6/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/subnet-masks-and-cidr/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/subnetting-fundamentals/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/what-is-arp-and-the-default-gateway/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/dhcp-how-devices-get-ip-addresses/</loc><lastmod>2026-12-02</lastmod></url>
@@ -90,16 +96,7 @@
   <url><loc>https://10minitroadmap.com/learn/routing/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/icmp-how-devices-test-connectivity/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/nat-and-vlans/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/the-osi-model-a-deeper-look/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/the-tcp-ip-model-and-encapsulation/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/routers-switches-and-network-appliances/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/ethernet-switching-and-mac-tables/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/subnet-masks-and-cidr/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/cabling-fiber-and-transceivers/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/network-architectures-three-tier-spine-leaf-and-soho/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/wireless-networking-standards-channels-antennas-and-site-surveys/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/network-rooms-racks-and-power-poe-ups-and-cooling/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://10minitroadmap.com/learn/network-documentation-ipam-and-change-management/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/troubleshooting-common-network-problems-and-tools/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/lab-build-and-test-your-own-small-network/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/what-a-windows-admin-does/</loc><lastmod>2026-12-02</lastmod></url>
@@ -185,6 +182,9 @@
   <url><loc>https://10minitroadmap.com/learn/network-troubleshooting-methodology/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/tcp-and-udp-in-action/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/ports-and-network-services/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/network-architectures-three-tier-spine-leaf-and-soho/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/network-rooms-racks-and-power-poe-ups-and-cooling/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://10minitroadmap.com/learn/network-documentation-ipam-and-change-management/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-the-kernel/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-processes/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://10minitroadmap.com/learn/understanding-threads/</loc><lastmod>2026-12-02</lastmod></url>

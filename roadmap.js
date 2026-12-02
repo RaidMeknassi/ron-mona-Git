@@ -87,23 +87,21 @@ const INTERMEDIATE_LEVELS = [
   { id: "im4", name: "Module 4", title: "Intermediate Networking", color: "#a78bfa",
     desc: "Understand how devices communicate, exchange information and access network resources.",
     lessons: [
-      ["im4.14","MAC Addresses — How Devices Find Each Other"],["im4.13","IP Addressing"],["im4.33","Public, Private and Special IP Addresses"],["im4.19","IPv4 vs IPv6"],
+      ["im4.12","The OSI Model — A Deeper Look"],
+      ["im4.30","The TCP/IP Model and Encapsulation"],
+      ["im4.36","Cabling, Fiber and Transceivers"],
+      ["im4.31","Routers, Switches and Network Appliances"],
+      ["im4.14","MAC Addresses — How Devices Find Each Other"],
+      ["im4.32","Ethernet Switching and MAC Tables"],
+      ["im4.13","IP Addressing"],["im4.33","Public, Private and Special IP Addresses"],["im4.19","IPv4 vs IPv6"],
+      ["im4.34","Subnet Masks and CIDR"],
       ["im4.3","Subnetting Fundamentals"],
       ["im4.4","What Is ARP and the Default Gateway?"],
       ["im4.6","DHCP — How Devices Get IP Addresses"],["im4.5","DNS — How Domain Names Are Resolved"],
       ["im4.7","TCP and UDP"],["im4.8","Network Ports"],["im4.24","Routing"],
       ["im4.15","ICMP — How Devices Test Connectivity"],
       ["im4.10","NAT and VLANs"],
-      ["im4.12","The OSI Model — A Deeper Look"],
-      ["im4.30","The TCP/IP Model and Encapsulation"],
-      ["im4.31","Routers, Switches and Network Appliances"],
-      ["im4.32","Ethernet Switching and MAC Tables"],
-      ["im4.34","Subnet Masks and CIDR"],
-      ["im4.36","Cabling, Fiber and Transceivers"],
-      ["im4.37","Network Architectures: Three-Tier, Spine-Leaf and SOHO"],
       ["im4.38","Wireless Networking: Standards, Channels, Antennas and Site Surveys"],
-      ["im4.39","Network Rooms, Racks and Power: PoE, UPS and Cooling"],
-      ["im4.40","Network Documentation, IPAM and Change Management"],
       ["im4.41","Troubleshooting Common Network Problems and Tools"],
       ["im4.lab","Lab: Build and Test Your Own Small Network"]
     ]},
@@ -778,7 +776,7 @@ const TRACKS = {
 };
 
 /* Advanced level: the same 9 modules as Intermediate. Lessons already published are collected from SPEC_LESSONS; new ones are added below. */
-const ADV_NEW = {"im4": {"tag": "NX", "title": "Addressing, Services and Modern Networks", "lessons": [[1, "VLSM and Address Planning"], [2, "Route Selection"], [3, "IPv6 Transition"], [4, "DHCP Relay and IPv6 SLAAC"], [5, "DNS Zones, Secure DNS and NTP"], [6, "SDN, SD-WAN and VXLAN"], [7, "Zero Trust, SASE and Infrastructure as Code"], [8, "Availability, RTO/RPO and DR Sites"], [9, "Cisco Device Commands"]]}, "im2": {"tag": "AWN", "lessons": [[1, "Windows Server Roles and Features"], [2, "DNS and DHCP on Windows Server"], [3, "Advanced PowerShell Scripting"], [4, "PowerShell Remoting and Automation"], [5, "Windows Performance Monitoring"], [6, "Windows Security Hardening"], [7, "Windows Server Backup and Recovery"], [8, "Troubleshooting Windows Boot and Startup Problems"]]}, "im5": {"tag": "AAD", "lessons": [[1, "Active Directory Sites and Replication"], [2, "FSMO Roles"], [3, "Advanced Group Policy Design and Troubleshooting"], [4, "Kerberos in Depth"], [5, "Active Directory Security and Tiered Administration"], [6, "Hybrid Identity with Microsoft Entra ID Connect"], [7, "Active Directory Backup and Disaster Recovery"]]}, "im8": {"tag": "AWB", "lessons": [[1, "TLS and Certificates in Depth"], [2, "Nginx and Apache Configuration"], [3, "Reverse Proxies and Load Balancers"], [4, "Caching and CDNs"], [5, "Web Application Security and the OWASP Top 10"], [6, "HTTP/2 and HTTP/3"], [7, "Web Performance and Troubleshooting"]]}, "im10": {"tag": "AVC", "lessons": [[1, "VMware vSphere and Hyper-V Administration"], [2, "Live Migration and High Availability for Virtual Machines"], [3, "Docker Images and Dockerfiles"], [4, "Docker Networking and Volumes"], [5, "Docker Compose"], [6, "Kubernetes Fundamentals"], [7, "Container Security"]]}, "im7": {"tag": "ADB", "lessons": [[1, "Advanced SQL: Joins, Subqueries and Window Functions"], [2, "Indexes and Query Optimization"], [3, "Transactions, ACID and Locking"], [4, "Database Replication and High Availability"], [5, "Database Security and Auditing"], [6, "NoSQL Databases in Practice"], [7, "Backup Strategies and Point-in-Time Recovery"]]}, "im11": {"tag": "ACL", "lessons": [[1, "Cloud Identity and Access Management"], [2, "Infrastructure as Code with Terraform"], [3, "Cloud Monitoring and Logging"], [4, "Cloud High Availability and Disaster Recovery"], [5, "Serverless Computing"], [6, "Containers in the Cloud"], [7, "Cloud Cost Management (FinOps)"], [8, "Cloud Security Posture Management"], [9, "Cloud Networking: VPC, NFV and Cloud Gateways"]]}};
+const ADV_NEW = {"im4": {"tag": "NX", "title": "Addressing, Services and Modern Networks", "keep": [["im4.37", "Network Architectures: Three-Tier, Spine-Leaf and SOHO"], ["im4.39", "Network Rooms, Racks and Power: PoE, UPS and Cooling"], ["im4.40", "Network Documentation, IPAM and Change Management"]], "lessons": [[1, "VLSM and Address Planning"], [2, "Route Selection"], [3, "IPv6 Transition"], [4, "DHCP Relay and IPv6 SLAAC"], [5, "DNS Zones, Secure DNS and NTP"], [6, "SDN, SD-WAN and VXLAN"], [7, "Zero Trust, SASE and Infrastructure as Code"], [8, "Availability, RTO/RPO and DR Sites"], [9, "Cisco Device Commands"]]}, "im2": {"tag": "AWN", "lessons": [[1, "Windows Server Roles and Features"], [2, "DNS and DHCP on Windows Server"], [3, "Advanced PowerShell Scripting"], [4, "PowerShell Remoting and Automation"], [5, "Windows Performance Monitoring"], [6, "Windows Security Hardening"], [7, "Windows Server Backup and Recovery"], [8, "Troubleshooting Windows Boot and Startup Problems"]]}, "im5": {"tag": "AAD", "lessons": [[1, "Active Directory Sites and Replication"], [2, "FSMO Roles"], [3, "Advanced Group Policy Design and Troubleshooting"], [4, "Kerberos in Depth"], [5, "Active Directory Security and Tiered Administration"], [6, "Hybrid Identity with Microsoft Entra ID Connect"], [7, "Active Directory Backup and Disaster Recovery"]]}, "im8": {"tag": "AWB", "lessons": [[1, "TLS and Certificates in Depth"], [2, "Nginx and Apache Configuration"], [3, "Reverse Proxies and Load Balancers"], [4, "Caching and CDNs"], [5, "Web Application Security and the OWASP Top 10"], [6, "HTTP/2 and HTTP/3"], [7, "Web Performance and Troubleshooting"]]}, "im10": {"tag": "AVC", "lessons": [[1, "VMware vSphere and Hyper-V Administration"], [2, "Live Migration and High Availability for Virtual Machines"], [3, "Docker Images and Dockerfiles"], [4, "Docker Networking and Volumes"], [5, "Docker Compose"], [6, "Kubernetes Fundamentals"], [7, "Container Security"]]}, "im7": {"tag": "ADB", "lessons": [[1, "Advanced SQL: Joins, Subqueries and Window Functions"], [2, "Indexes and Query Optimization"], [3, "Transactions, ACID and Locking"], [4, "Database Replication and High Availability"], [5, "Database Security and Auditing"], [6, "NoSQL Databases in Practice"], [7, "Backup Strategies and Point-in-Time Recovery"]]}, "im11": {"tag": "ACL", "lessons": [[1, "Cloud Identity and Access Management"], [2, "Infrastructure as Code with Terraform"], [3, "Cloud Monitoring and Logging"], [4, "Cloud High Availability and Disaster Recovery"], [5, "Serverless Computing"], [6, "Containers in the Cloud"], [7, "Cloud Cost Management (FinOps)"], [8, "Cloud Security Posture Management"], [9, "Cloud Networking: VPC, NFV and Cloud Gateways"]]}};
 const ADV_FROM_SPEC = {
   im12: ["AI for IT Support and Administration", "AI in Security Operations", "AI Cloud Services", "Building with AI", "AI Governance and Safety"],
   im4: ["Switching Technologies", "Routing Technologies", "Network Security", "Troubleshooting and Monitoring", "High Availability"],
@@ -795,6 +793,7 @@ const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   (ADV_FROM_SPEC[lv.id] || []).forEach(function (n) { if (SPEC_LESSONS[n]) { sections.push({ title: ADV_SEC_NAME[n] || n, from: rows.length }); SPEC_LESSONS[n].lessons.forEach(function (r) { rows.push(r); }); } });
   if (ADV_NEW[lv.id] && ADV_NEW[lv.id].title && sections.length) sections.push({ title: ADV_NEW[lv.id].title, from: rows.length });
   if (ADV_NEW[lv.id]) ADV_NEW[lv.id].lessons.forEach(function (r) { var key = "av." + lv.id + "." + r[0]; LBL[key] = ADV_NEW[lv.id].tag + "." + r[0]; rows.push([key, r[1]]); });
+  if (ADV_NEW[lv.id] && ADV_NEW[lv.id].keep) ADV_NEW[lv.id].keep.forEach(function (r, k) { LBL[r[0]] = ADV_NEW[lv.id].tag + "." + (ADV_NEW[lv.id].lessons.length + k + 1); rows.push(r); });   // lessons moved up from Intermediate keep their key, video and progress
   var t = ADV_TITLE[lv.id] || lv.title.replace(/^Intermediate /, "");
   return { id: "adv-" + lv.id, name: "Advanced Module " + (INTERMEDIATE_LEVELS.indexOf(lv) + 1), title: t, color: lv.color, desc: "Go deeper in " + t + ".", lessons: rows, sections: sections.length > 1 ? sections : [] };
 });
