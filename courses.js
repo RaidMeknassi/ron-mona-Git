@@ -626,6 +626,126 @@ function levelToolsBox(levelId) {
   return box;
 }
 
+/* ---- CompTIA Network+ (N10-009) complete course: 88 videos in the 5 official exam domains (opens netplus.html) ----
+   Each lesson row: [key, title, YouTube video id]. Keys np.D.N = domain D, lesson N. */
+const NETPLUS_COURSE = {
+  id: "netplus", name: "CompTIA Network+ (N10-009)", color: "#e8253f",
+  desc: "The complete Network+ course: every exam objective in short videos, grouped by the five official exam domains.",
+  note: "Exam N10-009 · up to 90 questions · 90 minutes · passing score 720 (on a 100–900 scale). The percentage on each domain is its weight in the exam.",
+  domains: [
+    { code: "1.0", title: "Networking Concepts", weight: "23%", color: "#38bdf8", desc: "OSI and TCP/IP models, network devices, cloud networking, ports and protocols, cabling, topologies, IPv4 and IPv6 addressing and modern network designs.",
+      lessons: [
+        ["np.1.1", "Computer Networks and the OSI Model", "S64iq3cGYxo"],
+        ["np.1.2", "OSI Layers One to Three", "Tc7_FVYKnLA"],
+        ["np.1.3", "OSI Layers Four to Seven", "9D9zGgFQV40"],
+        ["np.1.4", "The TCP/IP Model and Encapsulation", "OyO97mzi3xY"],
+        ["np.1.5", "Routers and Switches", "B61z7Nw1JCo"],
+        ["np.1.6", "Firewalls, IDS and IPS", "6VCIbdKpuYQ"],
+        ["np.1.7", "Load Balancers, Proxies, NAS and SAN", "AgNVTlPbqSc"],
+        ["np.1.8", "Wireless APs, CDN, VPN, QoS and TTL", "Rt2Q153VXOQ"],
+        ["np.1.9", "Cloud Networking Basics", "rFznRhZU3PQ"],
+        ["np.1.10", "VPC, NFV and Cloud Gateways", "pkTMzr2x6og"],
+        ["np.1.11", "Cloud Security and Connectivity", "EmQG-gahZD8"],
+        ["np.1.12", "Ports, TCP vs UDP and the Handshake", "-b7QjIxk0CU"],
+        ["np.1.13", "Common Ports, Part 1", "tqS0JZYLpX8"],
+        ["np.1.14", "Common Ports, Part 2", "vD9s-Gu3HwQ"],
+        ["np.1.15", "IP Protocols and Traffic Types", "xDR7Oo5htrE"],
+        ["np.1.16", "Copper Cabling", "QYs5IbfcsOU"],
+        ["np.1.17", "Fiber Optics and Connectors", "3xZTw_u-2XU"],
+        ["np.1.18", "Transceivers and Transmission Media", "844AkSdf6zE"],
+        ["np.1.19", "Network Topologies", "U31Mcz6woQA"],
+        ["np.1.20", "Network Architectures", "u5FxHi7IPNk"],
+        ["np.1.21", "IPv4 Addresses and Binary", "9JJrDITCTP4"],
+        ["np.1.22", "Subnet Masks and CIDR", "F5r3PkdixIY"],
+        ["np.1.23", "Public, Private and Special Addresses", "TCIU_d_CbXE"],
+        ["np.1.24", "Subnetting Step by Step", "tSvJEn498Co"],
+        ["np.1.25", "VLSM and Address Planning", "vexNmeyCp4A"],
+        ["np.1.26", "SDN, SD-WAN and VXLAN", "v_K8MvxdHEg"],
+        ["np.1.27", "Zero Trust, SASE and IaC", "a8Pv2N5CokU"],
+        ["np.1.28", "IPv6 Addressing", "pOUiALyvF0M"],
+        ["np.1.29", "IPv6 Transition", "6yhRJbEwNco"]
+      ]},
+    { code: "2.0", title: "Network Implementation", weight: "20%", color: "#4ade80", desc: "Routing, switching and VLANs, wireless networks, and the physical installation: rooms, racks, power and cooling.",
+      lessons: [
+        ["np.2.1", "How Routing Works", "1WpHZHyhF9g"],
+        ["np.2.2", "Static, Default and Dynamic Routes", "HW2C4uC-p-4"],
+        ["np.2.3", "Routing Protocols: OSPF, EIGRP and BGP", "ZP-Uskx6zJk"],
+        ["np.2.4", "Route Selection", "69V1vB_P2Lo"],
+        ["np.2.5", "NAT, PAT, FHRP and Subinterfaces", "jrMCPoA0Yo4"],
+        ["np.2.6", "Ethernet Switching and MAC Tables", "SvpIjwhZHZg"],
+        ["np.2.7", "VLANs and 802.1Q Trunks", "LN0QaOjo640"],
+        ["np.2.8", "SVIs and Inter-VLAN Routing", "kExkvGCfC2c"],
+        ["np.2.9", "Spanning Tree Protocol", "eZ4SeRmlzJE"],
+        ["np.2.10", "Link Aggregation, Duplex and MTU", "dcZA1bUv3FU"],
+        ["np.2.11", "Wi-Fi Standards and Bands", "ZNd8UStCOKg"],
+        ["np.2.12", "Channels, SSIDs and Wireless Network Types", "TFJvFF2GjtI"],
+        ["np.2.13", "Wireless Security", "3n6ow5s1gW4"],
+        ["np.2.14", "Antennas, AP Types and Site Surveys", "vXxwOTK0Wv8"],
+        ["np.2.15", "Network Rooms and Racks", "B8A3A14531o"],
+        ["np.2.16", "Power: PoE, UPS and PDU", "PmQ4VwZKU1k"],
+        ["np.2.17", "Cooling and Fire Suppression", "2RLte-lNCm8"]
+      ]},
+    { code: "3.0", title: "Network Operations", weight: "19%", color: "#fbbf24", desc: "Documentation, life-cycle and change management, monitoring, disaster recovery, and network services like DHCP, DNS, time and VPNs.",
+      lessons: [
+        ["np.3.1", "Network Documentation and Diagrams", "E4WJiKAHhr4"],
+        ["np.3.2", "IPAM, Inventory and Assets", "X3QCKqyQ3gg"],
+        ["np.3.3", "Lifecycle, Change and Configuration Management", "JFJshP-sFXI"],
+        ["np.3.4", "Network Monitoring and SNMP", "lPyWH_ljQiU"],
+        ["np.3.5", "Flows, Packet Capture, SPAN and Taps", "OIkWAsXTFak"],
+        ["np.3.6", "Syslog, Baselines and SIEM", "Imh4iiBC8Z8"],
+        ["np.3.7", "RTO, RPO, MTTR, MTBF and Availability", "kcRKwTo-QtA"],
+        ["np.3.8", "DR Sites and High Availability", "vCr7r4e66UA"],
+        ["np.3.9", "DHCP and DORA", "n_zAfc0YMEs"],
+        ["np.3.10", "DHCP Relay and IPv6 SLAAC", "lZgweRlZsPc"],
+        ["np.3.11", "DNS and Record Types", "yewEXnXbaPA"],
+        ["np.3.12", "DNS Zones and Servers", "pSo0kY3Yij0"],
+        ["np.3.13", "Secure DNS and Time Protocols", "C0ruH0RBctk"],
+        ["np.3.14", "VPN Types", "p79o4sOqFMU"],
+        ["np.3.15", "Managing Network Devices", "8R0pfHynRB0"]
+      ]},
+    { code: "4.0", title: "Network Security", weight: "14%", color: "#f87171", desc: "Security basics, encryption and PKI, identity and access, common attacks, hardening, NAC, ACLs and security zones.",
+      lessons: [
+        ["np.4.1", "Security Basics: CIA and Risk", "rPn007l-aBk"],
+        ["np.4.2", "Encryption, PKI and Certificates", "SmNvPpBFKCY"],
+        ["np.4.3", "Identity and Access", "Cm7sbbpbK-I"],
+        ["np.4.4", "Physical Security, Deception and Segmentation", "e6SjJFonpHg"],
+        ["np.4.5", "Security Compliance", "P6stcc5hx04"],
+        ["np.4.6", "DoS and Layer 2 Attacks", "09VLMHHjqes"],
+        ["np.4.7", "Rogue Devices and On-Path Attacks", "nFeiOhuMhXA"],
+        ["np.4.8", "Social Engineering and Malware", "r7_vC_2Hd2U"],
+        ["np.4.9", "Device Hardening and Secure Protocols", "xf62uhsdD2g"],
+        ["np.4.10", "NAC, 802.1X and Port Security", "gdru_JD33BM"],
+        ["np.4.11", "ACLs and Firewall Rules", "76PM6Qt7Npg"],
+        ["np.4.12", "Security Zones and Screened Subnets", "YWOJ75HO81o"]
+      ]},
+    { code: "5.0", title: "Network Troubleshooting", weight: "24%", color: "#a78bfa", desc: "The troubleshooting method, cable, interface, switching, routing and service problems, performance and wireless issues, and the tools and commands to fix them.",
+      lessons: [
+        ["np.5.1", "The Troubleshooting Method", "dxbgKQ6NePQ"],
+        ["np.5.2", "The Method in Practice", "GDccuHYT3-c"],
+        ["np.5.3", "Cable Problems", "gnACMLMTyXk"],
+        ["np.5.4", "Interface Errors and Counters", "wVReBIorv1I"],
+        ["np.5.5", "PoE and Transceiver Problems", "M9Qj5lqjju8"],
+        ["np.5.6", "Switching and VLAN Problems", "WFVhJytN8s4"],
+        ["np.5.7", "Routing and IP Addressing Problems", "j2_aZHaeRLE"],
+        ["np.5.8", "DHCP, DNS, NAT and Firewall Problems", "c7ZiU0Jnx8E"],
+        ["np.5.9", "Latency, Jitter and Packet Loss", "Yb_TcxlH-Gc"],
+        ["np.5.10", "Wireless Troubleshooting", "om3-Dk4Pqbs"],
+        ["np.5.11", "Hardware Tools", "Kd6V8HX3l30"],
+        ["np.5.12", "Software Tools and Wireshark", "teJoyGz0v_I"],
+        ["np.5.13", "Windows and Linux Commands", "VuS5LhGmfkY"],
+        ["np.5.14", "Cisco Device Commands", "lKv2I2NoJHo"],
+        ["np.5.15", "Practical Troubleshooting Lab", "Pwhnvkom2l4"]
+      ]}
+  ]
+};
+(function () {
+  NETPLUS_COURSE.domains.forEach(function (d, i) {
+    d.lessons.forEach(function (r) { VIDEOS[r[0]] = r[2]; LBL[r[0]] = r[0].slice(3); });
+    COURSE_LEVELS.push({ id: "netplus-" + (i + 1), name: "Network+ · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
+      href: "netplus.html?d=" + (i + 1), group: "netplus", crumbs: [["Certifications", "comptia.html"], ["CompTIA Network+", "netplus.html"]] });
+  });
+})();
+
 /* ---- tool lessons shown as lessons inside the beginner levels (they also stay in the Tools section) ----
    Level 5:   Job-Search Platforms  (LinkedIn, Glassdoor, Indeed)
    Level 5.1: Ticketing Systems     (ServiceNow, Jira Service Management: their beginner lessons)

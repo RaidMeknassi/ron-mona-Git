@@ -27,6 +27,7 @@
     detail.querySelector(".cr-lvl").textContent = c[1] + " level"; detail.querySelector("p").textContent = c[2];
     var vd = (typeof certValidityEl === "function") ? certValidityEl("CompTIA " + c[0]) : null; if (vd) detail.querySelector(".cr-dinfo").appendChild(vd); if (typeof certLifeEl === "function") detail.querySelector(".cr-dinfo").appendChild(certLifeEl("CompTIA " + c[0]));
     if (c[3]) { var f = document.createElement("em"); f.textContent = "📍 " + c[3]; detail.querySelector(".cr-dinfo").appendChild(f); }
+    if (id === "network") { var go = document.createElement("a"); go.className = "btn np-go"; go.href = "netplus.html"; go.textContent = "▶ Start the full Network+ course (88 videos)"; detail.querySelector(".cr-dinfo").appendChild(go); }
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
     if (scroll) detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }

@@ -8,7 +8,7 @@ const stub = { document: { querySelector() { return null; }, getElementById() { 
   localStorage: { getItem() { return null; }, setItem() {} }, location: { search: "", href: "" }, navigator: {}, console, setTimeout() {}, setInterval() {}, addEventListener() {}, URLSearchParams };
 stub.window = stub; const ctx = vm.createContext(stub);
 let code = files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n");
-code += '\n;this.__d={VIDEOS,SUMMARIES,QUIZZES,LESSON_OBJECTIVES,LBL:typeof LBL!=="undefined"?LBL:{},LEVELS,IL:typeof INTERMEDIATE_LEVELS!=="undefined"?INTERMEDIATE_LEVELS:[],AL:typeof ADVANCED_LEVELS!=="undefined"?ADVANCED_LEVELS:[],TOOLS,ITIL:typeof ITIL_COURSE!=="undefined"?ITIL_COURSE:null,SPEC:typeof SPEC_LESSONS!=="undefined"?SPEC_LESSONS:{},X:[typeof LEVEL55!=="undefined"?LEVEL55:null,typeof LEVEL54!=="undefined"?LEVEL54:null,typeof LEVEL52!=="undefined"?LEVEL52:null,typeof LEVEL53!=="undefined"?LEVEL53:null].filter(Boolean)};';
+code += '\n;this.__d={VIDEOS,SUMMARIES,QUIZZES,LESSON_OBJECTIVES,LBL:typeof LBL!=="undefined"?LBL:{},LEVELS,IL:typeof INTERMEDIATE_LEVELS!=="undefined"?INTERMEDIATE_LEVELS:[],AL:typeof ADVANCED_LEVELS!=="undefined"?ADVANCED_LEVELS:[],TOOLS,ITIL:typeof ITIL_COURSE!=="undefined"?ITIL_COURSE:null,NP:typeof NETPLUS_COURSE!=="undefined"?NETPLUS_COURSE:null,SPEC:typeof SPEC_LESSONS!=="undefined"?SPEC_LESSONS:{},X:[typeof LEVEL55!=="undefined"?LEVEL55:null,typeof LEVEL54!=="undefined"?LEVEL54:null,typeof LEVEL52!=="undefined"?LEVEL52:null,typeof LEVEL53!=="undefined"?LEVEL53:null].filter(Boolean)};';
 vm.runInContext(code, ctx); const D = ctx.__d;
 
 /* ---------- where each lesson lives (first match wins) ---------- */
@@ -23,6 +23,7 @@ D.X.forEach(l => add("Beginner · " + l.name + ": " + l.title, "level.html?l=" +
 D.IL.forEach(l => add("Intermediate · Module " + l.id.replace(/\D/g, "") + ": " + l.title, "level.html?l=" + l.id, l.lessons));
 D.AL.forEach(l => add("Advanced · " + l.title, "level.html?l=" + l.id, l.lessons));
 if (D.ITIL) D.ITIL.levels.forEach(l => add("ITIL Version 5 Foundation · " + l.title, "course.html?c=itil", l.lessons));
+if (D.NP) D.NP.domains.forEach((d, i) => add("CompTIA Network+ (N10-009) · Domain " + d.code + ": " + d.title, "netplus.html?d=" + (i + 1), d.lessons));
 D.TOOLS.forEach(t => t.levels.forEach((l, i) => add("Tools · " + t.name + (t.levels.length > 1 ? " · Level " + i + ": " + l.title : ""), "tool.html?t=" + t.id, (l.lessons || []).concat(l.exam || []))));
 Object.keys(D.SPEC).forEach(n => add("Specialization · " + n, "spec.html", D.SPEC[n].lessons));
 
@@ -96,7 +97,7 @@ fs.writeFileSync(path.join(outDir, "index.html"), shell("All Free IT Lessons –
 
 /* ---------- sitemap.xml ---------- */
 const today = new Date().toISOString().slice(0, 10);
-const main = ["", "index.html", "intermediate.html", "advanced.html", "spec.html", "languages.html", "certs.html", "tools.html", "comptia.html", "cisco.html", "isc2.html", "microsoft.html", "aws.html", "gcloud.html", "learn/"];
+const main = ["", "index.html", "intermediate.html", "advanced.html", "spec.html", "languages.html", "certs.html", "tools.html", "comptia.html", "netplus.html", "cisco.html", "isc2.html", "microsoft.html", "aws.html", "gcloud.html", "learn/"];
 const urls = main.map(u => SITE + "/" + u).concat(pages.map(p => p.url));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => "  <url><loc>" + u + "</loc><lastmod>" + today + "</lastmod></url>").join("\n") + "\n</urlset>\n");
 
