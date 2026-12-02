@@ -1536,3 +1536,13 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .np-course { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); text-align: left; }
 .np-course .np-head h2 { margin: 6px 0 6px; font-size: 24px; }
 .np-course .np-head .tp-desc, .np-course .np-head .tp-note { color: var(--muted); margin: 4px 0; }
+/* specialization: Required / Recommended / Fundamentals rows */
+.sp-pre { width: 100%; max-width: 980px; margin: 0 auto; padding: 14px 16px 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+.sp-pre-rec { border-style: dashed; background: transparent; }
+.sp-pre-fund { border-color: var(--pc, rgba(255,255,255,.18)); box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset; }
+.sp-pre-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; text-align: left; }
+.sp-pre-h b { font-size: 15px; }
+.sp-pre-h span { color: var(--muted); font-size: 13px; }
+.sp-pre-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sp-pre-row > * { flex: 1 1 200px; max-width: 300px; margin: 0; }
+.sp-pre-rec .sp-pre-row > * { opacity: .85; }

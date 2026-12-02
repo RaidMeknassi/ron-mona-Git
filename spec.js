@@ -108,12 +108,22 @@
       var seen = {}, n = 0, c = 0; rows.forEach(function (r) { if (seen[r[0]]) return; seen[r[0]] = 1; n++; if (dm[r[0]]) c++; });
       return { n: n, c: c, soon: soon };
     }
-    if (cfg) cfg.base.forEach(function (bc, k) {
-      if (k) tree.appendChild(link());
+    function baseCard(bc) {
       var pr = baseProgress(bc[1], bc[3]), card = pathCard(bc[0], pr && pr.soon ? null : bc[1], P.color, bc[2] + (pr ? (pr.soon ? " \u00B7 coming soon" : pr.n && pr.c === pr.n ? " \u00B7 \u2713 Completed" : " \u00B7 " + pr.c + " / " + pr.n + " done") : ""));
       if (pr && !pr.soon && pr.n) { card.querySelector(".sp-bar i").style.width = (pr.c / pr.n * 100) + "%"; if (pr.c === pr.n) card.classList.add("is-done"); }
-      tree.appendChild(lvCard(card, bc[0]));
+      return lvCard(card, bc[0]);
+    }
+    /* Required → Recommended → Fundamentals: three labelled rows of links (with progress), nothing copied or locked */
+    var PQ = typeof SPEC_PREREQ !== "undefined" && SPEC_PREREQ[i === 0 ? "sp0" : tid];
+    if (PQ) [["req", "1 · Required first", "Learn these before you start. They are the base of this field."],
+             ["rec", "2 · Recommended", "Helpful, not required. Learn them before or alongside the specialization."],
+             ["fund", "3 · Fundamentals", "The core of this field: where the specialization really starts."]].forEach(function (g, gi) {
+      if (gi) tree.appendChild(link());
+      var box = el("div", "sp-pre sp-pre-" + g[0]); var h = el("div", "sp-pre-h"); h.appendChild(el("b", "", g[1])); h.appendChild(el("span", "", g[2])); box.appendChild(h);
+      var row = el("div", "sp-pre-row"); PQ[g[0]].forEach(function (bc) { row.appendChild(baseCard(bc)); }); box.appendChild(row);
+      tree.appendChild(box);
     });
+    else if (cfg) cfg.base.forEach(function (bc, k) { if (k) tree.appendChild(link()); tree.appendChild(baseCard(bc)); });
     else { tree.appendChild(lvCard(pathCard("Pre-Security Basics"), "Pre-Security Basics"));
       tree.appendChild(link()); tree.appendChild(lvCard(pathCard("Cybersecurity Foundations 101"), "Cybersecurity Foundations 101")); }
     tree.appendChild(link());
