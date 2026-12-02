@@ -18,16 +18,17 @@
   hero.querySelector("h1").textContent = C.name;
   hero.querySelector(".tp-desc").textContent = C.desc;
   hero.querySelector(".tp-note").textContent = C.note;
-  var tc = cnt(all);
-  hero.querySelector(".np-total i").style.width = (tc / all.length * 100) + "%";
-  hero.querySelector(".np-total small").textContent = all.length + " lessons · " + tc + " / " + all.length + " done";
+  function drawTotal() { var tc = cnt(all);
+    hero.querySelector(".np-total i").style.width = (tc / all.length * 100) + "%";
+    hero.querySelector(".np-total small").textContent = all.length + " lessons · " + tc + " / " + all.length + " done" + (tc === all.length ? " · ✓ course completed" : ""); }
+  drawTotal();
   main.appendChild(hero);
 
   main.appendChild(el("p", "pyr-hint", "The five exam domains, then the exam assessment. Click a card to see its lessons."));
   var grid = el("section", "np-grid"); main.appendChild(grid);
   var panel = el("section", "tp-panel"); main.appendChild(panel);
 
-  C.domains.forEach(function (d, i) {
+  function drawGrid() { grid.innerHTML = ""; C.domains.forEach(function (d, i) {
     var c = cnt(d.lessons), a = el("a", "np-dom" + (c === d.lessons.length ? " is-done" : "")); a.href = "netplus.html?d=" + (i + 1); a.style.setProperty("--c", d.color); a.dataset.i = i + 1;
     a.innerHTML = '<span class="np-code"></span><span class="np-w"></span><h3></h3><p></p><div class="lv-bar"><i></i></div><small></small>';
     a.querySelector(".np-code").textContent = d.code; a.querySelector(".np-w").textContent = d.exam ? "Practice" : d.weight + " of exam"; if (d.exam) a.classList.add("np-exam");
@@ -36,7 +37,8 @@
     a.querySelector("small").textContent = d.exam ? "20-question quiz + 90-question mock exam" : d.lessons.length + " lessons · " + c + " done";
     a.addEventListener("click", function (e) { e.preventDefault(); pick(i + 1, true); });
     grid.appendChild(a);
-  });
+  }); }
+  drawGrid();
 
   function lessonCard(r) {
     var a = el("a", "lc" + (done[r[0]] ? " done" : "")); a.href = "lesson.html?n=" + encodeURIComponent(r[0]) + "&from=" + encodeURIComponent("netplus-" + r[0].split(".")[1]);
@@ -74,5 +76,10 @@
     if (user) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   pick(sel, false);
+  /* ticking a lesson's circle (tick.js) redraws every count, bar and ✓ straight away, no refresh needed */
+  window.__progressRefresh = function () {
+    try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
+    drawTotal(); drawGrid(); pick(sel, false);
+  };
   if (sel) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
 })();
