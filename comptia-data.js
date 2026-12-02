@@ -57,7 +57,7 @@ COMPTIA.sscp = ["SSCP", "Practitioner", "ISC2 Systems Security Certified Practit
   COMPTIA.itilf = ["ITIL", "Foundation", "ITIL Foundation: the common language of IT service management. Full course on this site.", "", { full: "ITIL Foundation", href: "course.html?c=itil", vendor: "PeopleCert", color: "#a855f7" }];
 })();
 function certFull(id) { var c = COMPTIA[id]; return c[4] ? c[4].full : "CompTIA " + c[0]; }
-function certHref(id) { var c = COMPTIA[id]; if (id === "network") return "netplus.html"; return c[4] ? c[4].href : "comptia.html#" + id; }   // Network+ has a full course page
+function certHref(id) { var c = COMPTIA[id]; if (id === "network") return "comptia.html#network"; return c[4] ? c[4].href : "comptia.html#" + id; }   // Network+ has a full course page
 var COMPTIA_REC = {
   l2: ["tech"], l3: ["ccstnet"], l4: ["isc2cc"], l5: ["a"],
   l52: ["ab900"],

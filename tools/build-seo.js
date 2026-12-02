@@ -23,7 +23,7 @@ D.X.forEach(l => add("Beginner · " + l.name + ": " + l.title, "level.html?l=" +
 D.IL.forEach(l => add("Intermediate · Module " + l.id.replace(/\D/g, "") + ": " + l.title, "level.html?l=" + l.id, l.lessons));
 D.AL.forEach(l => add("Advanced · " + l.title, "level.html?l=" + l.id, l.lessons));
 if (D.ITIL) D.ITIL.levels.forEach(l => add("ITIL Version 5 Foundation · " + l.title, "course.html?c=itil", l.lessons));
-if (D.NP) D.NP.domains.forEach((d, i) => add("CompTIA Network+ (N10-009) · Domain " + d.code + ": " + d.title, "netplus.html?d=" + (i + 1), d.lessons));
+if (D.NP) D.NP.domains.forEach((d, i) => add("CompTIA Network+ (N10-009) · Domain " + d.code + ": " + d.title, "comptia.html?d=" + (i + 1) + "#network", d.lessons));
 D.TOOLS.forEach(t => t.levels.forEach((l, i) => add("Tools · " + t.name + (t.levels.length > 1 ? " · Level " + i + ": " + l.title : ""), "tool.html?t=" + t.id, (l.lessons || []).concat(l.exam || []))));
 Object.keys(D.SPEC).forEach(n => add("Specialization · " + n, "spec.html", D.SPEC[n].lessons));
 
@@ -97,7 +97,7 @@ fs.writeFileSync(path.join(outDir, "index.html"), shell("All Free IT Lessons –
 
 /* ---------- sitemap.xml ---------- */
 const today = new Date().toISOString().slice(0, 10);
-const main = ["", "index.html", "intermediate.html", "advanced.html", "spec.html", "languages.html", "certs.html", "tools.html", "comptia.html", "netplus.html", "cisco.html", "isc2.html", "microsoft.html", "aws.html", "gcloud.html", "learn/"];
+const main = ["", "index.html", "intermediate.html", "advanced.html", "spec.html", "languages.html", "certs.html", "tools.html", "comptia.html", "cisco.html", "isc2.html", "microsoft.html", "aws.html", "gcloud.html", "learn/"];
 const urls = main.map(u => SITE + "/" + u).concat(pages.map(p => p.url));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => "  <url><loc>" + u + "</loc><lastmod>" + today + "</lastmod></url>").join("\n") + "\n</urlset>\n");
 

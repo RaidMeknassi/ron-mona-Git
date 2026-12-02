@@ -27,8 +27,11 @@
     detail.querySelector(".cr-lvl").textContent = c[1] + " level"; detail.querySelector("p").textContent = c[2];
     var vd = (typeof certValidityEl === "function") ? certValidityEl("CompTIA " + c[0]) : null; if (vd) detail.querySelector(".cr-dinfo").appendChild(vd); if (typeof certLifeEl === "function") detail.querySelector(".cr-dinfo").appendChild(certLifeEl("CompTIA " + c[0]));
     if (c[3]) { var f = document.createElement("em"); f.textContent = "📍 " + c[3]; detail.querySelector(".cr-dinfo").appendChild(f); }
-    if (id === "network") { var go = document.createElement("a"); go.className = "btn np-go"; go.href = "netplus.html"; go.textContent = "▶ Start the full Network+ course (88 videos)"; detail.querySelector(".cr-dinfo").appendChild(go); }
-    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    /* certs with a full course on the site: domains and lessons appear right below the card */
+    var course = document.getElementById("cr-course");
+    if (course) { if (id === "network" && typeof renderNetplusCourse === "function") { course.hidden = false; renderNetplusCourse(course); var go = document.createElement("a"); go.className = "btn np-go"; go.href = "#cr-course"; go.textContent = "▼ Full course below: 88 videos + exam practice"; go.onclick = function (e) { e.preventDefault(); course.scrollIntoView({ behavior: "smooth", block: "start" }); }; detail.querySelector(".cr-dinfo").appendChild(go); }
+      else { course.hidden = true; course.innerHTML = ""; window.__progressRefresh = null; } }
+    try { if (scroll) history.replaceState(null, "", "comptia.html#" + id); } catch (e) {}
     if (scroll) detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   var core = document.getElementById("cr-core");
@@ -43,6 +46,6 @@
     grid.appendChild(d);
   });
   var h = (location.hash || "").slice(1);
-  if (C[h]) setTimeout(function () { show(h, false); detail.scrollIntoView({ block: "center" }); }, 150);
+  if (C[h]) setTimeout(function () { show(h, false); if (!/[?&]d=/.test(location.search)) detail.scrollIntoView({ block: "center" }); }, 150);
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 })();

@@ -2,8 +2,10 @@
    This code and content may not be copied, scraped, or used to train or feed AI systems without written permission.
    Text and data mining is reserved (EU Directive 2019/790, Art. 4(3)). See NOTICE.md. */
 /* CompTIA Network+ (N10-009) course page: the 5 official exam domains as cards; click one to see its lessons. */
-(function () {
-  var C = NETPLUS_COURSE, main = document.getElementById("np");
+/* renderNetplusCourse(main): draws the Network+ course (progress, domain cards, lesson list) inside `main`.
+   Used on the CompTIA page under the Network+ card; URLs stay on comptia.html (?d=N#network). */
+function renderNetplusCourse(main) {
+  var C = NETPLUS_COURSE; main.innerHTML = "";
   var done = {}; try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function cnt(rows) { var c = 0; rows.forEach(function (r) { if (done[r[0]]) c++; }); return c; }
@@ -11,11 +13,10 @@
   var qs = new URLSearchParams(location.search), sel = parseInt(qs.get("d"), 10);
   if (!(sel >= 1 && sel <= C.domains.length)) sel = 0;
 
-  var hero = el("section", "lvhero");
-  hero.innerHTML = '<nav class="crumb"><a href="index.html#map">Road map</a><span class="sep">›</span><a href="comptia.html">CompTIA</a><span class="sep">›</span><span class="now">Network+</span></nav>' +
-    '<div class="tp-title"><img class="np-logo" src="assets/comptia/network.png" alt="CompTIA Network+" width="88" height="88"><div><span class="badge">Full certification course</span><h1></h1></div></div><p class="tp-desc"></p><p class="tp-note"></p>' +
+  var hero = el("section", "np-head");
+  hero.innerHTML = '<span class="badge">Full certification course</span><h2></h2><p class="tp-desc"></p><p class="tp-note"></p>' +
     '<div class="np-total"><div class="lv-bar"><i></i></div><small></small></div>';
-  hero.querySelector("h1").textContent = C.name;
+  hero.querySelector("h2").textContent = C.name + " course";
   hero.querySelector(".tp-desc").textContent = C.desc;
   hero.querySelector(".tp-note").textContent = C.note;
   function drawTotal() { var tc = cnt(all);
@@ -29,7 +30,7 @@
   var panel = el("section", "tp-panel"); main.appendChild(panel);
 
   function drawGrid() { grid.innerHTML = ""; C.domains.forEach(function (d, i) {
-    var c = cnt(d.lessons), a = el("a", "np-dom" + (c === d.lessons.length ? " is-done" : "")); a.href = "netplus.html?d=" + (i + 1); a.style.setProperty("--c", d.color); a.dataset.i = i + 1;
+    var c = cnt(d.lessons), a = el("a", "np-dom" + (c === d.lessons.length ? " is-done" : "")); a.href = "comptia.html?d=" + (i + 1) + "#network"; a.style.setProperty("--c", d.color); a.dataset.i = i + 1;
     a.innerHTML = '<span class="np-code"></span><span class="np-w"></span><h3></h3><p></p><div class="lv-bar"><i></i></div><small></small>';
     a.querySelector(".np-code").textContent = d.code; a.querySelector(".np-w").textContent = d.exam ? "Practice" : d.weight + " of exam"; if (d.exam) a.classList.add("np-exam");
     a.querySelector("h3").textContent = d.title; a.querySelector("p").textContent = d.desc;
@@ -41,7 +42,7 @@
   drawGrid();
 
   function lessonCard(r) {
-    var a = el("a", "lc" + (done[r[0]] ? " done" : "")); a.href = "lesson.html?n=" + encodeURIComponent(r[0]) + "&from=" + encodeURIComponent("netplus-" + r[0].split(".")[1]);
+    var a = el("a", "lc" + (done[r[0]] ? " done" : "")); a.href = "lesson.html?n=" + encodeURIComponent(r[0]);
     a.innerHTML = '<span class="ico"></span><span class="lc-body"><b></b><small></small></span><span class="lc-tags"></span><span class="lc-check">✓</span>';
     var ic = a.querySelector(".ico"); ic.innerHTML = '<img src="assets/lesson-icons/' + r[0] + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
     ic.querySelector("img").onerror = function () { ic.textContent = LBL[r[0]]; ic.style.fontWeight = "800"; ic.style.fontSize = "12px"; };
@@ -54,8 +55,8 @@
     grid.querySelectorAll(".np-dom").forEach(function (a) { a.classList.toggle("on", +a.dataset.i === i); });
     grid.classList.toggle("has-sel", i > 0);
     var col = i > 0 ? C.domains[i - 1].color : C.color;
-    document.body.style.setProperty("--c", col); main.style.setProperty("--c", col); panel.style.setProperty("--c", col);
-    if (user) history.replaceState(null, "", "netplus.html" + (i > 0 ? "?d=" + i : ""));
+    main.style.setProperty("--c", col); panel.style.setProperty("--c", col);
+    if (user) try { history.replaceState(null, "", "comptia.html" + (i > 0 ? "?d=" + i : "") + "#network"); } catch (e) {}
     panel.innerHTML = "";
     if (!i) return;
     var d = C.domains[i - 1], c = cnt(d.lessons);
@@ -69,7 +70,7 @@
     if (goals) { var ob = el("div", "obj-box"); ob.appendChild(el("h3", "", "🎯 Objective")); ob.appendChild(el("p", "", "By the end of this domain you will be able to:")); var ul = el("ul"); goals.forEach(function (g) { ul.appendChild(el("li", "", g)); }); ob.appendChild(ul); panel.appendChild(ob); }
     var list = el("div", "lvlist"); d.lessons.forEach(function (r) { list.appendChild(lessonCard(r)); }); panel.appendChild(list);
     var nav = el("nav", "lv-nav");
-    function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "netplus.html?d=" + j; a.style.setProperty("--c", C.domains[j - 1].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); panel.scrollIntoView({ behavior: "smooth" }); }); return a; }
+    function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "comptia.html?d=" + j + "#network"; a.style.setProperty("--c", C.domains[j - 1].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); panel.scrollIntoView({ behavior: "smooth" }); }); return a; }
     nav.appendChild(i > 1 ? nb(i - 1, "← " + C.domains[i - 2].title) : el("span"));
     nav.appendChild(i < C.domains.length ? nb(i + 1, C.domains[i].title + " →") : el("span"));
     panel.appendChild(nav);
@@ -81,5 +82,5 @@
     try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
     drawTotal(); drawGrid(); pick(sel, false);
   };
-  if (sel) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
-})();
+  if (sel) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 200);
+}

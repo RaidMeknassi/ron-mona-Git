@@ -1532,3 +1532,7 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .np-dom.is-done h3::after { content: " ✓"; color: var(--c); }
 .np-go { display: inline-block; margin-top: 12px; text-decoration: none; }
 .np-dom.np-exam { background: linear-gradient(135deg, rgba(232,37,63,.14), rgba(255,255,255,.03)); }
+/* Network+ course inside the CompTIA page */
+.np-course { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); text-align: left; }
+.np-course .np-head h2 { margin: 6px 0 6px; font-size: 24px; }
+.np-course .np-head .tp-desc, .np-course .np-head .tp-note { color: var(--muted); margin: 4px 0; }
