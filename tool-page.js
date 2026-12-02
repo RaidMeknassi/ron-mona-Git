@@ -33,7 +33,7 @@
   if (!tool.single) main.appendChild(el("p", "pyr-hint", tool.paths ? "Click a level to see its lessons. Level 0 is the base for everyone; the levels above are separate career paths, so pick the one you want." : "Click a level to see its lessons. Level 0 is the base; the top is expert."));
   /* tools with up to 3 levels: three rising "signal" bars (red, orange, green) instead of a pyramid */
   var SIG = !tool.single && N <= 3, SIGCOL = N === 3 ? ["#f00000", "#fca51e", "#34d90a"] : ["#fca51e", "#34d90a"], SIGH = 190;
-  if (SIG) pyr.classList.add("sig");
+  if (SIG) { pyr.classList.add("sig"); var hint = main.querySelector(".pyr-hint:last-of-type"); if (hint) hint.textContent = "Click a level on the gauge to see its lessons. Level 0 is the start."; }
   for (var j = 0; j < N; j++) {
     var i = SIG ? j : N - 1 - j, lv = tool.levels[i];
     var top = j / N, bot = (j + 1) / N;
@@ -54,13 +54,51 @@
     row.addEventListener("click", function (e) { e.preventDefault(); pick(parseInt(this.dataset.i, 10), true); });
     pyr.appendChild(row);
   }
-  if (!tool.single) main.appendChild(pyr);
+  /* tools with up to 3 levels: a gauge with a needle, like the language pages */
+  var gWrap = null;
+  if (SIG) { gWrap = el("section", "lg-big tool-gauge"); main.appendChild(gWrap); }
+  else if (!tool.single) main.appendChild(pyr);
+  function toolGauge(sel) {
+    var cx = 100, cy = 100, R = 92, r = 56, gap = 3, out = [], step = 180 / N, PAL = N === 3 ? ["#f2d43d", "#f7863a", "#e8253f"] : ["#f2d43d", "#e8253f"];
+    function pt(a, rad) { var t = a * Math.PI / 180; return [cx + rad * Math.cos(t), cy - rad * Math.sin(t)]; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    tool.levels.forEach(function (lv, i) {
+      var a0 = 180 - i * step - (i ? gap / 2 : 0), a1 = 180 - (i + 1) * step + (i < N - 1 ? gap / 2 : 0);
+      var p0 = pt(a0, R), p1 = pt(a1, R), p2 = pt(a1, r), p3 = pt(a0, r);
+      var d = "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + R + " " + R + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + " A" + r + " " + r + " 0 0 0 " + p3[0].toFixed(1) + " " + p3[1].toFixed(1) + " Z";
+      var soon = typeof toolLevelReady === "function" && !toolLevelReady(tool, i), done = rowsDone(lv.lessons.concat(lv.exam || []));
+      var dim = (sel != null && sel !== i) || soon;
+      out.push('<path class="g-seg' + (sel === i ? " on" : "") + '" data-i="' + i + '" d="' + d + '" fill="' + PAL[i] + '"' + (dim ? ' opacity="' + (soon ? 0.4 : 0.62) + '"' : "") + '><title>' + esc(lv.title) + (soon ? " (coming soon)" : "") + '</title></path>');
+      var mc = pt(180 - i * step - step / 2, (R + r) / 2);
+      out.push('<text x="' + mc[0].toFixed(1) + '" y="' + (mc[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-num">' + (done ? "✓" : "L" + i) + '</text>');
+      var words = String(lv.cert ? lv.cert[0] : (lv.role || lv.title)).split(" "), lines = [""];
+      words.forEach(function (w) { var l = lines[lines.length - 1]; if (l && (l + " " + w).length > 13) lines.push(w); else lines[lines.length - 1] = l ? l + " " + w : w; });
+      var m = pt(180 - i * step - step / 2, R + 18), y0 = m[1] + 4 - (lines.length - 1) * 5.5;
+      out.push('<text x="' + m[0].toFixed(1) + '" y="' + y0.toFixed(1) + '" text-anchor="middle" class="g-lbl">' + lines.map(function (l, k) { return '<tspan x="' + m[0].toFixed(1) + '" dy="' + (k ? 11 : 0) + '">' + esc(l.toUpperCase()) + '</tspan>'; }).join("") + '</text>');
+    });
+    var pos = sel == null || sel < 0 ? -1 : sel, ang = pos < 0 ? 90 : 180 - pos * step - step / 2, tip = pt(ang, R - 12), b1 = pt(ang + 90, 6), b2 = pt(ang - 90, 6);
+    out.push('<polygon class="g-needle" points="' + tip[0].toFixed(1) + "," + tip[1].toFixed(1) + " " + b1[0].toFixed(1) + "," + b1[1].toFixed(1) + " " + b2[0].toFixed(1) + "," + b2[1].toFixed(1) + '"/>');
+    out.push('<circle class="g-hub" cx="' + cx + '" cy="' + cy + '" r="10"/>');
+    return '<svg class="lang-gauge big" viewBox="-50 -26 300 138" role="img" aria-label="' + esc(tool.name) + ' level gauge">' + out.join("") + '</svg>';
+  }
+  function drawGauge(i) {
+    var prev = drawGauge.last; drawGauge.last = i;
+    gWrap.innerHTML = toolGauge(i);
+    var nd = gWrap.querySelector(".g-needle"), step = 180 / N;
+    if (nd && prev != null && prev !== i) {
+      var pa = prev < 0 ? 90 : 180 - prev * step - step / 2, na = i < 0 ? 90 : 180 - i * step - step / 2;
+      nd.style.transformOrigin = "100px 100px"; nd.style.transformBox = "view-box"; nd.style.transform = "rotate(" + (na - pa) + "deg)";
+      nd.getBoundingClientRect(); nd.style.transition = "transform .45s cubic-bezier(.3,1.4,.5,1)"; nd.style.transform = "rotate(0deg)";
+    }
+    gWrap.querySelectorAll(".g-seg").forEach(function (sg) { sg.addEventListener("click", function () { pick(parseInt(sg.getAttribute("data-i"), 10), true); }); });
+  }
   var panel = el("section", "tp-panel"); main.appendChild(panel);
 
   function pick(i, user) {
     sel = i;
     pyr.querySelectorAll(".pyr-row").forEach(function (r) { r.classList.toggle("on", parseInt(r.dataset.i, 10) === i); });
     pyr.classList.toggle("has-sel", i >= 0);
+    if (gWrap) drawGauge(i);
     var color = i >= 0 ? tool.levels[i].color : tool.color;
     document.body.style.setProperty("--c", color); main.style.setProperty("--c", color);
     if (user) history.replaceState(null, "", "tool.html?t=" + tool.id + (i >= 0 ? "&l=" + i : ""));

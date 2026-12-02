@@ -1508,3 +1508,8 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .pyr.sig .pyr-shape { background: var(--c); }
 .pyr.sig .pyr-num { inset: auto 0 12px 0; display: block; text-align: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
 @media (max-width: 560px) { .pyr.sig { gap: 6px; } .pyr.sig .pyr-l { font-size: 12px; } .pyr.sig .pyr-r { font-size: 11px; } }
+/* tool level gauge (same look as the language gauge) */
+.tool-gauge { max-width: 460px; margin: 6px auto 18px; }
+.lang-gauge .g-num { fill: #1e293b; font-size: 11px; font-weight: 800; font-family: "Poppins", system-ui, sans-serif; pointer-events: none; }
+.lang-gauge .g-lbl tspan { font-size: 8.5px; }
+.lang-gauge .g-needle, .lang-gauge .g-hub { pointer-events: none; }
