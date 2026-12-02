@@ -69,6 +69,8 @@
   var CT_ID = { "Tech+": "tech", "A+": "a", "N+": "network", "SEC+": "security", "LNX+": "linux", "CySA+": "cysa", "PT+": "pentest", "Server+": "server", "Cloud+": "cloud", "Project+": "project",
     "DataSys+": "datasys", "Data+": "data", "DataAI": "dataai", "SecAI+": "secai", "SecOT+": "secot", "SecurityX": "securityx", "CloudNetX": "cloudnetx" };
   C.forEach(function (c) { var id = c[1] === "CompTIA" && CT_ID[c[2]]; if (id) { c[5] = c[5] || "comptia.html#" + id; c[8] = "assets/comptia/" + id + ".png"; } });
+  /* Network+ has a full course on the site: link to it and track its lessons (progress, ready, done) */
+  if (typeof NETPLUS_COURSE !== "undefined") C.forEach(function (c) { if (c[1] === "CompTIA" && c[2] === "N+") { c[5] = "netplus.html"; c[7] = function () { var r = []; NETPLUS_COURSE.domains.forEach(function (d) { r = r.concat(d.lessons); }); return r; }; } });
   /* certifications from the tool pages (courses.js): each one links to its level on the tool page */
   if (typeof ITIL_COURSE !== "undefined") {
     var IM = ITIL_COURSE.modules;
