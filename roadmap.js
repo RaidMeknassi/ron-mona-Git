@@ -280,7 +280,7 @@ const SPEC_LESSONS = {
     ["im1.8", "User Mode vs Kernel Mode"], ["im1.7", "System Calls"], ["im1.9", "BIOS, UEFI and Firmware Settings"]
   ]},
   "Switching Technologies": { path: "Network Engineering", tag: "SW", lessons: [
-    ["nw.sw.1", "How Ethernet Switching Works"], ["nw.sw.2", "VLAN Configuration and Management"], ["nw.sw.3", "Trunking and 802.1Q"], ["nw.sw.4", "Spanning Tree Protocol (STP)"], ["nw.sw.5", "Link Aggregation"], ["nw.sw.6", "VLAN Troubleshooting"]
+    ["nw.sw.2", "VLAN Configuration and Management"], ["nw.sw.3", "Trunking and 802.1Q"], ["nw.sw.4", "Spanning Tree Protocol (STP)"], ["nw.sw.5", "Link Aggregation"], ["nw.sw.6", "VLAN Troubleshooting"]
   ]},
   "Routing Technologies": { path: "Network Engineering", tag: "RT", lessons: [
     ["im4.9", "Routing Fundamentals"], ["nw.rt.2", "Static and Default Routing"], ["nw.rt.3", "Dynamic Routing"], ["nw.rt.4", "OSPF — Open Shortest Path First"], ["nw.rt.7", "EIGRP"], ["nw.rt.5", "BGP — Border Gateway Protocol"], ["nw.rt.8", "Route Redistribution"], ["nw.rt.6", "IPv6 Routing"]
@@ -298,13 +298,13 @@ const SPEC_LESSONS = {
     ["nw.as.1", "Next-Generation Firewalls (NGFW)"], ["nw.as.2", "IDS and IPS"], ["nw.as.3", "Network Access Control (NAC)"], ["nw.as.4", "Zero Trust Network Architecture"], ["nw.as.5", "Network Security Monitoring"], ["nw.as.6", "DDoS Protection"]
   ]},
   "Wireless Networking": { path: "Network Engineering", tag: "WL", lessons: [
-    ["nw.wl.1", "Wireless Networking Fundamentals"], ["nw.wl.2", "Wi-Fi Standards"], ["nw.wl.3", "Wireless Security"], ["nw.wl.4", "Enterprise Wireless Architecture"], ["nw.wl.5", "Wireless Network Design"], ["nw.wl.6", "Wireless Troubleshooting"], ["nw.wl.7", "Wireless Controllers and Access Points"]
+    ["nw.wl.1", "Wireless Networking Fundamentals"], ["nw.wl.3", "Wireless Security"], ["nw.wl.4", "Enterprise Wireless Architecture"], ["nw.wl.5", "Wireless Network Design"], ["nw.wl.6", "Wireless Troubleshooting"], ["nw.wl.7", "Wireless Controllers and Access Points"]
   ]},
   "Cloud Networking": { path: "Network Engineering", tag: "CN", lessons: [
     ["nw.cn.1", "Cloud Networking Fundamentals"], ["nw.cn.2", "AWS Networking"], ["nw.cn.3", "Microsoft Azure Networking"], ["nw.cn.4", "Hybrid Cloud Networking"], ["nw.cn.5", "Cloud Connectivity"], ["nw.cn.6", "Cloud Network Security"]
   ]},
   "Data Center Networking": { path: "Network Engineering", tag: "DC", lessons: [
-    ["nw.dc.1", "Data Center Network Architecture"], ["nw.dc.2", "Spine-Leaf Architecture"], ["nw.dc.3", "VXLAN and Network Overlays"], ["nw.dc.4", "Data Center Redundancy"], ["nw.dc.5", "Load Balancing"]
+    ["nw.dc.1", "Data Center Network Architecture"], ["nw.dc.3", "VXLAN and Network Overlays"], ["nw.dc.4", "Data Center Redundancy"], ["nw.dc.5", "Load Balancing"]
   ]},
   "Network Automation and Programmability": { path: "Network Engineering", tag: "AU", lessons: [
     ["nw.au.1", "Network Automation Fundamentals"], ["nw.au.2", "Python for Network Engineers"], ["nw.au.3", "Network APIs"], ["nw.au.4", "Ansible for Network Automation"], ["nw.au.5", "Network Monitoring and Telemetry"]
@@ -313,7 +313,7 @@ const SPEC_LESSONS = {
     ["nw.sp.1", "Internet Service Provider Architecture"], ["nw.sp.2", "MPLS Networking"], ["nw.sp.3", "WAN Technologies"], ["nw.sp.4", "SD-WAN"], ["nw.sp.5", "5G and Mobile Networking Fundamentals"], ["nw.sp.6", "BGP for Internet Service Providers"]
   ]},
   "Network Architecture and Design": { path: "Network Engineering", tag: "ARC", lessons: [
-    ["nw.ar.1", "Enterprise Network Architecture"], ["nw.ar.2", "Campus Network Design"], ["nw.ar.3", "Capacity Planning"], ["nw.ar.4", "Redundancy and Scalability Design"], ["nw.ar.5", "Network Documentation"]
+    ["nw.ar.1", "Enterprise Network Architecture"], ["nw.ar.2", "Campus Network Design"], ["nw.ar.3", "Capacity Planning"], ["nw.ar.4", "Redundancy and Scalability Design"]
   ]},
   "AI Foundations": { path: "Artificial Intelligence", tag: "AIF", lessons: [
     ["ai.f.1", "What Is AI? Machine Learning, Deep Learning and LLMs"], ["ai.f.2", "How Large Language Models Work"], ["ai.f.3", "Prompting: Getting Good Answers from AI"], ["ai.f.4", "Hallucinations, Bias and the Limits of AI"], ["ai.f.5", "Using AI Safely at Work: Privacy and Data Leaks"]
