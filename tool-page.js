@@ -55,11 +55,11 @@
     pyr.appendChild(row);
   }
   /* tools with up to 3 levels: a gauge with a needle, like the language pages */
-  var gWrap = null;
+  var gWrap = null, GPAL = N === 3 ? ["#f2d43d", "#f7863a", "#e8253f"] : ["#f2d43d", "#e8253f"];
   if (SIG) { gWrap = el("section", "lg-big tool-gauge"); main.appendChild(gWrap); }
   else if (!tool.single) main.appendChild(pyr);
   function toolGauge(sel) {
-    var cx = 100, cy = 100, R = 92, r = 56, gap = 3, out = [], step = 180 / N, PAL = N === 3 ? ["#f2d43d", "#f7863a", "#e8253f"] : ["#f2d43d", "#e8253f"];
+    var cx = 100, cy = 100, R = 92, r = 56, gap = 3, out = [], step = 180 / N, PAL = GPAL;
     function pt(a, rad) { var t = a * Math.PI / 180; return [cx + rad * Math.cos(t), cy - rad * Math.sin(t)]; }
     function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
     tool.levels.forEach(function (lv, i) {
@@ -67,7 +67,7 @@
       var p0 = pt(a0, R), p1 = pt(a1, R), p2 = pt(a1, r), p3 = pt(a0, r);
       var d = "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + R + " " + R + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + " A" + r + " " + r + " 0 0 0 " + p3[0].toFixed(1) + " " + p3[1].toFixed(1) + " Z";
       var soon = typeof toolLevelReady === "function" && !toolLevelReady(tool, i), done = rowsDone(lv.lessons.concat(lv.exam || []));
-      var dim = (sel != null && sel !== i) || soon;
+      var dim = sel !== i && ((sel != null && sel >= 0) || soon);
       out.push('<path class="g-seg' + (sel === i ? " on" : "") + '" data-i="' + i + '" d="' + d + '" fill="' + PAL[i] + '"' + (dim ? ' opacity="' + (soon ? 0.4 : 0.62) + '"' : "") + '><title>' + esc(lv.title) + (soon ? " (coming soon)" : "") + '</title></path>');
       var mc = pt(180 - i * step - step / 2, (R + r) / 2);
       out.push('<text x="' + mc[0].toFixed(1) + '" y="' + (mc[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-num">' + (done ? "✓" : "L" + i) + '</text>');
@@ -99,17 +99,17 @@
     pyr.querySelectorAll(".pyr-row").forEach(function (r) { r.classList.toggle("on", parseInt(r.dataset.i, 10) === i); });
     pyr.classList.toggle("has-sel", i >= 0);
     if (gWrap) drawGauge(i);
-    var color = i >= 0 ? tool.levels[i].color : tool.color;
+    var color = i >= 0 ? (SIG ? GPAL[i] : tool.levels[i].color) : tool.color;   // gauge tools: the page colour follows the gauge, like the language pages
     document.body.style.setProperty("--c", color); main.style.setProperty("--c", color);
     if (user) history.replaceState(null, "", "tool.html?t=" + tool.id + (i >= 0 ? "&l=" + i : ""));
     panel.innerHTML = "";
     if (i < 0) return;
     var lv = tool.levels[i], c = 0;
-    panel.style.setProperty("--c", lv.color);
+    panel.style.setProperty("--c", SIG ? GPAL[i] : lv.color);
     var head = el("div", "tp-head");
     if (lv.cert) {
       head.innerHTML = '<div class="cx-badge"><small></small><b></b></div>';
-      head.querySelector(".cx-badge").style.setProperty("--vc", lv.color);
+      head.querySelector(".cx-badge").style.setProperty("--vc", SIG ? GPAL[i] : lv.color);
       head.querySelector("small").textContent = lv.cert[2]; head.querySelector("b").textContent = lv.cert[0];
     } else head.innerHTML = '<div class="tp-lvnum"></div>';
     var info = el("div", "tp-info");
