@@ -10,7 +10,7 @@
   if (!tool) { location.replace("tools.html"); return; }
   var done = {}; try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
   var main = $("tp"), N = tool.levels.length, sel = parseInt(qs.get("l"), 10);
-  if (!(sel >= 0 && sel < N)) sel = -1;
+  var lGiven = sel >= 0 && sel < N; if (!lGiven) sel = 0;   // always open with a level: Level 0 (basics) unless the link names one
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   document.title = tool.name + " · 10-Minute IT Roadmap";
 
@@ -179,6 +179,6 @@
     if (sel >= 0) pick(sel, false);
   };
   pick(sel, false);
-  if (sel >= 0 && !tool.single) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
+  if (lGiven && !tool.single) setTimeout(function () { panel.scrollIntoView({ block: "start" }); }, 50);
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();
 })();
