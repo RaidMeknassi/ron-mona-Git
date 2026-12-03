@@ -623,6 +623,28 @@ const VIDEOS = {
   "im4.33": "fFxxOfERz3k", // Public, Private and Special IP Addresses Explained
   "n3.10": "rjfRxA4ODb4", // ipconfig, ping, tracert and nslookup (Beginner Networking)
   "n3.11": "MXZQ_7IfBhg", // No Internet? Basic Network Troubleshooting, Step by Step
+  "packettracer.0.1": "I_oKIChVlqw", // Packet Tracer: What Is Cisco Packet Tracer? Free Download and Install
+  "packettracer.0.2": "UhtIhPkRKLc", // Packet Tracer: Packet Tracer Interface Tour: Every Area Explained
+  "packettracer.0.3": "py7kKoCZwyQ", // Packet Tracer: Your First Network: Connect Two PCs and Ping
+  "packettracer.0.4": "-ovCO-73Y-A", // Packet Tracer: Build a Small Office LAN with a Switch
+  "packettracer.0.5": "VQeh-5_EwnI", // Packet Tracer: Simulation Mode: Watch Your Packets Move (ARP and ICMP)
+  "packettracer.0.6": "1kCb8kZTQ7k", // Packet Tracer: Add Wi-Fi: Wireless Router, WPA2 and Laptops
+  "packettracer.0.7": "RbwWUn-vgY8", // Packet Tracer: Configure Your First DNS Server
+  "packettracer.0.8": "G2YUzECkMLU", // Packet Tracer: Host a Website with a Web Server (HTTP + DNS)
+  "packettracer.1.1": "AckSqrAgPfA", // Packet Tracer: Meet the Cisco Command Line (CLI): Modes and First Commands
+  "packettracer.1.2": "uyAEXMBGSHo", // Packet Tracer: Configure and Secure a Cisco Switch (Passwords, Banner, SVI)
+  "packettracer.1.3": "pNqUcKBjRDU", // Packet Tracer: Connect Two Networks with a Router (Default Gateway)
+  "packettracer.1.4": "pT9Mf9R9KWQ", // Packet Tracer: Configure DHCP on a Cisco Router
+  "packettracer.1.5": "lBqydIEx4Ok", // Packet Tracer: Split Your Network with VLANs
+  "packettracer.1.6": "T6egWGFM4cc", // Packet Tracer: Static Routing: Connect Three Offices (ip route)
+  "packettracer.1.7": "Kq5FsN4Q0u4", // Packet Tracer: Configure SSH on a Cisco Switch
+  "packettracer.2.1": "KKc3z0ctDOw", // Packet Tracer: Router-on-a-Stick: Inter-VLAN Routing
+  "packettracer.2.2": "f2G0_XfSRsA", // Packet Tracer: Dynamic Routing with OSPF (Single Area)
+  "packettracer.2.3": "cTBY88B_1NM", // Packet Tracer: Control Traffic with ACLs (Standard and Extended)
+  "packettracer.2.4": "kTvHF9KNjDg", // Packet Tracer: NAT and PAT: Share One Public IP
+  "packettracer.2.5": "M64nrQuKPWQ", // Packet Tracer: Troubleshoot a Broken Network (Step-by-Step Method)
+  "packettracer.2.6": "6TJgtcP1XJg", // Packet Tracer: Final Project, Part 1: Build a Company Network (VLANs, DHCP, DNS)
+  "packettracer.2.7": "-hnLqUbgGAo", // Packet Tracer: Final Project, Part 2: Secure and Test (PAT, ACL, SSH)
   "im4.15": "keV7FK6YGLE", // ICMP, Ping and Tracert Explained
   "im4.10": "vEIQXzGTzFs", // What are NAT and VLANs?
   "av.im4.natvlan": "ozC1pUpuRGs", // NAT and VLAN Fundamentals Explained (Advanced Networking)
