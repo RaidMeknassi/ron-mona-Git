@@ -102,6 +102,14 @@
     });
     $("lv-meta").textContent = lv.lessons.length + " lessons · " + c + " / " + lv.lessons.length + " done";
     document.querySelector("#lv-bar i").style.width = (c / lv.lessons.length * 100) + "%";
+    /* ticking a lesson (tick.js) recounts from the level's own data, so locked "coming soon" cards still count */
+    if (!soonLv) window.__progressRefresh = function () {
+      var dm = {}; try { dm = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) {}
+      var cc = 0; lv.lessons.forEach(function (r) { if (dm[r[0] || r.n]) cc++; });
+      $("lv-meta").textContent = lv.lessons.length + " lessons · " + cc + " / " + lv.lessons.length + " done";
+      document.querySelector("#lv-bar i").style.width = (cc / lv.lessons.length * 100) + "%";
+      list.querySelectorAll("a.lc").forEach(function (x) { var m = /[?&]n=([^&]+)/.exec(x.getAttribute("href") || ""); if (m) x.classList.toggle("done", !!dm[decodeURIComponent(m[1])]); });
+    };
     if (soonLv) {
       $("lv-meta").textContent = "\uD83D\uDEA7 Coming soon \u00B7 " + lv.lessons.length + " lessons"; $("lv-bar").style.display = "none";
       list.classList.add("lv-soon-list"); list.querySelectorAll("a.lc").forEach(function (x) { markSoon(x); });

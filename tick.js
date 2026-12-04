@@ -43,4 +43,6 @@
   document.addEventListener("keydown", function (e) { var b = e.target.closest && e.target.closest("a.lc .lc-check"); if (b && (e.key === " " || e.key === "Enter")) toggle(b, e); }, true);
   new MutationObserver(function () { decorate(); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", function () { decorate(); });
+  /* coming Back to a page (browser cache): it still shows the old ticks, so redraw it, or reload if it cannot redraw itself */
+  window.addEventListener("pageshow", function (e) { if (!e.persisted) return; if (window.__progressRefresh) { var y = window.scrollY; window.__progressRefresh(); window.scrollTo(0, y); decorate(); } else location.reload(); });
 })();

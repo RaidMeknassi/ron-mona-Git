@@ -61,5 +61,6 @@
     panel.appendChild(nav);
   }
   pick(sel, false);
+  window.__progressRefresh = function () { done = langDone(); pick(sel, false); };   // ticks update counts, gauge and "Level completed" at once
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();
 })();
