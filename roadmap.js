@@ -623,6 +623,25 @@ const VIDEOS = {
   "im4.33": "fFxxOfERz3k", // Public, Private and Special IP Addresses Explained
   "n3.10": "rjfRxA4ODb4", // ipconfig, ping, tracert and nslookup (Beginner Networking)
   "n3.11": "MXZQ_7IfBhg", // No Internet? Basic Network Troubleshooting, Step by Step
+  "lang.bash.1.1": "TCn1e5JMQbc", // Bash: What Is the Shell and Bash? Your First Linux Terminal Commands
+  "lang.bash.1.2": "-3f7CfgkrHk", // Bash: Navigating Files and Folders: pwd, ls, cd and Paths
+  "lang.bash.1.3": "_mDhXckj-QQ", // Bash: Viewing and Editing Files: cat, less, nano
+  "lang.bash.1.4": "_PxjTcks8pc", // Bash: Pipes and Redirection: stdout, stderr and |
+  "lang.bash.1.5": "iCdI-ZD7AJg", // Bash: Permissions and sudo: chmod, chown, rwx
+  "lang.bash.1.6": "wsNNZ7VXNpU", // Bash: Your First Bash Shell Script: Write, Save and Run It
+  "lang.bash.1.7": "7jqk2K153jw", // Bash: Bash Automation for Beginners: Practical Scripts
+  "lang.bash.2.1": "OXjx6C08TTA", // Bash: Variables and Arguments ($name, $1, read)
+  "lang.bash.2.2": "oqGnIo14J1o", // Bash: Conditions and Loops: if, for and while
+  "lang.bash.2.3": "jbLPZG7soBQ", // Bash: Functions in Bash: Reusable Scripts
+  "lang.bash.2.4": "qQtUpODayX4", // Bash: Finding and Filtering: find, grep, cut, sort, uniq
+  "lang.bash.2.5": "2MfroTx2b88", // Bash: Scheduling Tasks with cron: crontab Explained
+  "lang.bash.3.1": "AQBPTP4yXvQ", // Bash: Robust Scripts: set -euo pipefail, Exit Codes and trap
+  "lang.bash.3.2": "uT9T6nV6Pbg", // Bash: Process Management: ps, top, kill and Background Jobs
+  "lang.bash.3.3": "LqzEtFVhaYM", // Bash: Text Processing for Logs: grep, sed and awk
+  "lang.bash.3.4": "o-Hl_KDcX4E", // Bash: SSH Automation: Keys, Remote Commands and scp
+  "lang.bash.3.5": "rM07j-Oqcnw", // Bash: Automating Server Tasks: Health Checks and Backups
+  "lang.bash.3.6": "GYz8ydPUwQ8", // Bash: Working with APIs Using curl and jq
+  "lang.bash.3.7": "UPMYSweagzA", // Bash: Bash Script Security Best Practices: 10 Rules
   "packettracer.0.1": "I_oKIChVlqw", // Packet Tracer: What Is Cisco Packet Tracer? Free Download and Install
   "packettracer.0.2": "UhtIhPkRKLc", // Packet Tracer: Packet Tracer Interface Tour: Every Area Explained
   "packettracer.0.3": "py7kKoCZwyQ", // Packet Tracer: Your First Network: Connect Two PCs and Ping
