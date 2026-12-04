@@ -114,7 +114,7 @@ const INTERMEDIATE_LEVELS = [
       ["im2.5","Windows Registry and System Configuration"],["im2.6","Windows Event Logs"],
       ["im2.7","Windows Updates and Troubleshooting"],
       ["im2.14","CMD vs PowerShell"],["im2.15","CMD vs PowerShell Practice"],
-      ["im2.8","CMD Fundamentals"],["im2.9","CMD Commands and Batch Basics"],["im2.10","PowerShell Fundamentals"],
+      ["im2.8","CMD Fundamentals"],["im2.9","CMD Commands and Batch Basics"],["im2.10","PowerShell Fundamentals"],["im2.16","PowerShell Cmdlets for IT Support: Files, Users, Services, Logs"],["im2.17","PowerShell Scripting and Automation: Your First Script"],
       ["im2.lab","Lab: Install Windows and Set It Up Like an Admin"]
     ]},
   { id: "im3", name: "Module 3", title: "Linux Administration", color: "#34d399",
@@ -538,6 +538,8 @@ const VIDEOS = {
   "im2.15": "StAlwPxXEzo", // CMD vs PowerShell Practice (The Real Difference Between CMD and PowerShell: Text vs Objects)
   "im2.8":  "5r3unso1fo4", // CMD Fundamentals
   "im2.10": "9aGTvgEiA10", // PowerShell Fundamentals
+  "im2.16": "xo14HBOj75E", // PowerShell Cmdlets for IT Support: Files, Users, Services, Logs
+  "im2.17": "X9rsZQA5fjQ", // PowerShell Scripting and Automation: Your First Script
   "linkedin.0.1": "1haDfgG7waE", // LinkedIn for IT Jobs
   "glassdoor.0.1": "MeM2IGOA6yM", // Glassdoor: research companies
   "indeed.0.1": "MI-nP0w4Wh8", // Indeed: search, filter and apply
