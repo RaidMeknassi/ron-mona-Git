@@ -30,10 +30,10 @@
 
   // pyramid
   var pyr = el("section", "pyr"); pyr.setAttribute("aria-label", tool.name + " levels");
-  if (!tool.single) main.appendChild(el("p", "pyr-hint", tool.paths ? "Click a level to see its lessons. Level 0 is the base for everyone; the levels above are separate career paths, so pick the one you want." : "Click a level to see its lessons. Level 0 is the base; the top is expert."));
+  if (!tool.single) main.appendChild(el("p", "pyr-hint", tool.paths ? "Click a level to see its lessons. Level 1 is the base for everyone; the levels above are separate career paths, so pick the one you want." : "Click a level to see its lessons. Level 0 is the base; the top is expert."));
   /* tools with up to 3 levels: three rising "signal" bars (red, orange, green) instead of a pyramid */
   var SIG = !tool.single && N <= 3, SIGCOL = N === 3 ? ["#f00000", "#fca51e", "#34d90a"] : ["#fca51e", "#34d90a"], SIGH = 190;
-  if (SIG) { pyr.classList.add("sig"); var hint = main.querySelector(".pyr-hint:last-of-type"); if (hint) hint.textContent = "Click a level on the gauge to see its lessons. Level 0 is the start."; }
+  if (SIG) { pyr.classList.add("sig"); var hint = main.querySelector(".pyr-hint:last-of-type"); if (hint) hint.textContent = "Click a level on the gauge to see its lessons. Level 1 is the start."; }
   for (var j = 0; j < N; j++) {
     var i = SIG ? j : N - 1 - j, lv = tool.levels[i];
     var top = j / N, bot = (j + 1) / N;
@@ -47,8 +47,8 @@
       mid.style.height = hr + "px"; row.querySelector(".pyr-shape").style.clipPath = "polygon(0 " + (hr - hl) + "px, 100% 0, 100% 100%, 0 100%)";
       row.querySelector(".pyr-shape").style.background = SIGCOL[i]; row.style.setProperty("--c", SIGCOL[i]);
     }
-    row.querySelector(".pyr-num").textContent = lvDone ? "✓" : "L" + i;
-    row.querySelector(".pyr-l").textContent = lv.cert ? lv.cert[0] : "Level " + i;
+    row.querySelector(".pyr-num").textContent = lvDone ? "✓" : "L" + (i + 1);
+    row.querySelector(".pyr-l").textContent = lv.cert ? lv.cert[0] : "Level " + (i + 1);
     var pb = toolBadgeSrc(tool.id, i); if (pb) { var pim = el("img", "pyr-badge"); pim.src = pb; pim.alt = ""; row.querySelector(".pyr-l").prepend(pim); }
     row.querySelector(".pyr-r").textContent = lv.role || lv.title;
     row.addEventListener("click", function (e) { e.preventDefault(); pick(parseInt(this.dataset.i, 10), true); });
@@ -70,7 +70,7 @@
       var dim = sel !== i && ((sel != null && sel >= 0) || soon);
       out.push('<path class="g-seg' + (sel === i ? " on" : "") + '" data-i="' + i + '" d="' + d + '" fill="' + PAL[i] + '"' + (dim ? ' opacity="' + (soon ? 0.4 : 0.62) + '"' : "") + '><title>' + esc(lv.title) + (soon ? " (coming soon)" : "") + '</title></path>');
       var mc = pt(180 - i * step - step / 2, (R + r) / 2);
-      out.push('<text x="' + mc[0].toFixed(1) + '" y="' + (mc[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-num">' + (done ? "✓" : "L" + i) + '</text>');
+      out.push('<text x="' + mc[0].toFixed(1) + '" y="' + (mc[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-num">' + (done ? "✓" : "L" + (i + 1)) + '</text>');
       var words = String(lv.cert ? lv.cert[0] : (lv.role || lv.title)).split(" "), lines = [""];
       words.forEach(function (w) { var l = lines[lines.length - 1]; if (l && (l + " " + w).length > 13) lines.push(w); else lines[lines.length - 1] = l ? l + " " + w : w; });
       var m = pt(180 - i * step - step / 2, R + 18), y0 = m[1] + 4 - (lines.length - 1) * 5.5;
@@ -114,11 +114,11 @@
     } else head.innerHTML = '<div class="tp-lvnum"></div>';
     var info = el("div", "tp-info");
     info.innerHTML = '<p class="lp-track"></p><h2></h2><p class="tp-cert"></p>';
-    info.querySelector(".lp-track").textContent = tool.single ? "Lesson" : "Level " + i + " of " + (N - 1) + " · " + (lv.role || "");
+    info.querySelector(".lp-track").textContent = tool.single ? "Lesson" : "Level " + (i + 1) + " of " + N + " · " + (lv.role || "");
     info.querySelector("h2").textContent = lv.title;
     if (lv.cert) { var p = info.querySelector(".tp-cert"); p.textContent = "Certification: " + lv.cert[1] + " (" + lv.cert[2] + ") "; var a = el("a", "", "View in Certifications →"); a.href = "certs.html?q=" + encodeURIComponent(lv.cert[0]); p.appendChild(a); }
     else info.querySelector(".tp-cert").textContent = lv.assess ? "No separate current certification: professional training with practical assessments." : "No exam at this level: just the skills you need on the job.";
-    if (!lv.cert) head.querySelector(".tp-lvnum").textContent = "L" + i;
+    if (!lv.cert) head.querySelector(".tp-lvnum").textContent = "L" + (i + 1);
     if (lv.cert && rowsDone(lv.lessons.concat(lv.exam || []))) { info.appendChild(el("p", "cert-done", "✓ Certification course completed")); head.classList.add("is-done-head"); }
     if (lv.desc) { var dsc = el("p", "tp-lvdesc", lv.desc); info.insertBefore(dsc, info.querySelector(".tp-cert")); }
     var bsrc = toolBadgeSrc(tool.id, i);
@@ -166,8 +166,8 @@
     panel.classList.remove("lv-soon-list"); if (!lvReady) lockLessonCards(panel);
     var nav = el("nav", "lv-nav");
     function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "tool.html?t=" + tool.id + "&l=" + j; a.style.setProperty("--c", tool.levels[j].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); panel.scrollIntoView({ behavior: "smooth", block: "start" }); }); return a; }
-    if (!tool.single) nav.appendChild(i > 0 ? nb(i - 1, "← Level " + (i - 1)) : el("span"));
-    if (!tool.single) nav.appendChild(i < N - 1 ? nb(i + 1, "Level " + (i + 1) + " →") : el("span"));
+    if (!tool.single) nav.appendChild(i > 0 ? nb(i - 1, "← Level " + i) : el("span"));
+    if (!tool.single) nav.appendChild(i < N - 1 ? nb(i + 1, "Level " + (i + 2) + " →") : el("span"));
     panel.appendChild(nav);
     if (user) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -175,7 +175,7 @@
   /* after a lesson is ticked from the list: update the pyramid ticks and the panel without reloading */
   window.__progressRefresh = function () {
     try { done = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) { done = {}; }
-    pyr.querySelectorAll(".pyr-row").forEach(function (r) { var i = parseInt(r.dataset.i, 10), l = tool.levels[i], d = rowsDone(l.lessons.concat(l.exam || [])); r.classList.toggle("is-done", d); r.querySelector(".pyr-num").textContent = d ? "\u2713" : "L" + i; });
+    pyr.querySelectorAll(".pyr-row").forEach(function (r) { var i = parseInt(r.dataset.i, 10), l = tool.levels[i], d = rowsDone(l.lessons.concat(l.exam || [])); r.classList.toggle("is-done", d); r.querySelector(".pyr-num").textContent = d ? "\u2713" : "L" + (i + 1); });
     if (sel >= 0) pick(sel, false);
   };
   pick(sel, false);

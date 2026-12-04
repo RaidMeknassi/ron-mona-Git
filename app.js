@@ -18,7 +18,7 @@
   var entries = [];   // 0..5 = Levels 0-5, 6 = Level 6 (paths)
   var total = 0;
 
-  var LEVEL6 = { id: "l6", desc: "Choose a professional career path and develop deeper technical skills.", name: "Level 7", title: "Advanced Specializations", color: "#f472b6" };
+  var LEVEL6 = { id: "l6", desc: "Choose a professional career path and develop deeper technical skills.", name: "Stage 3", title: "Advanced Specializations", color: "#f472b6" };
 
   // ----- level chips (jump links) -----
   var chips = document.getElementById("chips");
@@ -46,7 +46,7 @@
   (function () {
     var list = certLv.querySelector(".fl-list");
     ITIL_COURSE.levels.forEach(function (lv, i) {
-      var h = document.createElement("a"); h.className = "fl-group fl-group-link"; h.href = "course.html?c=itil#lv" + i; h.textContent = "Level " + i + " · " + lv.title; list.appendChild(h);
+      var h = document.createElement("a"); h.className = "fl-group fl-group-link"; h.href = "course.html?c=itil#lv" + i; h.textContent = "Level " + (i + 1) + " · " + lv.title; list.appendChild(h);
       lv.lessons.forEach(function (r) {
         var b = document.createElement("a"); b.className = "fl-item fl-sub"; b.href = "lesson.html?n=" + encodeURIComponent(r[0]);
         b.innerHTML = '<span class="fl-dot"></span><span class="fl-title"></span>'; b.querySelector(".fl-title").textContent = r[1]; list.appendChild(b);
@@ -478,7 +478,7 @@
     current = null;
     closeAll();
     var tr = document.getElementById("p-track");
-    tr.textContent = "Level 7 · Specialization path";
+    tr.textContent = "Stage 3 · Specialization path";
     tr.style.color = p.color;
     document.querySelector(".panel").classList.remove("wide");
     var oa = document.querySelector(".open-full"); if (oa) oa.remove();

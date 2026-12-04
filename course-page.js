@@ -13,7 +13,7 @@
   document.title = "ITIL Certifications · 10-Minute IT Roadmap";
 
   var hero = el("section", "lvhero");
-  hero.innerHTML = '<nav class="crumb"><a href="index.html#map">Road map</a><span class="sep">›</span><a href="level.html?l=l5">Level 5</a><span class="sep">›</span><span class="now">ITIL</span></nav>' +
+  hero.innerHTML = '<nav class="crumb"><a href="index.html#map">Road map</a><span class="sep">›</span><a href="level.html?l=l5">Beginner Module 6</a><span class="sep">›</span><span class="now">ITIL</span></nav>' +
     '<div class="tp-title"><div class="cx-badge"><small></small><b></b></div><div><span class="badge">Recommended certification</span><h1>ITIL Certifications</h1></div></div><p class="tp-desc"></p><p class="tp-note"></p>';
   hero.querySelector(".cx-badge").outerHTML = itilBadgeImg("foundation", 96);
   hero.querySelector(".tp-desc").textContent = C.desc;
@@ -93,12 +93,12 @@
     panel.appendChild(head(M.foundation, "The full ITIL Foundation course: " + C.levels.length + " levels · " + total + " lessons · " + c + " / " + total + " done."));
     var ab0 = certAbout("foundation"); if (ab0) panel.appendChild(ab0);
     var chips = el("nav", "cx-chips cp-jump");
-    C.levels.forEach(function (lv, i) { var a = el("a", "cx-chip", "Level " + i); a.href = "#lv" + i; chips.appendChild(a); });
+    C.levels.forEach(function (lv, i) { var a = el("a", "cx-chip", "Level " + (i + 1)); a.href = "#lv" + i; chips.appendChild(a); });
     panel.appendChild(chips);
     var list = el("section", "lvlist groups");
     C.levels.forEach(function (lv, i) {
       var h = el("div", "grp-head" + (lv.exam ? " exam-grp" : "")); h.id = "lv" + i;
-      h.innerHTML = "<h2></h2><p></p>"; h.querySelector("h2").textContent = lv.exam ? "📝 " + lv.title : "Level " + i + " · " + lv.title;
+      h.innerHTML = "<h2></h2><p></p>"; h.querySelector("h2").textContent = lv.exam ? "📝 " + lv.title : "Level " + (i + 1) + " · " + lv.title;
       var d = 0; lv.lessons.forEach(function (r) { if (done[r[0]]) d++; });
       h.querySelector("p").textContent = lv.lessons.length + " lessons · " + d + " / " + lv.lessons.length + " done";
       list.appendChild(h);

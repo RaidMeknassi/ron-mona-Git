@@ -2,7 +2,7 @@
 /* ISC2 certification roadmap: Entry → Practitioner → Professional → Expert. */
 (function () {
   var C = window.ISC2 = {
-    cc: ["CC", "Entry", "Certified in Cybersecurity: security principles, access control, network security, incident response and security operations.", "Recommended after Beginner Level 4: Cybersecurity Fundamentals", "No experience needed"],
+    cc: ["CC", "Entry", "Certified in Cybersecurity: security principles, access control, network security, incident response and security operations.", "Recommended after Beginner Module 5: Cybersecurity Fundamentals", "No experience needed"],
     sscp: ["SSCP", "Practitioner", "Systems Security Certified Practitioner: hands-on security for admins and analysts, from access controls to incident response.", "Recommended in Advanced Module 11: Cybersecurity", "1 year of security work"],
     cgrc: ["CGRC", "Practitioner", "Governance, Risk and Compliance: managing risk, security controls and audits (formerly CAP).", "", "2 years of work in GRC"],
     cissp: ["CISSP", "Professional", "Certified Information Systems Security Professional: the best-known senior security certificate, across 8 security domains.", "Long-term goal for the Cybersecurity specialization", "5 years in at least 2 of the 8 domains"],

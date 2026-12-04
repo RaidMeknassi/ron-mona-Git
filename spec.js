@@ -77,7 +77,7 @@
     document.title = "Intermediate · 10-Minute IT Roadmap";
     document.getElementById("sp-title").textContent = "Intermediate Learning Roadmap";
     document.getElementById("sp-sub").textContent = INTERMEDIATE.desc + " Work through these topics in order. Lessons are coming soon.";
-    tree.appendChild(stage("Level 6 \u00B7 Intermediate", "You finished the beginner levels. Now learn how real IT technologies work."));
+    tree.appendChild(stage("Stage 2 \u00B7 Intermediate", "You finished the beginner modules. Now learn how real IT technologies work."));
     INTERMEDIATE.items.forEach(function (it) {
       tree.appendChild(link());
       var c = lvCard(pathCard(it[0], null, INTERMEDIATE.color, it[1]), it[0]);
@@ -85,8 +85,8 @@
       tree.appendChild(c);
     });
     tree.appendChild(link());
-    tree.appendChild(stage("What's next?", "Continue to Level 7 and choose your Advanced Specialization."));
-    var go = el("a", "sp-go", "Level 7 \u00B7 Advanced Specializations \u2192"); go.href = "level.html?l=l6"; tree.appendChild(go);
+    tree.appendChild(stage("What's next?", "Continue to Stage 3 and choose your Advanced Specialization."));
+    var go = el("a", "sp-go", "Stage 3 \u00B7 Advanced Specializations \u2192"); go.href = "level.html?l=l6"; tree.appendChild(go);
   } else if (i === 0 || (typeof SPEC_TREE !== "undefined" && SPEC_TREE["sp" + i])) {
     /* career tree: foundations, then one column per career (paths, tools, certificates) */
     var tid = i === 0 ? "l7" : "sp" + i, cfg = i === 0 ? null : SPEC_TREE[tid];
@@ -168,7 +168,7 @@
   } else {
     document.getElementById("sp-title").textContent = P.title || (P.name + " Learning Roadmap");
     document.getElementById("sp-sub").textContent = "This specialization is coming soon. Here is the path we are planning, step by step.";
-    tree.appendChild(stage("Start here", "Finish Levels 0 to 5 on the main road map first, then follow this path."));
+    tree.appendChild(stage("Start here", "Finish Beginner Modules 1 to 6 on the main road map first, then follow this path."));
     function nodeRow(items, join) {
       var row = el("div", "nt-row" + (join ? " nt-join" : "")); row.style.setProperty("--n", items.length);
       items.forEach(function (it) {
@@ -191,7 +191,7 @@
       document.getElementById("sp-sub").textContent = "A map from networking basics to a professional network career. Click a box to jump to its lessons.";
       tree.classList.add("nt-map");
       tree.innerHTML = "";   // the map starts at Networking Fundamentals
-      tree.appendChild(ntBox("Networking Fundamentals", "level.html?l=l3", "Beginner Level 3 + Intermediate Module 1")); tree.appendChild(link());
+      tree.appendChild(ntBox("Networking Fundamentals", "level.html?l=l3", "Beginner Module 4 + Intermediate Module 1")); tree.appendChild(link());
       tree.appendChild(ntBox("Advanced Networking", null, "Configure, operate, troubleshoot and secure real networks")); tree.appendChild(link());
       tree.appendChild(nodeRow([
         { t: "Advanced Switching", href: anc("Switching Technologies"), sub: cnt("Switching Technologies") },

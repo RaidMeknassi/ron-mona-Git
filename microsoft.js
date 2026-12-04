@@ -19,7 +19,7 @@
       ["SC-500", "Cloud and AI Security Engineer", "A", "Secure Azure and AI workloads: identity, network, compute, data and posture. Replaced AZ-500.", "Cloud specialization: Cloud Security Engineer"],
       ["SC-100", "Cybersecurity Architect", "E", "Design a full zero trust security strategy across identity, devices, apps and data.", "Long-term goal for the Cybersecurity specialization"] ] },
     { id: "m365", name: "Microsoft 365 and Devices", sub: "The workplace: users, laptops, Teams and Copilot", color: "#fb923c", certs: [
-      ["AB-900", "Microsoft 365 Copilot and Agent Administration Fundamentals", "F", "Microsoft 365 basics with Copilot and agents. Replaced MS-900.", "Recommended at Beginner Level 5.3: Microsoft 365 for Everyday Support"],
+      ["AB-900", "Microsoft 365 Copilot and Agent Administration Fundamentals", "F", "Microsoft 365 basics with Copilot and agents. Replaced MS-900.", "Recommended at Beginner Module 9: Microsoft 365 for Everyday Support"],
       ["MD-102", "Endpoint Administrator", "A", "Deploy, configure and secure Windows devices with Intune.", ""],
       ["MS-700", "Teams Administrator", "A", "Manage Microsoft Teams: chat, meetings, calling and governance.", "Microsoft 365 tool path"],
       ["MS-721", "Collaboration Communications Systems Engineer", "A", "Teams Phone, meeting rooms and voice systems.", ""],
@@ -107,7 +107,7 @@
       var row = el("a", "pyr-row"); row.href = "microsoft.html?a=" + aid + "#" + id(c); row.style.setProperty("--c", LVC[c[2]]);
       row.innerHTML = '<span class="pyr-l"></span><span class="pyr-mid"><span class="pyr-shape"></span><span class="pyr-num"></span></span><span class="pyr-r"></span>';
       row.querySelector(".pyr-shape").style.clipPath = "polygon(" + (50 - 50 * top) + "% 0," + (50 + 50 * top) + "% 0," + (50 + 50 * bot) + "% 100%," + (50 - 50 * bot) + "% 100%)";
-      row.querySelector(".pyr-num").textContent = "L" + k;
+      row.querySelector(".pyr-num").textContent = "L" + (k + 1);
       row.querySelector(".pyr-l").textContent = c[0];
       var pim = MS_IMG[c[0].toLowerCase()]; if (pim) { var bi = document.createElement("img"); bi.className = "pyr-badge"; bi.src = "assets/microsoft/" + pim + ".png"; bi.alt = ""; row.querySelector(".pyr-l").prepend(bi); }
       row.querySelector(".pyr-r").textContent = c[1].replace(" (beta)", "") + (c[2] === "S" ? " (side specialty)" : "");

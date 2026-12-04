@@ -15,14 +15,14 @@
    ------------------------------------------------------------ */
 
 const LEVELS = [
-  { id: "l0", desc: "Start here: what IT is, the careers it offers and how to learn.", name: "Level 0", title: "Introduction to IT", color: "#2dd4bf", lessons: [
+  { id: "l0", desc: "Start here: what IT is, the careers it offers and how to learn.", name: "Module 1", title: "Introduction to IT", color: "#2dd4bf", lessons: [
     ["0.1", "Welcome to the IT Roadmap", 0],
     ["0.2", "What Is Information Technology?", 0],
     ["0.3", "Different Careers in IT", 0],
     ["0.4", "How to Learn IT and Practise", 0]
   ]},
 
-  { id: "l1", desc: "Understand how a computer is built, runs and stores information.", name: "Level 1", title: "Computer Fundamentals", color: "#a78bfa", lessons: [
+  { id: "l1", desc: "Understand how a computer is built, runs and stores information.", name: "Module 2", title: "Computer Fundamentals", color: "#a78bfa", lessons: [
     ["1", "What Is a Computer?", 1],
     ["2", "What Is Hardware?", 1],
     ["3", "What Is Software?", 1],
@@ -31,14 +31,14 @@ const LEVELS = [
     ["58", "Binary Calculation", 0]
   ]},
 
-  { id: "l2", desc: "Learn how Windows, Linux and mobile systems work.", name: "Level 2", title: "Operating Systems", color: "#fb923c", lessons: [
+  { id: "l2", desc: "Learn how Windows, Linux and mobile systems work.", name: "Module 3", title: "Operating Systems", color: "#fb923c", lessons: [
     ["6", "Understanding Operating Systems", 0],
     ["10", "Windows", 1],
     ["11", "Linux", 1],
     ["13", "Mobile and Other Operating Systems", 0]
   ]},
 
-  { id: "l3", desc: "Understand what networks are and learn the basic terminology: network types, devices, addressing and the OSI model.", name: "Level 3", title: "Networking Fundamentals", color: "#60a5fa", lessons: [
+  { id: "l3", desc: "Understand what networks are and learn the basic terminology: network types, devices, addressing and the OSI model.", name: "Module 4", title: "Networking Fundamentals", color: "#60a5fa", lessons: [
     ["15", "What Is a Network?", 0],
     ["n3.2", "Types of Networks", 0],
     ["16", "Network Devices and Their Functions", 0],
@@ -49,21 +49,21 @@ const LEVELS = [
     ["n3.11", "Basic Network Troubleshooting: No Internet, Step by Step", 0]
   ]},
 
-  { id: "l4", desc: "Threats, attacks, passwords and the basics of staying safe.", name: "Level 4", title: "Cybersecurity Fundamentals", color: "#f472b6", lessons: [
+  { id: "l4", desc: "Threats, attacks, passwords and the basics of staying safe.", name: "Module 5", title: "Cybersecurity Fundamentals", color: "#f472b6", lessons: [
     ["27", "What Is Cybersecurity?", 0],
     ["28", "Common Cyber Threats and Attacks", 0],
     ["31", "Password Security and MFA", 1],
     ["52", "Cybersecurity Best Practices", 0]
   ]},
 
-  { id: "l5", desc: "Corporate IT, ticketing and getting your first IT job.", name: "Level 5", title: "IT Workplace and Career Preparation", color: "#4ade80", jobReady: "Ready to start applying for L1 Help Desk / IT Support", lessons: [
+  { id: "l5", desc: "Corporate IT, ticketing and getting your first IT job.", name: "Module 6", title: "IT Workplace and Career Preparation", color: "#4ade80", jobReady: "Ready to start applying for L1 Help Desk / IT Support", lessons: [
     ["54", "Finding Your First IT Job", 0],
     ["55", "A Day Working in an IT Company", 0]
   ]}
 ];
 
 /* Level 5.5 - IT Support Fundamentals (shown on the map after the ITIL Foundation box) */
-const LEVEL55 = { id: "l55", desc: "How real IT support works: the role, troubleshooting, remote tools and professional habits.", name: "Level 5.1", title: "IT Support Fundamentals", color: "#f59e0b",
+const LEVEL55 = { id: "l55", desc: "How real IT support works: the role, troubleshooting, remote tools and professional habits.", name: "Module 7", title: "IT Support Fundamentals", color: "#f59e0b",
   lessons: [
   ["5.5.1", "The Role of an IT Support Technician", 0],
   ["5.5.2", "Basic Troubleshooting Methodology", 1],
@@ -73,14 +73,14 @@ const LEVEL55 = { id: "l55", desc: "How real IT support works: the role, trouble
 
 /* Display labels: Level 0 keeps 0.1 ... ; other levels show level.position (1.1, 2.3 ...). Keys stay the same so progress is kept. */
 const LBL = {};
-LEVELS.forEach(function (lv, li) { lv.lessons.forEach(function (r, k) { LBL[r[0]] = li === 0 ? r[0] : li + "." + (k + 1); }); });
-LEVEL55.lessons.forEach(function (r, k) { LBL[r[0]] = "5.1." + (k + 1); });
+LEVELS.forEach(function (lv, li) { lv.lessons.forEach(function (r, k) { LBL[r[0]] = "B.M" + (li + 1) + "." + (k + 1); }); });
+LEVEL55.lessons.forEach(function (r, k) { LBL[r[0]] = "B.M7." + (k + 1); });
 // Level 1 custom labels
-LBL["1"] = "1"; LBL["2"] = "2"; LBL["3"] = "3"; LBL["4"] = "4"; LBL["5"] = "5"; LBL["58"] = "5.1";
+LBL["58"] = "B.M2.5.1";   // sits between lessons 5 and the next module
 // Level 2 custom labels (6, 7, 8, 9)
-LBL["6"] = "6"; LBL["10"] = "7"; LBL["11"] = "8"; LBL["13"] = "9";
+
 // Level 3 custom labels (3.1–3.5)
-LBL["15"] = "3.1"; LBL["n3.2"] = "3.2"; LBL["16"] = "3.3"; LBL["n3.6"] = "3.4"; LBL["17"] = "3.5"; LBL["51"] = "3.6";
+
 
 /* Intermediate Modules — full lesson data for the intermediate roadmap tree */
 const INTERMEDIATE_LEVELS = [
@@ -200,8 +200,8 @@ INTERMEDIATE_LEVELS.forEach(function(lv, mi) {
   lv.name = "Module " + (mi + 1);   // modules are numbered by their position
   var k = 0, subn = 0;
   lv.lessons.forEach(function(r) {
-    if (SUB_LESSONS.indexOf(r[0]) >= 0) { subn++; LBL[r[0]] = "M" + (mi + 1) + "." + k + "." + subn; }
-    else { k++; subn = 0; LBL[r[0]] = "M" + (mi + 1) + "." + k; }
+    if (SUB_LESSONS.indexOf(r[0]) >= 0) { subn++; LBL[r[0]] = "I.M" + (mi + 1) + "." + k + "." + subn; }
+    else { k++; subn = 0; LBL[r[0]] = "I.M" + (mi + 1) + "." + k; }
   });
   /* the module numbers its own lessons (a lesson shared with an Advanced section keeps its own label there) */
   var own = lv.lessons.map(function (r) { return LBL[r[0]]; });
@@ -209,7 +209,7 @@ INTERMEDIATE_LEVELS.forEach(function(lv, mi) {
 });
 
 /* Level 6 - Intermediate (a path tree on its own page) */
-const INTERMEDIATE = { id: "l6m", desc: "Learn how to work with IT technologies.", name: "Level 6", title: "Intermediate", color: "#38bdf8", items: [
+const INTERMEDIATE = { id: "l6m", desc: "Learn how to work with IT technologies.", name: "Stage 2", title: "Intermediate", color: "#38bdf8", items: [
   ["Intermediate Networking", "Configure and troubleshoot real networks.", ["Subnetting", "DNS", "DHCP", "TCP and UDP"]],
   ["Windows Administration", "Manage Windows systems, users and settings."],
   ["Linux Administration", "Manage Linux servers, users, services and permissions."],
@@ -339,13 +339,13 @@ Object.keys(SPEC_LESSONS).forEach(function (name) { var s = SPEC_LESSONS[name]; 
 
 /* Certifications to aim for (edit freely). Shown in the Certifications section. */
 const CERTS = [
-  { stage: "Levels 0-2", title: "Foundations", color: "#a78bfa",
+  { stage: "Modules 1-3", title: "Foundations", color: "#a78bfa",
     items: ["CompTIA IT Fundamentals (ITF+)", "CompTIA A+", "Google IT Support Professional Certificate"] },
-  { stage: "Level 3", title: "Networking", color: "#60a5fa",
+  { stage: "Module 4", title: "Networking", color: "#60a5fa",
     items: ["CompTIA Network+", "Cisco CCNA"] },
-  { stage: "Level 4", title: "Cybersecurity", color: "#f472b6",
+  { stage: "Module 5", title: "Cybersecurity", color: "#f472b6",
     items: ["CompTIA Security+", "ISC2 Certified in Cybersecurity (CC)", "Microsoft SC-900"] },
-  { stage: "Level 5", title: "IT Workplace", color: "#4ade80",
+  { stage: "Module 6", title: "IT Workplace", color: "#4ade80",
     items: ["ITIL Foundation", "CompTIA A+"] }
 ];
 
@@ -793,8 +793,8 @@ const ICONS = {
 
 /* ---------- Cybersecurity track: Level 7 (career skills) and Level 8 (real attack practice) ----------
    Choose Cybersecurity in Level 6, then continue here. Edit names and topics freely. */
-const LEVEL7 = { id: "l7", desc: "Career skills for Analyst, Pentester and Security Engineer.", name: "Level 7", title: "Cybersecurity Career Skills", color: "#fb7185" };
-const LEVEL8 = { id: "l8", desc: "Practise real attack chains safely in guided labs.", name: "Level 8", title: "Real Attack Practice", color: "#ef4444" };
+const LEVEL7 = { id: "l7", desc: "Career skills for Analyst, Pentester and Security Engineer.", name: "Stage 3", title: "Cybersecurity Career Skills", color: "#fb7185" };
+const LEVEL8 = { id: "l8", desc: "Practise real attack chains safely in guided labs.", name: "Stage 4", title: "Real Attack Practice", color: "#ef4444" };
 
 const TRACKS = {
   l7: [
@@ -869,5 +869,5 @@ const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   var S = SPEC_LESSONS["Operating System Internals"]; if (!S) return;
   ADVANCED_LEVELS.splice(1, 0, { id: "adv-im1", title: "Operating System Internals", color: "#2dd4bf",
     desc: "How an operating system works inside: the kernel, processes, threads, memory, scheduling and system calls.", lessons: S.lessons, sections: [] });
-  ADVANCED_LEVELS.forEach(function (l, i) { l.name = "Advanced Module " + (i + 1); });
+  ADVANCED_LEVELS.forEach(function (l, i) { l.name = "Advanced Module " + (i + 1); l.lbl = function (k) { return "A.M" + (i + 1) + "." + (k + 1); }; });   // Advanced numbers its lessons A.M1.1 ... (the same lesson keeps its own label on a specialization page)
 })();

@@ -54,7 +54,7 @@ const ITIL_COURSE = {
     { title: "Value Streams", lessons: ["What Is a Value Stream", "Value Stream Mapping", "Identifying Waste and Bottlenecks", "Improving Value Streams"] },
     { title: "AI in ITSM", lessons: ["Introduction to AI in IT Service Management", "AI in the Product and Service Lifecycle", "AI in the ITIL Value Chain", "AI Governance"] },
     { title: "ITIL with Other Frameworks", lessons: ["Understanding DevOps", "ITIL and DevOps Together", "Understanding PRINCE2", "ITIL and PRINCE2 Together"] },
-    { title: "Exam Preparation", exam: true, lbl: "2.E", lessons: [["itil.e.1", "Understanding the ITIL Exam"], ["itil.e.2", "Official Exam Objectives Checklist"], ["itil.e.3", "Key Terms and Definitions Revision"], ["itil.e.4", "Understanding ITIL Exam Questions"], ["itil.e.5", "Exam Strategy and Time Management"], ["itil.e.6", "Topic-Based Practice Questions"], ["itil.e.7", "Full Mock Exam (40 Questions)"], ["itil.e.8", "Mock Exam Review and Booking"]] }
+    { title: "Exam Preparation", exam: true, lbl: "3.E", lessons: [["itil.e.1", "Understanding the ITIL Exam"], ["itil.e.2", "Official Exam Objectives Checklist"], ["itil.e.3", "Key Terms and Definitions Revision"], ["itil.e.4", "Understanding ITIL Exam Questions"], ["itil.e.5", "Exam Strategy and Time Management"], ["itil.e.6", "Topic-Based Practice Questions"], ["itil.e.7", "Full Mock Exam (40 Questions)"], ["itil.e.8", "Mock Exam Review and Booking"]] }
   ]
 };
 
@@ -144,7 +144,7 @@ const TOOLS = [
 
   { id: "microsoft365", name: "Microsoft 365", group: "collab", color: "#d83b01", tags: ["Outlook", "Teams", "OneDrive", "SharePoint", "Copilot"],
     desc: "Outlook, Teams, OneDrive, SharePoint and more: the productivity ecosystem most offices use every day.",
-    note: "Levels 2, 3 and 4 are separate specializations: take the one that matches your job, in any order. Microsoft changes its exams often. MS-900 retired on 31 March 2026 (replaced by AB-900). MS-102 is retiring and is replaced by AB-650. Always check Microsoft Learn before you book.",
+    note: "Levels 3, 4 and 5 are separate specializations: take the one that matches your job, in any order. Microsoft changes its exams often. MS-900 retired on 31 March 2026 (replaced by AB-900). MS-102 is retiring and is replaced by AB-650. Always check Microsoft Learn before you book.",
     levels: [
       { title: "Microsoft 365 for IT Support", role: "Beginner", desc: "Outlook, Teams, OneDrive, SharePoint, accounts, licensing basics and troubleshooting.", color: "#f2a07b", lessons: ["What Is Microsoft 365?", "Outlook: Mail, Calendar and Common Problems", "Teams: Chat, Meetings and Calls", "OneDrive: Sync and Sharing", "SharePoint: Sites and Libraries", "Fixing the Top 10 User Issues"] },
       { title: "Microsoft 365 Fundamentals", role: "Fundamentals", color: "#ff8c4c", cert: ["AB-900", "Microsoft 365 Copilot and Agent Administration Fundamentals", "Microsoft"],
@@ -165,7 +165,7 @@ const TOOLS = [
     ]},
   { id: "googleworkspace", name: "Google Workspace", group: "collab", color: "#4285f4", tags: ["Gmail", "Drive", "Meet", "Admin"],
     desc: "Google Workspace covers Gmail, Drive, Meet, Docs, Sheets, Calendar and the Admin Console. Learn to support users, administer organizations and manage advanced enterprise environments.",
-    note: "L0 Beginner: no certification · L1 Intermediate: Associate certification · L2 Advanced: professional training, no current equivalent certification.",
+    note: "L1 Beginner: no certification · L2 Intermediate: Associate certification · L3 Advanced: professional training, no current equivalent certification.",
     levels: [
       { title: "Google Workspace for Everyday Support", role: "1st Line Support", color: "#9cbcf7",
         lessons: ["Introduction to Google Workspace", "Gmail Support", "Google Drive Support", "Google Meet & Chat", "Docs, Sheets & Slides", "Account & Password Support", "Common Problems & Fixes", "Real Support Scenarios"] },
@@ -360,8 +360,8 @@ const COURSE_LEVELS = [];
 (function () {
   ITIL_COURSE.levels.forEach(function (lv, i) {
     lv.lessons = lv.lessons.map(function (t, k) { return Array.isArray(t) ? t : ["itil." + i + "." + (k + 1), t]; });
-    lv.lessons.forEach(function (r, k) { LBL[r[0]] = (lv.lbl || i + ".") + (k + 1); });   // exam lessons: 2.E1, 2.E2 ... (as in the videos)
-    COURSE_LEVELS.push({ id: "itil-" + i, name: lv.exam ? "ITIL Exam Preparation" : "ITIL Level " + i, title: lv.title, color: ITIL_COURSE.color, lessons: lv.lessons,
+    lv.lessons.forEach(function (r, k) { LBL[r[0]] = (lv.lbl || (i + 1) + ".") + (k + 1); });   // exam lessons: 2.E1, 2.E2 ... (as in the videos)
+    COURSE_LEVELS.push({ id: "itil-" + i, name: lv.exam ? "ITIL Exam Preparation" : "ITIL Level " + (i + 1), title: lv.title, color: ITIL_COURSE.color, lessons: lv.lessons,
       href: "course.html?c=itil#lv" + i, group: "itil", crumbs: [["Road map", "index.html#map"], ["ITIL Foundation", "course.html?c=itil"]] });
   });
   /* every level with a certification gets an Exam Preparation section (lessons x1, x2 ...) */
@@ -383,11 +383,11 @@ const COURSE_LEVELS = [];
     tool.levels.forEach(function (lv, i) {
       lv.lessons = lv.lessons.filter(function (t) { return Array.isArray(t) || !/Exam Preparation$/.test(t); })
         .map(function (t, k) { return Array.isArray(t) ? t : [tool.id + "." + i + "." + (k + 1), t]; });
-      lv.lessons.forEach(function (r, k) { LBL[r[0]] = tool.single ? String(k + 1) : i + "." + (k + 1); });
+      lv.lessons.forEach(function (r, k) { LBL[r[0]] = tool.single ? String(k + 1) : (i + 1) + "." + (k + 1); });
       lv.exam = !lv.cert ? [] : (lv.exam || examPrep(lv.cert[0].split(" ")[0])).map(function (t, k) { return Array.isArray(t) ? t : [tool.id + "." + i + ".x" + (k + 1), t]; });
-      lv.exam.forEach(function (r, k) { LBL[r[0]] = i + ".E" + (k + 1); });
-      if (!lv.cert && lv.assess) { lv.exam = lv.assess.map(function (t, k) { return [tool.id + "." + i + ".p" + (k + 1), t]; }); lv.exam.forEach(function (r, k) { LBL[r[0]] = i + ".P" + (k + 1); }); }
-      COURSE_LEVELS.push({ id: tool.id + "-" + i, name: tool.single ? tool.name : tool.name + " · Level " + i, title: lv.cert ? lv.cert[0] + " · " + lv.title : lv.title, color: lv.color, lessons: lv.lessons.concat(lv.exam),
+      lv.exam.forEach(function (r, k) { LBL[r[0]] = (i + 1) + ".E" + (k + 1); });
+      if (!lv.cert && lv.assess) { lv.exam = lv.assess.map(function (t, k) { return [tool.id + "." + i + ".p" + (k + 1), t]; }); lv.exam.forEach(function (r, k) { LBL[r[0]] = (i + 1) + ".P" + (k + 1); }); }
+      COURSE_LEVELS.push({ id: tool.id + "-" + i, name: tool.single ? tool.name : tool.name + " · Level " + (i + 1), title: lv.cert ? lv.cert[0] + " · " + lv.title : lv.title, color: lv.color, lessons: lv.lessons.concat(lv.exam),
         href: "tool.html?t=" + tool.id + "&l=" + i, group: "tool-" + tool.id, crumbs: [["Tools", "tools.html"], [tool.name, "tool.html?t=" + tool.id]] });
     });
   });
@@ -591,13 +591,13 @@ function lessonTags(key) {
 }
 
 /* ---- Level 5.2: Communication & Remote Support Tools (lessons are added below from the Slack, Zoom, RDP, TeamViewer and AnyDesk tools) ---- */
-var LEVEL54 = { id: "l54", name: "Level 5.2", title: "Communication & Remote Support Tools", desc: "Talk to users and fix their computers from far away.", color: "#8b5cf6", lessons: [] };
+var LEVEL54 = { id: "l54", name: "Module 8", title: "Communication & Remote Support Tools", desc: "Talk to users and fix their computers from far away.", color: "#8b5cf6", lessons: [] };
 
 /* ---- Level 5.3: Microsoft 365 for Everyday Support (the same lessons stay as Level 0 of the Microsoft 365 tool) ---- */
 var LEVEL52 = (function () {
   var m = TOOLS.filter(function (t) { return t.id === "microsoft365"; })[0];
-  return { id: "l52", name: "Level 5.3", title: "Microsoft 365 for Everyday Support", desc: "1st Line Support: the skills you need on the job.", color: m.color,
-    lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "5.3." + (k + 1); } };
+  return { id: "l52", name: "Module 9", title: "Microsoft 365 for Everyday Support", desc: "1st Line Support: the skills you need on the job.", color: m.color,
+    lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M9." + (k + 1); } };
 })();
 /* tools shown under a level (they also stay in the Tools section) */
 var LEVEL_TOOLS = { "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
@@ -758,7 +758,7 @@ const NETPLUS_COURSE = {
 (function () {
   function level0(id) { var t = TOOLS.filter(function (x) { return x.id === id; })[0], L = t.levels[0]; return L.lessons.slice(0, L.beginner || L.lessons.length).map(function (r) { return [r[0], r[1], 0, 1]; }); }
   ["linkedin", "glassdoor", "indeed"].forEach(function (id) { level0(id).forEach(function (r) { LEVELS[5].lessons.push(r); }); });
-  LEVELS[5].lbl = function (k) { return "5." + (k + 1); };
+  LEVELS[5].lbl = function (k) { return "B.M6." + (k + 1); };
   var rst = LEVEL55.lessons.filter(function (r) { return r[0] === "5.5.3"; })[0];   // Remote Support Tools moves to Level 5.2 (first lesson)
   LEVEL55.lessons = LEVEL55.lessons.filter(function (r) { return r[0] !== "5.5.3"; });
   LEVEL55.lessons.push(["57", "Understanding ITSM and ITIL", 0]);   // ITSM/ITIL basics before the ticketing tools
@@ -768,17 +768,17 @@ const NETPLUS_COURSE = {
   [["slack", "Slack"], ["zoom", "Zoom Meetings"], ["rdp", "Microsoft Remote Desktop (RDP)"], ["teamviewer", "TeamViewer"], ["anydesk", "AnyDesk"]].forEach(function (x) {
     var r = level0(x[0])[0]; LEVEL54.lessons.push([r[0], x[1], 0, 1]);
   });
-  LEVEL54.lbl = function (k) { return "5.2." + (k + 1); };
-  LEVEL55.lbl = function (k) { return "5.1." + (k + 1); };
-  LEVEL55.lessons.forEach(function (r, k) { if (!/\./.test(r[0]) || /^5\.5\./.test(r[0])) LBL[r[0]] = "5.1." + (k + 1); });
-  LEVEL54.lessons.forEach(function (r, k) { if (/^5\.5\./.test(r[0])) LBL[r[0]] = "5.2." + (k + 1); });
+  LEVEL54.lbl = function (k) { return "B.M8." + (k + 1); };
+  LEVEL55.lbl = function (k) { return "B.M7." + (k + 1); };
+  LEVEL55.lessons.forEach(function (r, k) { if (!/\./.test(r[0]) || /^5\.5\./.test(r[0])) LBL[r[0]] = "B.M7." + (k + 1); });
+  LEVEL54.lessons.forEach(function (r, k) { if (/^5\.5\./.test(r[0])) LBL[r[0]] = "B.M8." + (k + 1); });
 })();
 
 /* ---- Level 5.4: Google Workspace for Everyday Support (same lessons as Level 0 of the Google Workspace tool) ---- */
 var LEVEL53 = (function () {
   var g = TOOLS.filter(function (t) { return t.id === "googleworkspace"; })[0];
-  return { id: "l53", name: "Level 5.4", title: "Google Workspace for Everyday Support", desc: "1st Line Support: help users with Gmail, Drive, Meet and their Google account.", color: g.color,
-    lessons: g.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "5.4." + (k + 1); } };
+  return { id: "l53", name: "Module 10", title: "Google Workspace for Everyday Support", desc: "1st Line Support: help users with Gmail, Drive, Meet and their Google account.", color: g.color,
+    lessons: g.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M10." + (k + 1); } };
 })();
 
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */

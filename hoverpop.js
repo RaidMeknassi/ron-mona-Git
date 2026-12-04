@@ -3,7 +3,7 @@
 (function () {
   if (!window.matchMedia || !matchMedia("(hover: hover)").matches) return;
   var CERT_INFO = {
-    tech: ["CompTIA Tech+", "#ef4444", "A first certificate for absolute beginners. A good check after Levels 0 to 2.", ["IT concepts and terminology", "Hardware, devices and infrastructure", "Applications and software", "Software development basics", "Data and database basics", "Security basics"]],
+    tech: ["CompTIA Tech+", "#ef4444", "A first certificate for absolute beginners. A good check after Beginner Modules 1 to 3.", ["IT concepts and terminology", "Hardware, devices and infrastructure", "Applications and software", "Software development basics", "Data and database basics", "Security basics"]],
     a: ["CompTIA A+", "#ef4444", "The classic first-job certificate for help desk and IT support.", ["Hardware and mobile devices", "Operating systems: Windows, Linux, macOS", "Networking basics", "Security basics", "Software and hardware troubleshooting", "Operational procedures and ticketing"]],
     network: ["CompTIA Network+", "#ef4444", "Recommended certification after this module.", ["Networking concepts: OSI, ports and protocols", "IP addressing and subnetting", "Switching, VLANs and wireless", "Routing basics", "DNS, DHCP and network services", "Network security basics", "Network troubleshooting"]] };
   var pop = document.createElement("div"); pop.className = "flyout-card hov-pop"; document.body.appendChild(pop);
@@ -20,7 +20,7 @@
     }
     if ((id = q(href, "t")) && /tool\.html/.test(href) && typeof TOOLS !== "undefined") {
       var T = TOOLS.filter(function (t) { return t.id === id; })[0]; if (!T) return false; pop.style.setProperty("--c", T.color); add("fl-head", T.name + " · Lessons");
-      T.levels.forEach(function (lv, i) { add("fl-group fl-group-link", (T.single ? "" : "Level " + i + " · ") + lv.title, "tool.html?t=" + T.id + "&l=" + i); lv.lessons.forEach(item); });
+      T.levels.forEach(function (lv, i) { add("fl-group fl-group-link", (T.single ? "" : "Level " + (i + 1) + " · ") + lv.title, "tool.html?t=" + T.id + "&l=" + i); lv.lessons.forEach(item); });
       return true;
     }
     var cidQ = null; if (typeof COMPTIA !== "undefined") Object.keys(COMPTIA).forEach(function (k) { if (COMPTIA[k][4] && COMPTIA[k][4].href === href) cidQ = k; });

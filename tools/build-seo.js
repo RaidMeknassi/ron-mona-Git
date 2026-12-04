@@ -20,11 +20,11 @@ function add(group, href, rows) {
 }
 D.LEVELS.forEach(l => add("Beginner · " + l.name + ": " + l.title, "level.html?l=" + l.id, l.lessons));
 D.X.forEach(l => add("Beginner · " + l.name + ": " + l.title, "level.html?l=" + l.id, l.lessons));
-D.IL.forEach(l => add("Intermediate · Module " + l.id.replace(/\D/g, "") + ": " + l.title, "level.html?l=" + l.id, l.lessons));
+D.IL.forEach(l => add("Intermediate · " + l.name + ": " + l.title, "level.html?l=" + l.id, l.lessons));
 D.AL.forEach(l => add("Advanced · " + l.title, "level.html?l=" + l.id, l.lessons));
 if (D.ITIL) D.ITIL.levels.forEach(l => add("ITIL Version 5 Foundation · " + l.title, "course.html?c=itil", l.lessons));
 if (D.NP) D.NP.domains.forEach((d, i) => add("CompTIA Network+ (N10-009) · Domain " + d.code + ": " + d.title, "comptia.html?d=" + (i + 1) + "#network", d.lessons));
-D.TOOLS.forEach(t => t.levels.forEach((l, i) => add("Tools · " + t.name + (t.levels.length > 1 ? " · Level " + i + ": " + l.title : ""), "tool.html?t=" + t.id, (l.lessons || []).concat(l.exam || []))));
+D.TOOLS.forEach(t => t.levels.forEach((l, i) => add("Tools · " + t.name + (t.levels.length > 1 ? " · Level " + (i + 1) + ": " + l.title : ""), "tool.html?t=" + t.id, (l.lessons || []).concat(l.exam || []))));
 Object.keys(D.SPEC).forEach(n => add("Specialization · " + n, "spec.html", D.SPEC[n].lessons));
 
 /* ---------- helpers ---------- */
@@ -103,7 +103,7 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="
 
 /* ---------- llms.txt (a plain guide for AI assistants) ---------- */
 let llm = "# 10-Minute IT Roadmap\n\n> Free IT learning roadmap at " + SITE + ": short 10-minute video lessons that take a complete beginner to an IT specialist. Every lesson has an objective, a summary and practice questions. It also has certification roadmaps (CompTIA, Cisco, Microsoft, AWS, Google Cloud, ISC2) and courses for tools such as ServiceNow, Microsoft 365, Google Workspace and Jira.\n\n";
-llm += "## Main pages\n\n- [Road map](" + SITE + "/): Beginner levels 0 to 5\n- [Intermediate modules](" + SITE + "/intermediate.html)\n- [Advanced modules](" + SITE + "/advanced.html)\n- [Specializations](" + SITE + "/spec.html)\n- [Certification roadmaps](" + SITE + "/certs.html)\n- [Tools and courses](" + SITE + "/tools.html)\n- [All lessons](" + SITE + "/learn/)\n\n";
+llm += "## Main pages\n\n- [Road map](" + SITE + "/): Beginner modules 1 to 10\n- [Intermediate modules](" + SITE + "/intermediate.html)\n- [Advanced modules](" + SITE + "/advanced.html)\n- [Specializations](" + SITE + "/spec.html)\n- [Certification roadmaps](" + SITE + "/certs.html)\n- [Tools and courses](" + SITE + "/tools.html)\n- [All lessons](" + SITE + "/learn/)\n\n";
 groups.forEach(g => { llm += "## " + g.name + "\n\n" + g.lessons.map(k => "- [" + bySlug[k].title + "](" + bySlug[k].url + "): " + short(bySlug[k].desc, 140)).join("\n") + "\n\n"; });
 fs.writeFileSync(path.join(ROOT, "llms.txt"), llm);
 console.log("lesson pages:", pages.length, "groups:", groups.length, "sitemap urls:", urls.length);
