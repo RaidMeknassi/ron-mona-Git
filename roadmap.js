@@ -667,6 +667,25 @@ const VIDEOS = {
   "lang.cmd.3.3": "roqfxiQraN0", // CMD: Schedule Scripts with Task Scheduler and schtasks
   "lang.cmd.3.4": "zs5ZABZ70hU", // CMD: Batch vs PowerShell: When Should You Switch?
   "lang.cmd.3.5": "xMlvkpdwP6U", // CMD: Troubleshooting Batch Scripts: 7 Common Mistakes and Fixes
+  "lang.powershell.1.1": "e5E_UpIWHyo", // PowerShell: What Is PowerShell? Open It and Type Your First Commands
+  "im2.11": "oo6Dfbr4rgY", // PowerShell: PowerShell Cmdlets Basics: Verb-Noun, Parameters and Moving Around
+  "lang.powershell.1.3": "GtIrL3lvLAw", // PowerShell: Get-Help and Get-Command: Find Any PowerShell Command
+  "lang.powershell.1.4": "ExgNy2AiQ9Q", // PowerShell: The PowerShell Pipeline and Objects Explained
+  "lang.powershell.1.7": "Kt7G2ms2vV0", // PowerShell: Filter, Sort and Format Data in PowerShell
+  "lang.powershell.1.5": "p_V4aQ-IUS8", // PowerShell: PowerShell Variables and Operators for Beginners
+  "im2.12": "ajjRJwLy11E", // PowerShell: Your First PowerShell Script: Scripting and Automation
+  "lang.powershell.2.6": "HthE4Qnykgs", // PowerShell: PowerShell Strings, Arrays and Hash Tables
+  "lang.powershell.2.1": "ZIALrro3anY", // PowerShell: PowerShell If, Switch and Loops (foreach, for, while)
+  "lang.powershell.2.2": "f-DR-aBvIj8", // PowerShell: PowerShell Functions and Parameters
+  "lang.powershell.2.3": "QaskYtG9Ihw", // PowerShell: Working with Files and the Registry in PowerShell
+  "lang.powershell.2.4": "avhA4B1bJY0", // PowerShell: Manage Windows Services and Processes with PowerShell
+  "lang.powershell.2.5": "CBCQIkO7qEI", // PowerShell: PowerShell Error Handling: Try, Catch and Finally
+  "lang.powershell.2.7": "krhRZa01r6k", // PowerShell: Debugging and Logging in PowerShell
+  "lang.powershell.3.1": "dTW3USLlBiQ", // PowerShell: Advanced PowerShell Functions and Modules
+  "lang.powershell.3.2": "9h5z49soOi0", // PowerShell: PowerShell Remoting: Enter-PSSession and Invoke-Command
+  "lang.powershell.3.3": "gCPLSWxtD4o", // PowerShell: Active Directory Automation with PowerShell
+  "lang.powershell.3.4": "ZOoSDHriEaE", // PowerShell: PowerShell Scheduled Tasks: Automate Scripts
+  "lang.powershell.3.5": "nvzU1GF13e4", // PowerShell: PowerShell Script Security and Execution Policy
   "packettracer.0.1": "I_oKIChVlqw", // Packet Tracer: What Is Cisco Packet Tracer? Free Download and Install
   "packettracer.0.2": "UhtIhPkRKLc", // Packet Tracer: Packet Tracer Interface Tour: Every Area Explained
   "packettracer.0.3": "py7kKoCZwyQ", // Packet Tracer: Your First Network: Connect Two PCs and Ping
