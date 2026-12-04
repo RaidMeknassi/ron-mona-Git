@@ -180,7 +180,7 @@ h1 span { background: var(--grad); -webkit-background-clip: text; background-cli
 }
 .fl-item:hover, .fl-item:focus-visible { background: rgba(255, 255, 255, .07); outline: none; }
 .fl-num {
-  flex: 0 0 40px; height: 26px; border-radius: 99px; display: grid; place-items: center;
+  flex: 0 0 auto; min-width: 40px; padding: 0 9px; white-space: nowrap; height: 26px; border-radius: 99px; display: grid; place-items: center;
   border: 2px solid var(--c); color: var(--c); font-size: 12px; font-weight: 800;
 }
 .fl-item.done .fl-num { background: var(--c); color: #07070d; }

@@ -101,13 +101,13 @@
     entries.push(en);
 
     var list = lv.querySelector(".fl-list");
-    info.lessons.forEach(function (row) {
+    info.lessons.forEach(function (row, rk) {
       var n = row[0];
       if (live) total++;
       var b = document.createElement("button");
       b.type = "button"; b.className = "fl-item";
       b.innerHTML = '<span class="ico"></span><span class="fl-num"></span><span class="fl-title"></span>';
-      b.querySelector(".fl-num").textContent   = LBL[n] || n;
+      b.querySelector(".fl-num").textContent   = info.lbl ? info.lbl(rk) : (LBL[n] || n);
       b.querySelector(".fl-title").textContent = row[1];
       var ic = b.querySelector(".ico"); ic.style.setProperty("--c", info.color);
       ic.innerHTML = '<img src="assets/lesson-icons/' + n + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';

@@ -35,6 +35,21 @@ var road = el("div", "road adv-road"); var svg = document.createElementNS("http:
     var tb = (typeof levelToolsBox === "function") ? levelToolsBox(lv.id) : null;
     if (tb) { var tt = el("div", "lang-sugg-t", "Recommended tools to learn"); tb.insertBefore(tt, tb.firstChild); tb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); w.appendChild(tb); }
     var cr = (typeof comptiaRecNode === "function") ? comptiaRecNode(lv.id) : null; if (cr) w.appendChild(cr);
+    /* hover preview: the module's lessons, like on the Beginner and Intermediate maps */
+    if (L.length) {
+      if (i === 2 || i === 4) w.classList.add("flip");   // left column opens to the left
+      var fo = el("div", "flyout"), fc = el("div", "flyout-card"), fl = el("div", "fl-list");
+      fc.appendChild(el("div", "fl-head", lv.name + " \u00B7 " + lv.title)); fc.appendChild(fl); fo.appendChild(fc);
+      L.forEach(function (r, k) {
+        var ok = live && ((typeof lessonReady !== "function") || lessonReady(r[0]));
+        var a = el(ok ? "a" : "div", "fl-item" + (done[r[0]] ? " done" : "") + (ok ? "" : " is-soon")); if (ok) a.href = "lesson.html?n=" + encodeURIComponent(r[0]); a.style.textDecoration = "none";
+        a.innerHTML = '<span class="ico"><img src="assets/lesson-icons/' + r[0] + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;" onerror="this.remove()"></span><span class="fl-num"></span><span class="fl-title"></span>';
+        a.querySelector(".ico").style.setProperty("--c", lv.color);
+        a.querySelector(".fl-num").textContent = lv.lbl ? lv.lbl(k) : (LBL[r[0]] || "");
+        a.querySelector(".fl-title").textContent = r[1]; fl.appendChild(a);
+      });
+      w.appendChild(fo);
+    }
     parent.appendChild(w); cards[i] = { el: c, color: lv.color }; return w;
   }
   function single(i) { var d = el("div", "final"); d.style.marginTop = "56px"; lev.appendChild(d); card(i, d); }
