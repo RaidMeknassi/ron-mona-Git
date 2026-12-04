@@ -621,6 +621,12 @@ const VIDEOS = {
   "im4.lab": "TGu2Gl-pSEQ", // Lab: Build and Test Your Own Small Network
   "im4.35": "PSHCHQLiCkU", // IPv6 Addressing Explained Simply
   "im4.33": "fFxxOfERz3k", // Public, Private and Special IP Addresses Explained
+  "ai.f.1": "e5C7vStMfeU", // AI: What Is AI? Machine Learning, Deep Learning and LLMs
+  "ai.f.2": "i_LIUXy_LwI", // AI: How Large Language Models Work
+  "ai.f.3": "lRrHc4GqQV8", // AI: Prompting for Beginners
+  "ai.f.4": "DEMG6ZVC_bM", // AI: AI Hallucinations, Bias and Limits
+  "ai.f.5": "bV-ihc2gzLU", // AI: Using AI Safely at Work
+  "im12.lab": "Vd_nwSugFvA", // AI: Lab: Use AI to Solve a Real IT Problem (DNS)
   "n3.10": "rjfRxA4ODb4", // ipconfig, ping, tracert and nslookup (Beginner Networking)
   "n3.11": "MXZQ_7IfBhg", // No Internet? Basic Network Troubleshooting, Step by Step
   "lang.bash.1.1": "TCn1e5JMQbc", // Bash: What Is the Shell and Bash? Your First Linux Terminal Commands
