@@ -114,7 +114,7 @@ const INTERMEDIATE_LEVELS = [
       ["im2.5","Windows Registry and System Configuration"],["im2.6","Windows Event Logs"],
       ["im2.7","Windows Updates and Troubleshooting"],
       ["im2.14","CMD vs PowerShell"],["im2.15","CMD vs PowerShell Practice"],
-      ["im2.8","CMD Fundamentals"],["im2.10","PowerShell Fundamentals"],
+      ["im2.8","CMD Fundamentals"],["im2.9","CMD Commands and Batch Basics"],["im2.10","PowerShell Fundamentals"],
       ["im2.lab","Lab: Install Windows and Set It Up Like an Admin"]
     ]},
   { id: "im3", name: "Module 3", title: "Linux Administration", color: "#34d399",
@@ -629,6 +629,7 @@ const VIDEOS = {
   "im12.lab": "Vd_nwSugFvA", // AI: Lab: Use AI to Solve a Real IT Problem (DNS)
   "n3.10": "rjfRxA4ODb4", // ipconfig, ping, tracert and nslookup (Beginner Networking)
   "n3.11": "MXZQ_7IfBhg", // No Internet? Basic Network Troubleshooting, Step by Step
+  "im2.9": "pI3s3SiQlh4", // CMD Commands for IT Support: ipconfig, ping, tasklist + Batch Files
   "lang.bash.1.1": "TCn1e5JMQbc", // Bash: What Is the Shell and Bash? Your First Linux Terminal Commands
   "lang.bash.1.2": "-3f7CfgkrHk", // Bash: Navigating Files and Folders: pwd, ls, cd and Paths
   "lang.bash.1.3": "_mDhXckj-QQ", // Bash: Viewing and Editing Files: cat, less, nano

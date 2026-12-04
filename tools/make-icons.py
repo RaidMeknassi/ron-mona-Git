@@ -308,6 +308,7 @@ def _term(label, size=10, col=None):
         text(d, (48, 65), label, size, col or (20, 40, 90), True)
     return g
 GLYPHS.update({"lang.cmd.1.1": _cmdterm(">_", 13, (230, 230, 240)), "lang.cmd.1.2": _cmdterm("cd dir", 9, (230, 230, 240)), "lang.cmd.1.3": _cmdterm("md del", 9, (230, 230, 240)), "lang.cmd.1.4": _cmdterm("%PATH%", 9, (230, 230, 240)), "lang.cmd.1.5": _cmdterm("ping", 11, (230, 230, 240)), "lang.cmd.1.6": _cmdterm("sysinfo", 9, (230, 230, 240)), "lang.cmd.1.7": _cmdterm(".bat", 11, (230, 230, 240)), "lang.cmd.2.1": _cmdterm("echo", 11, (230, 230, 240)), "lang.cmd.2.2": _cmdterm("%1", 13, (230, 230, 240)), "lang.cmd.2.3": _cmdterm("IF FOR", 9, (230, 230, 240)), "lang.cmd.2.4": _cmdterm("findstr", 9, (230, 230, 240)), "lang.cmd.2.5": _cmdterm("&& ||", 11, (230, 230, 240)), "lang.cmd.2.6": _cmdterm("net", 13, (230, 230, 240)), "lang.cmd.3.1": _cmdterm("auto", 11, (230, 230, 240)), "lang.cmd.3.2": _cmdterm("log", 13, (230, 230, 240)), "lang.cmd.3.3": _cmdterm("schtasks", 9, (230, 230, 240)), "lang.cmd.3.4": _cmdterm("PS?", 13, (230, 230, 240)), "lang.cmd.3.5": _cmdterm("fix", 13, (230, 230, 240))})
+GLYPHS.update({"im2.9": _cmdterm("net", 13)})
 GLYPHS.update({
     "lang.bash.1.1": _term("$_", 13), "lang.bash.1.2": _term("cd ls", 10), "lang.bash.1.3": _term("nano", 10), "lang.bash.1.4": _term("a | b", 10),
     "lang.bash.1.5": _term("rwx", 11), "lang.bash.1.6": _term(".sh", 12), "lang.bash.1.7": _term("auto", 10),
