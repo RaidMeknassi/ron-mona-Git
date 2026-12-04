@@ -642,6 +642,24 @@ const VIDEOS = {
   "lang.bash.3.5": "rM07j-Oqcnw", // Bash: Automating Server Tasks: Health Checks and Backups
   "lang.bash.3.6": "GYz8ydPUwQ8", // Bash: Working with APIs Using curl and jq
   "lang.bash.3.7": "UPMYSweagzA", // Bash: Bash Script Security Best Practices: 10 Rules
+  "lang.cmd.1.1": "Wxj33gtMC14", // CMD: What Is the Command Prompt? CMD for Absolute Beginners
+  "lang.cmd.1.2": "6OwmgsHJHMA", // CMD: CMD Navigation: cd and dir
+  "lang.cmd.1.3": "xOFwnNpKFHw", // CMD: Manage Files and Folders: md, copy, move, ren, del
+  "lang.cmd.1.4": "wnhp2mRy724", // CMD: Environment Variables and PATH
+  "lang.cmd.1.5": "5QQm0F6aLy0", // CMD: Network Commands: ipconfig, ping, tracert and nslookup
+  "lang.cmd.1.6": "6LykHkX1yCI", // CMD: System Information: hostname, systeminfo, tasklist
+  "lang.cmd.1.7": "RWd46IOFJIE", // CMD: Your First Batch File: Write and Run a .bat Script
+  "lang.cmd.2.1": "gVX4ci294Dg", // CMD: Batch File Basics: echo, rem, pause, call and start
+  "lang.cmd.2.2": "w7m7iGJrojU", // CMD: Variables and Parameters: set, set /p, set /a, %1
+  "lang.cmd.2.3": "lb0iDWrK3s8", // CMD: IF, FOR and GOTO: Decisions, Loops and Menus
+  "lang.cmd.2.4": "MXE-lVIsUSc", // CMD: Text Files: type, find, findstr, sort and for /f
+  "lang.cmd.2.5": "v20JE2EDVjw", // CMD: Error Levels and Exit Codes: errorlevel, && and ||
+  "lang.cmd.2.6": "4RG5OhPZf8g", // CMD: Admin Commands: net user, net use, sc, tasklist, taskkill
+  "lang.cmd.3.1": "cz6PE7bh8mQ", // CMD: Automate IT Support Tasks with Batch Scripts
+  "lang.cmd.3.2": "3tCuNGUyAIc", // CMD: Logging: Redirect Output, Errors and Dated Log Files
+  "lang.cmd.3.3": "roqfxiQraN0", // CMD: Schedule Scripts with Task Scheduler and schtasks
+  "lang.cmd.3.4": "zs5ZABZ70hU", // CMD: Batch vs PowerShell: When Should You Switch?
+  "lang.cmd.3.5": "xMlvkpdwP6U", // CMD: Troubleshooting Batch Scripts: 7 Common Mistakes and Fixes
   "packettracer.0.1": "I_oKIChVlqw", // Packet Tracer: What Is Cisco Packet Tracer? Free Download and Install
   "packettracer.0.2": "UhtIhPkRKLc", // Packet Tracer: Packet Tracer Interface Tour: Every Area Explained
   "packettracer.0.3": "py7kKoCZwyQ", // Packet Tracer: Your First Network: Connect Two PCs and Ping

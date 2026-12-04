@@ -2,7 +2,7 @@
    Ticks lessons on each page type and compares the live page with a reloaded one. Any DIFF means the page needs a refresh to show progress. */
 // Full-completion test: tick EVERY visible lesson on the page, compare live vs reloaded; then back-button test.
 const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});
-const pages=['language.html?l=bash&v=1','language.html?l=bash&v=3','tool.html?t=packettracer','tool.html?t=jira','level.html?l=im4','level.html?l=l3','level.html?l=adv-im4','comptia.html?d=6#network','course.html?c=itil'];
+const pages=['language.html?l=bash&v=1','language.html?l=bash&v=3','language.html?l=cmd&v=1','language.html?l=cmd&v=2','tool.html?t=packettracer','tool.html?t=jira','level.html?l=im4','level.html?l=l3','level.html?l=adv-im4','comptia.html?d=6#network','course.html?c=itil'];
 const snap=()=>p.evaluate(()=>{const m=document.querySelector('main')||document.body;return (m.innerText+'|'+[...m.querySelectorAll('.is-done,.done,.on,.is-done-head')].length+'|'+[...m.querySelectorAll('[style*="width"]')].map(e=>e.style.width).join(','))});
 for(const u of pages){await p.goto('http://localhost:8766/'+u);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(700);
  const n=await p.locator('a.lc .lc-check:visible').count();
