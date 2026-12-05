@@ -129,15 +129,7 @@
   var ob = el("div", "obj-box obj-lesson"); ob.appendChild(el("h3", "", "🎯 Objective"));
   ob.appendChild(el("p", "", "By the end of this lesson you will be able to: " + goal.charAt(0).toLowerCase() + goal.slice(1)));
   main.appendChild(ob);
-  /* practice files students download for this lesson */
   var PF = (typeof PRACTICE_FILES !== "undefined" && PRACTICE_FILES[item.n]) || null;
-  if (PF) {
-    var pb = el("div", "obj-box pf-box"); pb.appendChild(el("h3", "", "\uD83D\uDCC2 Practice files"));
-    pb.appendChild(el("p", "pf-tool", "Tool: " + PF.tool));
-    var pl = el("ul", "pf-list");
-    PF.files.forEach(function (f) { var li = el("li"), a = el("a", "", "\u2B07 " + f.name); a.href = f.href; a.setAttribute("download", f.name); li.appendChild(a); li.appendChild(el("span", "", " \u2013 " + f.note)); pl.appendChild(li); });
-    pb.appendChild(pl); main.appendChild(pb);
-  }
   var box = el("div", "lp-stage"), note = el("p", "lp-note"); main.appendChild(box); main.appendChild(note);
 
   function frame(src, title) { var f = document.createElement("iframe"); f.src = src; f.title = title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; return f; }
@@ -166,7 +158,15 @@
       if (quiz) { var q = el("div"); box.appendChild(q); renderQuiz(item.n, q, function (s) { try { var k = JSON.parse(localStorage.getItem("itroadmap-v2-quiz") || "{}"); if (!k[item.n] || s > k[item.n]) k[item.n] = s; localStorage.setItem("itroadmap-v2-quiz", JSON.stringify(k)); } catch (e) {} }); }
       else box.appendChild(el("div", "lp-center", "No quiz for this lesson yet."));
     } else {
-      if (lab && lab.video) { box.className = "lp-stage t-lesson"; box.appendChild(frame("https://www.youtube-nocookie.com/embed/" + encodeURIComponent(lab.video), lab.title)); note.textContent = "🧪 Lab: " + lab.title; }
+      if (PF && !(lab && lab.video) && !labPage) {
+        box.className = "lp-stage t-card"; var pd = el("div", "lp-card pf-lab");
+        pd.appendChild(el("h3", "", "\uD83E\uDDEA Lab: practice with the files"));
+        pd.appendChild(el("p", "", "Download the files, open them in the tool below, then follow along with the video and try your own queries."));
+        pd.appendChild(el("p", "pf-tool", "Tool: " + PF.tool));
+        var pl = el("ul", "pf-list");
+        PF.files.forEach(function (f) { var li = el("li"), a = el("a", "", "\u2B07 " + f.name); a.href = f.href; a.setAttribute("download", f.name); li.appendChild(a); li.appendChild(el("span", "", " \u2013 " + f.note)); pl.appendChild(li); });
+        pd.appendChild(pl); box.appendChild(pd);
+      } else if (lab && lab.video) { box.className = "lp-stage t-lesson"; box.appendChild(frame("https://www.youtube-nocookie.com/embed/" + encodeURIComponent(lab.video), lab.title)); note.textContent = "🧪 Lab: " + lab.title; }
       else if (labPage && small()) { box.className = "lp-stage t-card"; box.appendChild(el("div", "lp-center")).appendChild(launch(labPage, "Start the lab")); }
       else if (labPage) { box.className = "lp-stage t-lab"; box.appendChild(frame(labPage, lab ? lab.title : "Lab")); var a2 = el("a", "", "Open full screen ↗"); a2.href = labPage; a2.target = "_blank"; a2.rel = "noopener"; note.appendChild(a2); }
       else { box.className = "lp-stage t-card"; var d = el("div", "lp-card"); d.innerHTML = "<h3></h3><p></p>"; d.querySelector("h3").textContent = lab ? "🔒 Lab: " + lab.title : item.lab ? "🔒 Lab available" : "No lab for this lesson"; d.querySelector("p").textContent = lab ? lab.text + " (Coming soon.)" : item.lab ? "A hands-on lab for this lesson is coming soon." : "Just watch the lesson and take the quiz."; box.appendChild(d); }
