@@ -122,7 +122,7 @@
     if ((info.id === "l2" || info.id === "l3" || info.id === "l4" || info.id === "l52") && typeof comptiaRecNode === "function") { en.tail = comptiaRecNode(info.id); lv.insertBefore(en.tail, lv.querySelector(".flyout")); if (info.id === "l52") { en.tail.style.position = "relative"; en.tail.style.zIndex = "3"; en.tail.style.background = "#150b1d"; } }   // Tech+ fits after Levels 0-2
     if ((info.id === "l2" || info.id === "l4") && typeof levelToolsBox === "function") {
       var rtb = levelToolsBox(info.id);
-      if (rtb) { var rtt = document.createElement("div"); rtt.className = "lang-sugg-t"; rtt.textContent = "Recommended tools to learn"; rtb.insertBefore(rtt, rtb.firstChild); rtb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); rtb.classList.add("ct-rec"); lv.insertBefore(rtb, lv.querySelector(".flyout")); }
+      if (rtb) { var rtt = document.createElement("div"); rtt.className = "lang-sugg-t"; rtt.textContent = "Recommended tools to learn"; rtb.insertBefore(rtt, rtb.firstChild); rtb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); rtb.classList.add("ct-rec"); lv.insertBefore(rtb, lv.querySelector(".flyout")); en.tail = rtb; }   // tree lines start below the tool box
     }
     entries.push(en);
     return en;
