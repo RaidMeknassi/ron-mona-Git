@@ -73,3 +73,19 @@ if ("serviceWorker" in navigator) window.addEventListener("load", function () { 
     else help();
   });
 })();
+
+/* Lesson lists that open beside a module: open to the side that has room, so they never go off the screen (phones included) */
+(function () {
+  var NEED = 372;
+  function fit(e) {
+    var lv = e.target && e.target.closest && e.target.closest(".lv"); if (!lv || !lv.querySelector(".flyout")) return;
+    if (getComputedStyle(lv.querySelector(".flyout")).position === "static") return;
+    lv.classList.remove("fit-l", "fit-r");
+    var r = lv.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    var wantLeft = lv.classList.contains("flip") || lv.classList.contains("flip8");
+    var okR = W - r.right >= NEED, okL = r.left >= NEED;
+    if (wantLeft && !okL && okR) lv.classList.add("fit-r");
+    else if (!wantLeft && !okR && okL) lv.classList.add("fit-l");
+  }
+  ["pointerover", "focusin", "click"].forEach(function (t) { document.addEventListener(t, fit, true); });
+})();

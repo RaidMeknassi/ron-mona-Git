@@ -1551,3 +1551,6 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .pf-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
 .pf-list a { color: #fbbf24; font-weight: 600; }
 .pf-list span { opacity: .8; }
+.lv.fit-r .flyout, .lv.flip.fit-r .flyout { left: 100%; right: auto; padding-left: 14px; padding-right: 0; }
+.lv.fit-l .flyout, .lv.fit-l.flip8 .flyout { left: auto; right: 100%; padding-left: 0; padding-right: 14px; }
+@media (max-width: 720px) { .lv.fit-r .flyout, .lv.fit-l .flyout { left: auto; right: auto; padding: 8px 0 0; } }
