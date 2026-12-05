@@ -129,6 +129,15 @@
   var ob = el("div", "obj-box obj-lesson"); ob.appendChild(el("h3", "", "🎯 Objective"));
   ob.appendChild(el("p", "", "By the end of this lesson you will be able to: " + goal.charAt(0).toLowerCase() + goal.slice(1)));
   main.appendChild(ob);
+  /* practice files students download for this lesson */
+  var PF = (typeof PRACTICE_FILES !== "undefined" && PRACTICE_FILES[item.n]) || null;
+  if (PF) {
+    var pb = el("div", "obj-box pf-box"); pb.appendChild(el("h3", "", "\uD83D\uDCC2 Practice files"));
+    pb.appendChild(el("p", "pf-tool", "Tool: " + PF.tool));
+    var pl = el("ul", "pf-list");
+    PF.files.forEach(function (f) { var li = el("li"), a = el("a", "", "\u2B07 " + f.name); a.href = f.href; a.setAttribute("download", f.name); li.appendChild(a); li.appendChild(el("span", "", " \u2013 " + f.note)); pl.appendChild(li); });
+    pb.appendChild(pl); main.appendChild(pb);
+  }
   var box = el("div", "lp-stage"), note = el("p", "lp-note"); main.appendChild(box); main.appendChild(note);
 
   function frame(src, title) { var f = document.createElement("iframe"); f.src = src; f.title = title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true; return f; }

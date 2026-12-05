@@ -1546,3 +1546,8 @@ a.lc.lc-one-soon { opacity: .5; filter: grayscale(.6); cursor: default; }
 .sp-pre-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .sp-pre-row > * { flex: 1 1 200px; max-width: 300px; margin: 0; }
 .sp-pre-rec .sp-pre-row > * { opacity: .85; }
+
+.pf-box .pf-tool { margin-bottom: 6px; font-size: 13.5px; opacity: .85; }
+.pf-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.pf-list a { color: #fbbf24; font-weight: 600; }
+.pf-list span { opacity: .8; }

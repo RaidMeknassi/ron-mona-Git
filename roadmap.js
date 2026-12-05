@@ -709,6 +709,27 @@ const VIDEOS = {
   "sysinternals.2.3": "PDJWdDrdGlk", // Sysinternals: AccessChk and AccessEnum: Checking Permissions
   "sysinternals.2.4": "Zq49IoF9DNI", // Sysinternals: Finding Malware with Sysinternals
   "sysinternals.2.5": "m4ufKUrbOb0", // Sysinternals: A Real Troubleshooting Workflow
+  "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
+  "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
+  "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
+  "lang.sql.1.4": "UfM4bhu5QL4", // SQL: ORDER BY, LIMIT, OFFSET and DISTINCT
+  "lang.sql.1.5": "XXgYG-1ZlQc", // SQL: Data Types and NULL Values
+  "lang.sql.1.6": "Ai7lSN5riFw", // SQL: INSERT, UPDATE and DELETE
+  "lang.sql.2.1": "Z6M-ww2XMiA", // SQL: CREATE TABLE: Primary Keys, Foreign Keys and Constraints
+  "lang.sql.2.2": "jzw1LKDiRY4", // SQL: Database Normalization
+  "lang.sql.2.3": "6GRRy2zZ8RU", // SQL: JOINs Explained
+  "lang.sql.2.4": "Z9htrY3re4k", // SQL: GROUP BY, HAVING and Aggregate Functions
+  "lang.sql.2.5": "jsUzrqxw_N0", // SQL: CASE Expressions
+  "lang.sql.2.6": "GVK6F6E-YKQ", // SQL: Subqueries: IN, NOT IN, EXISTS
+  "lang.sql.2.7": "RmQYdCyU1sQ", // SQL: Indexes: Make Queries Faster
+  "lang.sql.3.1": "eP2drjICz0g", // SQL: CTEs: WITH and Recursive Queries
+  "lang.sql.3.2": "5-s_OFOIYE0", // SQL: Window Functions
+  "lang.sql.3.3": "RufHILtUA4U", // SQL: Views: Save Your Queries
+  "lang.sql.3.4": "ryJ9UNuFAdo", // SQL: Stored Procedures
+  "lang.sql.3.5": "WdQKj6w5RQs", // SQL: Transactions and Locking
+  "lang.sql.3.6": "ZKfDsvS9X3k", // SQL: Database Security: Users, GRANT, REVOKE and Roles
+  "lang.sql.3.7": "FA9X-ypGyUE", // SQL: Query Tuning and Execution Plans
+  "lang.sql.3.8": "UVrH_tUS_uM", // SQL: Final Project: Build and Query a Bookshop Database
   "wireshark.0.1": "lJjsNJ8v58E", // Wireshark
   "wireshark.0.2": "xE8rrDP0gFc", // Wireshark
   "wireshark.0.3": "Xo43cMtIOMo", // Wireshark
