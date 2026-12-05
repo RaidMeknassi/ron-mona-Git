@@ -688,6 +688,29 @@ const VIDEOS = {
   "lang.powershell.3.3": "gCPLSWxtD4o", // PowerShell: Active Directory Automation with PowerShell
   "lang.powershell.3.4": "ZOoSDHriEaE", // PowerShell: PowerShell Scheduled Tasks: Automate Scripts
   "lang.powershell.3.5": "nvzU1GF13e4", // PowerShell: PowerShell Script Security and Execution Policy
+  "wireshark.0.1": "lJjsNJ8v58E", // Wireshark
+  "wireshark.0.2": "xE8rrDP0gFc", // Wireshark
+  "wireshark.0.3": "Xo43cMtIOMo", // Wireshark
+  "wireshark.0.4": "hnNdYp9SR-I", // Wireshark
+  "wireshark.0.5": "xaZk1H7w5pA", // Wireshark
+  "wireshark.1.1": "3g0yxGgkHOs", // Wireshark
+  "wireshark.1.2": "Oi38ph2Ua7g", // Wireshark
+  "wireshark.1.3": "zrsB9E9MYMQ", // Wireshark
+  "wireshark.1.4": "SxXr67M6QDY", // Wireshark
+  "wireshark.1.5": "jLiIjQaBAN0", // Wireshark
+  "wireshark.1.6": "nPv25wH3M6Y", // Wireshark
+  "wireshark.2.w1": "6r8fg_lhO2Q", // Wireshark
+  "wireshark.2.1": "xiKV4r55UYc", // Wireshark
+  "wireshark.2.2": "B9OYX2FsZyk", // Wireshark
+  "wireshark.2.3": "biSAikXhgOA", // Wireshark
+  "wireshark.2.4": "8kp4I54E9m0", // Wireshark
+  "wireshark.2.5": "g6oRjyqCHYc", // Wireshark
+  "wireshark.2.6": "raaRE4B9HfU", // Wireshark
+  "wireshark.2.x1": "OEkQZfpaQTY", // Wireshark
+  "wireshark.2.x2": "P89lL9FbOjk", // Wireshark
+  "wireshark.2.x3": "Qmk9TuEwYtI", // Wireshark
+  "wireshark.2.x4": "a5y_CJ3gvJw", // Wireshark
+  "wireshark.2.x5": "y5uI9eszs24", // Wireshark
   "packettracer.0.1": "I_oKIChVlqw", // Packet Tracer: What Is Cisco Packet Tracer? Free Download and Install
   "packettracer.0.2": "UhtIhPkRKLc", // Packet Tracer: Packet Tracer Interface Tour: Every Area Explained
   "packettracer.0.3": "py7kKoCZwyQ", // Packet Tracer: Your First Network: Connect Two PCs and Ping

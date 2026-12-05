@@ -238,7 +238,7 @@ const TOOLS = [
       { title: "Wireshark Basics", role: "Getting started", color: "#5eb8e0", lessons: ["What Is Wireshark and Why Use It?", "Installing Wireshark and Choosing an Interface", "Your First Packet Capture", "The Wireshark Window: Packet List, Details and Bytes", "Saving, Opening and Sharing Capture Files"] },
       { title: "Filtering and Reading Traffic", role: "Network Support", color: "#1679a7", lessons: ["Capture Filters vs Display Filters", "Display Filters for IP, Ports and Protocols", "Following TCP and UDP Streams", "Colouring Rules and Columns", "Reading DNS, DHCP and ARP Traffic", "Reading HTTP and TLS Traffic"] },
       { title: "Troubleshooting with Wireshark", role: "Network and SOC Analyst", color: "#0e4f73", cert: ["WCA", "Wireshark Certified Analyst", "Wireshark Foundation"],
-        lessons: ["The TCP Handshake and Connection Problems", "Retransmissions, Resets and Slow Networks", "Expert Information and Statistics", "Finding Suspicious Traffic and Exporting Objects", "Decrypting TLS and Working with Large Captures", "A Packet Analysis Workflow"] }
+        lessons: [["wireshark.2.w1", "Where to Capture: Network Taps, SPAN Ports and Wi-Fi Monitor Mode"], ["wireshark.2.1", "The TCP Handshake and Connection Problems"], ["wireshark.2.2", "Retransmissions, Resets and Slow Networks"], ["wireshark.2.3", "Expert Information and Statistics"], ["wireshark.2.4", "Finding Suspicious Traffic and Exporting Objects"], ["wireshark.2.5", "Decrypting TLS and Working with Large Captures"], ["wireshark.2.6", "A Packet Analysis Workflow"]] }
     ]},
   { id: "virtualbox", name: "Oracle VirtualBox", group: "virtual", color: "#2f61b4", tags: ["Virtual Machines", "Free", "Home Lab"],
     desc: "Free software that runs other operating systems as virtual machines on your own computer. The easiest way to build a home lab.",
@@ -782,7 +782,7 @@ var LEVEL53 = (function () {
 })();
 
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */
-var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [3, 4] };
+var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [3, 4], wireshark: [2] };
 function toolBadgeSrc(toolId, i) { var l = TOOL_BADGES[toolId]; return l && l.indexOf(i) >= 0 ? "assets/cert-badges/" + toolId + "-" + i + ".png?v=5" : null; }
 
 /* ---- specialization paths that have lessons (so lesson pages can open them) ---- */
