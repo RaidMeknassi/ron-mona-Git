@@ -688,6 +688,27 @@ const VIDEOS = {
   "lang.powershell.3.3": "gCPLSWxtD4o", // PowerShell: Active Directory Automation with PowerShell
   "lang.powershell.3.4": "ZOoSDHriEaE", // PowerShell: PowerShell Scheduled Tasks: Automate Scripts
   "lang.powershell.3.5": "nvzU1GF13e4", // PowerShell: PowerShell Script Security and Execution Policy
+  "sysinternals.0.1": "NWBjj_FntRw", // Sysinternals: What Is Sysinternals?
+  "sysinternals.0.2": "lwsvjps-lJ0", // Sysinternals: Downloading and Running the Tools
+  "sysinternals.0.3": "s5psFvZR874", // Sysinternals: Process Explorer: A Better Task Manager
+  "sysinternals.0.4": "kdqMlM22Woc", // Sysinternals: Finding What Is Slowing Your PC
+  "sysinternals.0.5": "oJwL1pu-jzo", // Sysinternals: Autoruns: What Starts with Windows
+  "sysinternals.0.6": "jT6BBLy7yVs", // Sysinternals: TCPView: Who Is Connected to the Network
+  "sysinternals.0.7": "xmPMGYUtjOc", // Sysinternals: BgInfo and ZoomIt: Handy Everyday Tools
+  "sysinternals.1.1": "Lflvftb63GU", // Sysinternals: Process Monitor: Watching Files and Registry
+  "sysinternals.1.2": "SHFVpQRpKCY", // Sysinternals: Process Monitor Filters: Finding the Problem
+  "sysinternals.1.3": "XZ29EYePo9I", // Sysinternals: Handle and ListDLLs: Who Is Using That File
+  "sysinternals.1.4": "Pvbk1q7Qsso", // Sysinternals: PsExec and PsTools for Remote Work
+  "sysinternals.1.5": "OhmWn1KOn5Y", // Sysinternals: RAMMap: Understanding Memory Usage
+  "sysinternals.1.6": "f6fBLBPptLs", // Sysinternals: VMMap: Memory Inside One Program
+  "sysinternals.1.7": "vnbo3G2ucO8", // Sysinternals: ProcDump: Capturing Crashes and Hangs
+  "sysinternals.1.8": "Go0sMKvlqmc", // Sysinternals: Disk Tools: Du, DiskView, Contig and SDelete
+  "sysinternals.1.9": "FiDqcdxE3b0", // Sysinternals: Disk2vhd and WinObj: Virtual Disks and Windows Objects
+  "sysinternals.2.1": "d4a_9lpYuNc", // Sysinternals: Sysmon: Better Logs for Security
+  "sysinternals.2.2": "iM0DdvnEkCQ", // Sysinternals: Sigcheck: Checking Files and Digital Signatures
+  "sysinternals.2.3": "PDJWdDrdGlk", // Sysinternals: AccessChk and AccessEnum: Checking Permissions
+  "sysinternals.2.4": "Zq49IoF9DNI", // Sysinternals: Finding Malware with Sysinternals
+  "sysinternals.2.5": "m4ufKUrbOb0", // Sysinternals: A Real Troubleshooting Workflow
   "wireshark.0.1": "lJjsNJ8v58E", // Wireshark
   "wireshark.0.2": "xE8rrDP0gFc", // Wireshark
   "wireshark.0.3": "Xo43cMtIOMo", // Wireshark
