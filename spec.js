@@ -95,7 +95,7 @@
     /* progress of the level / module / language a base card links to (the same ticks as everywhere else) */
     function baseProgress(href, only) {
       var G = function (n) { try { return eval(n); } catch (e) { return undefined; } };
-      var beg = (typeof LEVELS !== "undefined" ? LEVELS : []).concat([G("LEVEL55"), G("LEVEL54"), G("LEVEL52"), G("LEVEL53")].filter(Boolean));
+      var beg = (typeof LEVELS !== "undefined" ? LEVELS : []).concat([G("LEVEL55"), G("LEVEL54"), G("LEVEL52"), G("LEVEL53"), G("LEVEL56")].filter(Boolean));
       var im = typeof INTERMEDIATE_LEVELS !== "undefined" ? INTERMEDIATE_LEVELS : [], adv = typeof ADVANCED_LEVELS !== "undefined" ? ADVANCED_LEVELS : [];
       var live = function (id) { return typeof isLive !== "function" || isLive(id); }, rows = null, soon = false, m;
       if (!href) return null;

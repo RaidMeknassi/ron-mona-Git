@@ -76,7 +76,9 @@ const TOOL_GROUPS = [
   { id: "endpoint", name: "Device Management", emoji: "💻" },
   { id: "automation", name: "Automation Tools", emoji: "⚙️" },
   { id: "analytics", name: "Data & Analytics Tools", emoji: "📊" },
-  { id: "siem", name: "SIEM Tools", emoji: "🛡️" }
+  { id: "siem", name: "SIEM Tools", emoji: "🛡️" },
+  { id: "editors", name: "Code & Text Editors", emoji: "📝" },
+  { id: "everyday", name: "Everyday Security Tools", emoji: "🔑" }
 ];
 
 const TOOLS = [
@@ -222,6 +224,34 @@ const TOOLS = [
     levels: [
       { title: "AnyDesk Basics", role: "1st Line Support", color: "#f5938e", lessons: ["What Is AnyDesk?", "Connecting to a User's Computer", "Permissions and Session Controls"] },
       { title: "AnyDesk for IT Teams", role: "Support Team", color: "#ef443b", lessons: ["Unattended Access and Address Book", "Spotting Remote Support Scams", "Security Settings"] }
+    ]},
+  { id: "quickassist", name: "Quick Assist", group: "collab", color: "#0078d4", tags: ["Windows", "Built-in", "Remote Support"],
+    desc: "The free remote help tool built into Windows 10 and 11. A helper sees or controls a user's screen with a 6-digit code.",
+    note: "Quick Assist has no certification. It is a fast first tool for family, friends and 1st line support.",
+    levels: [
+      { title: "Quick Assist Basics", role: "1st Line Support", color: "#4aa3ea", lessons: ["What Is Quick Assist? Get and Give Help", "Starting a Session with the Security Code", "View or Take Control, Chat and Pointer"] },
+      { title: "Quick Assist for IT Teams", role: "Support Team", color: "#0078d4", lessons: ["When to Use Quick Assist Instead of RDP or TeamViewer", "Quick Assist Security and Scam Warnings", "Quick Assist Problems and Fixes"] }
+    ]},
+  { id: "notepadpp", name: "Notepad++", group: "editors", color: "#5aa13c", tags: ["Windows", "Free", "Text Editor"],
+    desc: "A free, light text editor for Windows. Better than Notepad for logs, config files, scripts and quick edits.",
+    note: "Notepad++ has no certification. It is a small tool every Windows support person should know.",
+    levels: [
+      { title: "Notepad++ Basics", role: "Everyday user", color: "#8fcf72", lessons: ["What Is Notepad++? Install and First Look", "Tabs, Search and Replace", "Syntax Highlighting and Encoding"] },
+      { title: "Notepad++ for IT Work", role: "IT Support", color: "#5aa13c", lessons: ["Reading Big Log Files", "Compare Files and Find Changes", "Useful Plugins and Shortcuts"] }
+    ]},
+  { id: "vscode", name: "Visual Studio Code", group: "editors", color: "#007acc", tags: ["Free", "Code Editor", "Scripting"],
+    desc: "The most popular free code editor. Used for PowerShell, Bash, Python, HTML, JSON and Git.",
+    note: "VS Code has no certification. Learn it once and use it for every language on this site.",
+    levels: [
+      { title: "VS Code Basics", role: "Beginner", color: "#5bb6ea", lessons: ["What Is VS Code? Install and First Look", "Files, Folders and the Command Palette", "Extensions for IT People", "The Built-in Terminal"] },
+      { title: "VS Code for IT and Scripting", role: "IT Support and Admin", color: "#007acc", lessons: ["Writing and Running PowerShell and Bash in VS Code", "Git and GitHub in VS Code", "Debugging a Script", "Settings, Themes and Productivity Tips"] }
+    ]},
+  { id: "bitwarden", name: "Bitwarden", group: "everyday", color: "#175ddc", tags: ["Passwords", "Free", "Security"],
+    desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely.",
+    note: "Bitwarden has no certification. It is the practical answer to the password lessons in Module 5.",
+    levels: [
+      { title: "Bitwarden Basics", role: "Everyday user", color: "#6f9cf0", lessons: ["Why Use a Password Manager?", "Creating Your Vault and Master Password", "Saving and Filling Passwords", "Two-Step Login for Your Vault"] },
+      { title: "Bitwarden for Teams", role: "IT Support and Admin", color: "#175ddc", lessons: ["Organizations and Collections", "Sharing Passwords Safely", "Helping Users Who Lost Access", "Policies and Reports"] }
     ]},
   { id: "packettracer", name: "Cisco Packet Tracer", group: "network", color: "#049fd9", tags: ["Network Simulator", "Free", "CCNA Practice"],
     desc: "Cisco's free network simulator. Build networks with routers, switches and PCs, configure them and test them, all on your laptop.",
@@ -601,7 +631,7 @@ var LEVEL52 = (function () {
     lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M9." + (k + 1); } };
 })();
 /* tools shown under a level (they also stay in the Tools section) */
-var LEVEL_TOOLS = { "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
+var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"],
   "spec-analyst": ["sentinel", "splunk"], "spec-pentester": ["burp"] };
 function levelToolsBox(levelId) {
@@ -766,7 +796,7 @@ const NETPLUS_COURSE = {
   ["servicenow", "jira"].forEach(function (id) { level0(id).forEach(function (r) { LEVEL55.lessons.push(r); }); });
   if (rst) LEVEL54.lessons.push(rst);
   /* communication and remote-support tools: each tool's first lesson, with a short title (Level 5.2) */
-  [["slack", "Slack"], ["zoom", "Zoom Meetings"], ["rdp", "Microsoft Remote Desktop (RDP)"], ["teamviewer", "TeamViewer"], ["anydesk", "AnyDesk"]].forEach(function (x) {
+  [["slack", "Slack"], ["zoom", "Zoom Meetings"], ["rdp", "Microsoft Remote Desktop (RDP)"], ["quickassist", "Quick Assist"], ["teamviewer", "TeamViewer"], ["anydesk", "AnyDesk"]].forEach(function (x) {
     var r = level0(x[0])[0]; LEVEL54.lessons.push([r[0], x[1], 0, 1]);
   });
   LEVEL54.lbl = function (k) { return "B.M8." + (k + 1); };
@@ -781,6 +811,17 @@ var LEVEL53 = (function () {
   return { id: "l53", name: "Module 10", title: "Google Workspace for Everyday Support", desc: "1st Line Support: help users with Gmail, Drive, Meet and their Google account.", color: g.color,
     lessons: g.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M10." + (k + 1); } };
 })();
+
+/* ---- Module 11: Soft Skills for IT (beginner) ---- */
+var LEVEL56 = { id: "l56", name: "Module 11", title: "Soft Skills for IT", desc: "Talk to users, write clearly and work well in a team. The skills that get you hired and promoted.", color: "#ec4899", lessons: [
+  ["ss.1", "Talking to Users: Plain Words, No Jargon", 0],
+  ["ss.2", "Active Listening and Asking the Right Questions", 0],
+  ["ss.3", "Staying Calm with Frustrated Users", 0],
+  ["ss.4", "Writing Clear Emails and Ticket Notes", 0],
+  ["ss.5", "Time Management and Priorities", 0],
+  ["ss.6", "Teamwork, Asking for Help and Escalating", 0],
+  ["ss.7", "Professional Habits: Reliability, Ownership and Learning", 0]
+], lbl: function (k) { return "B.M11." + (k + 1); } };
 
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */
 var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [3, 4], wireshark: [2] };

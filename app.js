@@ -22,7 +22,7 @@
 
   // ----- level chips (jump links) -----
   var chips = document.getElementById("chips");
-  if (chips) LEVELS.concat([LEVEL55, LEVEL54, LEVEL52, LEVEL53, INTERMEDIATE, LEVEL6]).forEach(function (lv) {
+  if (chips) LEVELS.concat([LEVEL55, LEVEL54, LEVEL52, LEVEL53, LEVEL56, INTERMEDIATE, LEVEL6]).forEach(function (lv) {
     var a = document.createElement("a");
     a.href = "#" + lv.id;
     a.style.setProperty("--c", lv.color);
@@ -38,6 +38,7 @@
   var l54El = document.createElement("div"); l54El.className = "final l54";
   var l52El = document.createElement("div"); l52El.className = "final l52";
   var l53El = document.createElement("div"); l53El.className = "final l53";
+  var l56El = document.createElement("div"); l56El.className = "final l56";
   // ITIL Foundation: clickable node, hover shows its course levels and lessons
   var certEl = document.createElement("div"); certEl.className = "final cert-rec-node";
   var certLv = document.createElement("div"); certLv.className = "lv cert-lv"; certLv.style.setProperty("--c", ITIL_COURSE.color);
@@ -85,7 +86,7 @@
   var finalEl = document.createElement("div");  finalEl.className = "final";
   midEl.style.display = "none"; finalEl.style.display = "none";   // Intermediate / Advanced have their own pages now: not part of the beginner tree
   var trackEl = document.createElement("div");  trackEl.className = "final track";
-  if (levelsEl) { levelsEl.appendChild(trunk); levelsEl.appendChild(branches); levelsEl.appendChild(l5El); levelsEl.appendChild(certEl); levelsEl.appendChild(l55El); levelsEl.appendChild(l54El); levelsEl.appendChild(l52El); levelsEl.appendChild(l53El); levelsEl.appendChild(toolsEl); levelsEl.appendChild(midEl); levelsEl.appendChild(finalEl); levelsEl.appendChild(trackEl); }
+  if (levelsEl) { levelsEl.appendChild(trunk); levelsEl.appendChild(branches); levelsEl.appendChild(l5El); levelsEl.appendChild(certEl); levelsEl.appendChild(l55El); levelsEl.appendChild(l54El); levelsEl.appendChild(l52El); levelsEl.appendChild(l53El); levelsEl.appendChild(l56El); levelsEl.appendChild(toolsEl); levelsEl.appendChild(midEl); levelsEl.appendChild(finalEl); levelsEl.appendChild(trackEl); }
 
   function closeAll(except) {
     entries.forEach(function (en) { if (en.lv !== except) en.lv.classList.remove("open"); });
@@ -119,6 +120,10 @@
     var en = { info: info, lv: lv, card: card, metaEl: lv.querySelector(".lv-meta"),
                barEl: lv.querySelector(".lv-bar i"), barWrap: lv.querySelector(".lv-bar"), items: [] };
     if ((info.id === "l2" || info.id === "l3" || info.id === "l4" || info.id === "l52") && typeof comptiaRecNode === "function") { en.tail = comptiaRecNode(info.id); lv.insertBefore(en.tail, lv.querySelector(".flyout")); if (info.id === "l52") { en.tail.style.position = "relative"; en.tail.style.zIndex = "3"; en.tail.style.background = "#150b1d"; } }   // Tech+ fits after Levels 0-2
+    if ((info.id === "l2" || info.id === "l4") && typeof levelToolsBox === "function") {
+      var rtb = levelToolsBox(info.id);
+      if (rtb) { var rtt = document.createElement("div"); rtt.className = "lang-sugg-t"; rtt.textContent = "Recommended tools to learn"; rtb.insertBefore(rtt, rtb.firstChild); rtb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); rtb.classList.add("ct-rec"); lv.insertBefore(rtb, lv.querySelector(".flyout")); }
+    }
     entries.push(en);
     return en;
   }
@@ -265,6 +270,28 @@
     });
   });
 
+  // Module 11: Soft Skills for IT (placed after Google Workspace)
+  if (!LEVEL_MODE) [LEVEL56].forEach(function (lv) {
+    var en = makeLevel(lv, l56El, false);
+    var tb56 = levelToolsBox("l56"); if (tb56) l56El.appendChild(tb56);
+    var list = en.lv.querySelector(".fl-list");
+    if (false) { var fl = document.createElement("span"); fl.className = "job-tag"; fl.textContent = "\uD83D\uDD12 " + lv.jobReady; en.card.appendChild(fl); }
+    lv.lessons.forEach(function (row, rk) {
+      var lesson = { n: row[0], title: row[1], lab: !!row[2], level: lv };
+      total++;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fl-item";
+      b.innerHTML = '<span class="ico"></span><span class="fl-num"></span><span class="fl-title"></span>' + (hasLab(lesson.n) ? '<span class="fl-lock" title="Has a lab">🧪</span>' : "");
+      b.querySelector(".fl-num").textContent = lv.lbl(rk);
+      var ic = b.querySelector(".ico"); ic.style.setProperty("--c", lv.color);
+      b.querySelector(".fl-title").textContent = lesson.title;
+      b.addEventListener("click", function (e) { e.stopPropagation(); location.href = "lesson.html?n=" + encodeURIComponent(lesson.n) + "&from=" + encodeURIComponent(lv.id); });
+      list.appendChild(b);
+      if (typeof isUnready === "function" && isUnready(lesson.n)) b = soonItem(b);
+      en.items.push({ el: b, lesson: lesson });
+    });
+  });
+
   // Level 6 splits into one separate card per specialization. Cybersecurity continues down into Levels 7 and 8.
   if (false) (function () {
     function spec(p, i, flip) {
@@ -345,18 +372,19 @@
     var l55Rect   = entries[8].card.getBoundingClientRect();
     var l52Rect   = entries[9] ? entries[9].card.getBoundingClientRect() : null, l52Box = l52El.getBoundingClientRect();
     var l53Rect   = entries[10] ? entries[10].card.getBoundingClientRect() : null, l53Box = l53El.getBoundingClientRect();
+    var l56E = entries.filter(function (e) { return e.info.id === "l56"; })[0], l56Rect = l56E ? l56E.card.getBoundingClientRect() : null, l56Box = l56El.getBoundingClientRect();
     var l54Rect   = entries[11] ? entries[11].card.getBoundingClientRect() : null, l54Box = l54El.getBoundingClientRect();
     if (stacked) {
       link(2, 3, 3); link(3, 4, 4); link(4, 5, 5);
       linkDashed(l5Rect, certRect, "#4ade80");
       linkDashed(certRect, l55Rect, "#f59e0b");
-      if (l52Rect) { if (l54Rect) { linkDashed(l55Rect, l54Rect, "#8b5cf6"); linkDashed(l54Box, l52Rect, "#d83b01"); } else linkDashed(l55Rect, l52Rect, "#d83b01"); if (l53Rect) { linkDashed(l52Box, l53Rect, "#4285f4"); linkDashed(l53Box, toolsRect, "#38bdf8"); } else linkDashed(l52Box, toolsRect, "#38bdf8"); } else linkDashed(l55Rect, toolsRect, "#38bdf8");
+      if (l52Rect) { if (l54Rect) { linkDashed(l55Rect, l54Rect, "#8b5cf6"); linkDashed(l54Box, l52Rect, "#d83b01"); } else linkDashed(l55Rect, l52Rect, "#d83b01"); if (l53Rect) { linkDashed(l52Box, l53Rect, "#4285f4"); if (l56Rect) { linkDashed(l53Box, l56Rect, "#ec4899"); linkDashed(l56Box, toolsRect, "#38bdf8"); } else linkDashed(l53Box, toolsRect, "#38bdf8"); } else linkDashed(l52Box, toolsRect, "#38bdf8"); } else linkDashed(l55Rect, toolsRect, "#38bdf8");
     } else {
       link(2, 3, 3); link(2, 4, 4);
       link(3, 5, 3); link(4, 5, 4);
       linkDashed(l5Rect, certRect, "#4ade80");
       linkDashed(certRect, l55Rect, "#f59e0b");
-      if (l52Rect) { if (l54Rect) { linkDashed(l55Rect, l54Rect, "#8b5cf6"); linkDashed(l54Box, l52Rect, "#d83b01"); } else linkDashed(l55Rect, l52Rect, "#d83b01"); if (l53Rect) { linkDashed(l52Box, l53Rect, "#4285f4"); linkDashed(l53Box, toolsRect, "#38bdf8"); } else linkDashed(l52Box, toolsRect, "#38bdf8"); } else linkDashed(l55Rect, toolsRect, "#38bdf8");
+      if (l52Rect) { if (l54Rect) { linkDashed(l55Rect, l54Rect, "#8b5cf6"); linkDashed(l54Box, l52Rect, "#d83b01"); } else linkDashed(l55Rect, l52Rect, "#d83b01"); if (l53Rect) { linkDashed(l52Box, l53Rect, "#4285f4"); if (l56Rect) { linkDashed(l53Box, l56Rect, "#ec4899"); linkDashed(l56Box, toolsRect, "#38bdf8"); } else linkDashed(l53Box, toolsRect, "#38bdf8"); } else linkDashed(l52Box, toolsRect, "#38bdf8"); } else linkDashed(l55Rect, toolsRect, "#38bdf8");
     }
     svg.innerHTML = out;
   }

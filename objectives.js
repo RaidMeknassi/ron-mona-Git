@@ -55,6 +55,11 @@ const LEVEL_OBJECTIVES = {
   "Support users with Outlook, Teams, OneDrive and SharePoint",
   "Fix the most common Microsoft 365 problems"
  ],
+ "l56": [
+  "Explain technical problems in plain words and listen to users",
+  "Stay calm with frustrated users and write clear tickets and emails",
+  "Manage your time, work in a team and escalate at the right moment"
+ ],
  "l53": [
   "Support users with Gmail, Drive, Meet and Docs",
   "Help with account and password problems",

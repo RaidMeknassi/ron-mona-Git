@@ -9,7 +9,7 @@
   try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
   var flat = [];
-  var allLevels = LEVELS.concat([LEVEL55]).concat((typeof LEVEL54 !== "undefined") ? [LEVEL54] : []).concat((typeof LEVEL52 !== "undefined") ? [LEVEL52] : []).concat((typeof LEVEL53 !== "undefined") ? [LEVEL53] : []).concat((typeof INTERMEDIATE_LEVELS !== "undefined") ? INTERMEDIATE_LEVELS : []).concat((typeof ADVANCED_LEVELS !== "undefined") ? ADVANCED_LEVELS : []).concat((typeof COURSE_LEVELS !== "undefined") ? COURSE_LEVELS : []);
+  var allLevels = LEVELS.concat([LEVEL55]).concat((typeof LEVEL54 !== "undefined") ? [LEVEL54] : []).concat((typeof LEVEL52 !== "undefined") ? [LEVEL52] : []).concat((typeof LEVEL53 !== "undefined") ? [LEVEL53] : []).concat((typeof LEVEL56 !== "undefined") ? [LEVEL56] : []).concat((typeof INTERMEDIATE_LEVELS !== "undefined") ? INTERMEDIATE_LEVELS : []).concat((typeof ADVANCED_LEVELS !== "undefined") ? ADVANCED_LEVELS : []).concat((typeof COURSE_LEVELS !== "undefined") ? COURSE_LEVELS : []);
   allLevels.forEach(function (lv) { lv.lessons.forEach(function (r) { flat.push({ n: r[0], title: r[1], lab: !!r[2], level: lv }); }); });
   var qs = new URLSearchParams(location.search), main = $("lp"), tab = "lesson";
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -108,7 +108,7 @@
 
   var head = el("div", "lp-head");
   head.innerHTML = '<span class="ico"></span><div class="lp-title"><p class="lp-track"></p><h1></h1></div><button type="button" class="lp-done"></button>';
-  head.querySelector(".ico").innerHTML = (level.id === "l55" || level.id === "l54" || /^(adv-)?im\d+$/.test(level.id)) ? '<img src="assets/lesson-icons/' + item.n + '.png" alt="" width="64" height="64" style="border-radius:14px">' : level.group ? '<img src="assets/lesson-icons/' + item.n + '.png" alt="" width="64" height="64" style="border-radius:14px" onerror="var s=document.createElement(\'span\');s.className=\'cl-ico\';s.style.setProperty(\'--c\',\'' + level.color + '\');s.textContent=\'' + lblOf(item) + '\';this.replaceWith(s)">' : iconSVG(item.n, level.color);
+  head.querySelector(".ico").innerHTML = (level.id === "l55" || level.id === "l54" || level.id === "l56" || /^(adv-)?im\d+$/.test(level.id)) ? '<img src="assets/lesson-icons/' + item.n + '.png" alt="" width="64" height="64" style="border-radius:14px">' : level.group ? '<img src="assets/lesson-icons/' + item.n + '.png" alt="" width="64" height="64" style="border-radius:14px" onerror="var s=document.createElement(\'span\');s.className=\'cl-ico\';s.style.setProperty(\'--c\',\'' + level.color + '\');s.textContent=\'' + lblOf(item) + '\';this.replaceWith(s)">' : iconSVG(item.n, level.color);
   head.querySelector(".lp-track").textContent = level.name + " · Lesson " + lblOf(item) + " · 10 min";
   head.querySelector("h1").textContent = item.title;
   var db = head.querySelector(".lp-done");
