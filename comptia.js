@@ -29,7 +29,7 @@
     if (c[3]) { var f = document.createElement("em"); f.textContent = "📍 " + c[3]; detail.querySelector(".cr-dinfo").appendChild(f); }
     /* certs with a full course on the site: domains and lessons appear right below the card */
     var course = document.getElementById("cr-course");
-    if (course) { var cc = id === "network" ? [NETPLUS_COURSE, "network", "88 videos + exam practice"] : (id === "a" && typeof APLUS_COURSE !== "undefined") ? [APLUS_COURSE, "a", "137 lessons, both exams"] : null;
+    if (course) { var cc = id === "network" ? [NETPLUS_COURSE, "network", "88 videos + exam practice"] : (id === "a" && typeof APLUS_COURSE !== "undefined") ? [APLUS_COURSE, "a", "141 lessons, both exams"] : null;
       if (cc && typeof renderNetplusCourse === "function") { course.hidden = false; renderNetplusCourse(course, cc[0], cc[1]); var go = document.createElement("a"); go.className = "btn np-go"; go.href = "#cr-course"; go.textContent = "▼ Full course below: " + cc[2]; go.onclick = function (e) { e.preventDefault(); course.scrollIntoView({ behavior: "smooth", block: "start" }); }; detail.querySelector(".cr-dinfo").appendChild(go); }
       else { course.hidden = true; course.innerHTML = ""; window.__progressRefresh = null; } }
     try { if (scroll) history.replaceState(null, "", "comptia.html#" + id); } catch (e) {}

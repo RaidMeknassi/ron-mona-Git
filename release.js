@@ -56,7 +56,7 @@ function markSoon(a) { a.removeAttribute("href"); a.classList.add("is-soon"); a.
 function soonNote(text) { var d = document.createElement("div"); d.className = "soon-box soon-note"; d.innerHTML = '<span class="soon-ico">🚧</span><h2>Lessons coming soon</h2><p></p>'; d.querySelector("p").textContent = text || "The lessons for this part are being recorded. They will appear here as soon as they are ready."; return d; }
 
 /* certifications: only the ones with lessons on this site can be opened (ITIL Foundation for now) */
-function certLinkReady(href) { return /^(course\.html\?c=itil(#|$)|comptia\.html#network$)/.test(href || ""); }   // certifications with a full course on the site
+function certLinkReady(href) { return /^(course\.html\?c=itil(#|$)|comptia\.html#(network|a)$)/.test(href || ""); }   // certifications with a full course on the site
 function lockCertLinks(node) {
   if (!node) return node;
   var list = [].slice.call(node.querySelectorAll ? node.querySelectorAll("a") : []); if (node.tagName === "A") list.unshift(node);
