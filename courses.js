@@ -782,6 +782,199 @@ const NETPLUS_COURSE = {
   });
 })();
 
+/* ---- CompTIA A+ (220-1201 and 220-1202): lessons without a video id stay "coming soon" ---- */
+const APLUS_COURSE = {
+  id: "aplus", name: "CompTIA A+ (220-1201 and 220-1202)", color: "#e8253f",
+  desc: "The complete A+ course: both exams, Core 1 and Core 2, in short videos grouped by the official exam domains, with a practice quiz and a full mock exam for each core.",
+  note: "Two exams: Core 1 (220-1201) and Core 2 (220-1202). Each has up to 90 questions in 90 minutes, passing score 675 (on a 100–900 scale). The percentage on each domain is its weight in that exam.",
+  parts: ["", "Core 1 · 220-1201", "Core 2 · 220-1202"],
+  domains: [
+    { core: 1, code: "1.0", title: "Mobile Devices", weight: "13%", color: "#38bdf8", desc: "Smartphone and tablet hardware, ports and accessories, cellular and wireless setup, device management and syncing.",
+      lessons: [
+        ["ap.1.1", "Smartphone and Tablet Components", "tOsPiratAF0"],
+        ["ap.1.2", "Mobile Batteries, Power, Memory and Storage", "_iKksUPcLLo"],
+        ["ap.1.3", "Mobile Displays, Digitizers, Cameras and Microphones", "TGDpNm8Ez-M"],
+        ["ap.1.4", "Wireless Cards, Antennas, Biometrics and NFC", "cTnxklibJtE"],
+        ["ap.1.5", "Mobile Hardware Replacement and Repair", "BxBtJyln-4U"],
+        ["ap.1.6", "Mobile Ports: USB-C, Micro USB and Lightning", "4nDmRibeFfU"],
+        ["ap.1.7", "Bluetooth Pairing, NFC, Hotspots and Tethering", "wc4H3FfDtow"],
+        ["ap.1.8", "Docking Stations, Port Replicators and Accessories", "VsKdcOqT8Fo"],
+        ["ap.1.9", "Cellular Networks: 3G, 4G, 5G, SIM and eSIM", "a9Od9H_0byA"],
+        ["ap.1.10", "Configuring Wi-Fi, Bluetooth and Location Services", "llMueV80poA"],
+        ["ap.1.11", "MDM, MAM, BYOD and Corporate-Owned Devices", "5P_HzI1zxPE"],
+        ["ap.1.12", "Mobile Sync: Email, Contacts, Calendar and Cloud Apps", "AT3x4wXJbXM"]
+      ]},
+    { core: 1, code: "2.0", title: "Networking", weight: "23%", color: "#a78bfa", desc: "Ports and protocols, Wi-Fi standards, server roles, DNS and DHCP, network devices, internet and network types, IP addressing, SOHO setup and tools.",
+      lessons: [
+        ["ap.2.1", "Ports, TCP vs UDP and the Handshake", "cHNhfpfp7aQ"],
+        ["ap.2.2", "Common Ports, Part 1", "qIotfbcwLbw"],
+        ["ap.2.3", "Common Ports, Part 2: POP3, IMAP, NetBIOS, LDAP, SMB and RDP", "5ABOTtPNktk"],
+        ["ap.2.4", "Wi-Fi Standards and the 2.4, 5 and 6 GHz Bands", "nw8PrpV5cgg"],
+        ["ap.2.5", "Wireless Channels, Interference and Regulations", "aqEM3gezJYQ"],
+        ["ap.2.6", "Bluetooth, NFC and RFID", "3-bmhB89vsw"],
+        ["ap.2.7", "Server Roles: DNS, DHCP, File, Print and Mail", "qWXf2ZdLuII"],
+        ["ap.2.8", "Web, Database, AAA, Syslog and NTP Servers", "zrHwfBcRynU"],
+        ["ap.2.9", "Proxies, Load Balancers, Spam Gateways, UTM, SCADA and IoT", "KHcu6VR-qzI"],
+        ["ap.2.10", "DNS Records and Email Protection", "iVIw-2erqVA"],
+        ["ap.2.11", "DHCP Scopes, Leases and Reservations", "vzJKibjzzb8"],
+        ["ap.2.12", "VLANs and VPNs", "rNJLjNf6u_8"],
+        ["ap.2.13", "Routers, Switches and Access Points", "r-oKB80xHfU"],
+        ["ap.2.14", "Firewalls, Patch Panels and Power over Ethernet", "MAW5n5EvJwM"],
+        ["ap.2.15", "Cable and DSL Modems, Fiber ONTs, NICs and SDN", "FUn2BPzlkn4"],
+        ["ap.2.16", "Internet Connection Types", "x3vqPf0K4SI"],
+        ["ap.2.17", "Network Types", "iBil2Prgl5E"],
+        ["ap.2.18", "IPv4, IPv6, Public and Private Addresses", "XTpvsABWcuU"],
+        ["ap.2.19", "Static vs DHCP, APIPA, Subnet Mask and Default Gateway", "IvTHataDMk0"],
+        ["ap.2.20", "Lab: Configuring a SOHO Router, Wi-Fi and a Guest Network", "FwOrbeYUrjc"],
+        ["ap.2.21", "Networking Tools", "TNHSzlWBq0c"]
+      ]},
+    { core: 1, code: "3.0", title: "Hardware", weight: "25%", color: "#f59e0b", desc: "Cables, motherboards, RAM, CPUs, BIOS and UEFI, storage and RAID, power, cooling, a full PC build, displays and printers.",
+      lessons: [
+        ["ap.3.1", "Cables and Connectors", "5rFqujlT1MM"],
+        ["ap.3.2", "Video Cables: HDMI, DisplayPort, USB-C, DVI and VGA", "QnaR2KO6010"],
+        ["ap.3.3", "Inside a Computer and Motherboard Form Factors", "uZXc90qr2yo"],
+        ["ap.3.4", "Motherboard Connectors, Headers and PCIe Cards", "bOANy8hspgE"],
+        ["ap.3.5", "RAM Technologies and Installing RAM", "V6o5i7rqZGc"],
+        ["ap.3.6", "CPU Architecture: x64, ARM, Cores and Threads", "0iIepO3vrTc"],
+        ["ap.3.7", "CPU Sockets, Compatibility and Installing a CPU", "AwAC_1hmYDc"],
+        ["ap.3.8", "BIOS, UEFI, CMOS Battery, Secure Boot and TPM", "rEPz7_R9PwA"],
+        ["ap.3.9", "Hard Drives: Technology, Speeds and Form Factors", "t8gxYG7oLxA"],
+        ["ap.3.10", "SATA, M.2 and NVMe SSDs", "nGfhYcbgJsE"],
+        ["ap.3.11", "RAID 0, 1, 5, 6 and 10", "WgOtx4hrW_Y"],
+        ["ap.3.12", "Flash Drives, Memory Cards and Optical Drives", "t4HHLGT5wII"],
+        ["ap.3.13", "Power Supplies", "adrgT1Q8hfc"],
+        ["ap.3.14", "Cooling", "-Ug84jRF7UE"],
+        ["ap.3.15", "PC Build, Part One", "NznZC4UOLnA"],
+        ["ap.3.16", "PC Build, Part Two", "-3tPYy2cZL8"],
+        ["ap.3.17", "First Boot, POST and Firmware Updates", "_f7wZBKX8Vs"],
+        ["ap.3.18", "Display Technology", "zRduxckVqCs"],
+        ["ap.3.19", "Laser Printers and the Imaging Process", "am0omxaiwK0"],
+        ["ap.3.20", "Inkjet, Thermal, Impact and 3D Printers", "YFGfOGFPnQY"],
+        ["ap.3.21", "Printer Consumables and Maintenance", "wkssfi_Y-Os"],
+        ["ap.3.22", "Installing, Sharing and Securing Printers", "os7S7HkXnrc"]
+      ]},
+    { core: 1, code: "4.0", title: "Virtualization and Cloud Computing", weight: "11%", color: "#22c55e", desc: "Hypervisors, virtual machines, containers, cloud models and cloud characteristics.",
+      lessons: [
+        ["ap.4.1", "Virtualization, Hypervisors, Resources and Snapshots", "4RRV3U7oI-U"],
+        ["ap.4.2", "Virtual Networks, Sandboxes, Legacy Apps and Containers", "lDHBpyyLn10"],
+        ["ap.4.3", "Cloud Models and IaaS, PaaS, SaaS", "EyEoKmOf9P0"],
+        ["ap.4.4", "Elasticity, Metered Use, High Availability and Shared Responsibility", "KUWCFSRq_1I"]
+      ]},
+    { core: 1, code: "5.0", title: "Hardware and Network Troubleshooting", weight: "28%", color: "#ef4444", desc: "The troubleshooting methodology, then boot, power, drive, display, printer, mobile and network problems, with five hands-on labs.",
+      lessons: [
+        ["ap.5.1", "The CompTIA Troubleshooting Methodology", "-qIoPzcsuP8"],
+        ["ap.5.2", "POST Errors, Beep Codes and No-Boot Problems", "EaTSwOR8MGM"],
+        ["ap.5.3", "CPU, Overheating, RAM and Motherboard Problems", "WFcW0kTpy9w"],
+        ["ap.5.4", "Power Supply Problems", "7ZO1j6GWh4Q"],
+        ["ap.5.5", "HDD, SSD and RAID Failures", "hiQ69wDv-J0"],
+        ["ap.5.6", "Display, GPU and Projector Problems", "2V2FFHoYr_Q"],
+        ["ap.5.7", "Printer Problems, Part 1: Print Quality", "7VPyZSu-kEg"],
+        ["ap.5.8", "Printer Problems, Part 2: Jams, Connectivity and the Print Queue", "_Q3Ey-1-vTM"],
+        ["ap.5.9", "Mobile Device Problems", "2oBhyWQrlDg"],
+        ["ap.5.10", "Wired Network Problems: IP, APIPA, DNS and DHCP", "TO7r8W9ninI"],
+        ["ap.5.11", "Wireless, Slow Network, VPN, Router and Switch Problems", "js7LwT6Hxws"],
+        ["ap.5.12", "Troubleshooting Lab: The PC That Will Not Boot", "-E1dB1f9DSI"],
+        ["ap.5.13", "Troubleshooting Lab: No Display", "wW8mfqCUcpU"],
+        ["ap.5.14", "Troubleshooting Lab: The Slow PC", "l_zlVo_vLpc"],
+        ["ap.5.15", "Troubleshooting Lab: Network Down", "KliUK3_wJuY"],
+        ["ap.5.16", "Troubleshooting Lab: Printer Down", "Imdnio3wFgc"]
+      ]},
+    { core: 1, code: "Exam", title: "Core 1 Exam Assessment", weight: "", color: "#e8253f", desc: "Test yourself: a 20-question practice quiz, then a full mock exam with the real number of questions (90) and the real time (90 minutes).", exam: true,
+      lessons: [
+        ["ap.e1.1", "Practice Quiz: 20 Exam-Style Questions", null, "20 questions · about 20 min"],
+        ["ap.e1.2", "Full Mock Exam: 90 Questions in 90 Minutes", null, "90 questions · 90 min"]
+      ]},
+    { core: 2, code: "1.0", title: "Operating Systems", weight: "28%", color: "#38bdf8", desc: "Windows, macOS and Linux: installing, upgrading, tools, command line, settings, networking and applications.",
+      lessons: [
+        ["ap.6.1", "Operating Systems: Windows, Linux, macOS, ChromeOS, iOS, iPadOS and Android", "HlVwy8wA1C0"],
+        ["ap.6.2", "File Systems and Operating System Life Cycles", "fODRoB77eWA"],
+        ["ap.6.3", "Boot Methods and Installation Types", "Q-kEFyYyf1w"],
+        ["ap.6.4", "GPT and MBR, Drivers, and Installing Windows 11 Step by Step", "aV44wi9vBLo"],
+        ["ap.6.5", "Feature Updates, Upgrade Paths and Multiboot", "0fLJxQporA4"],
+        ["ap.6.6", "Windows Editions, TPM and UEFI", "PoT967qHuic"],
+        ["ap.6.7", "Domain and Workgroup, BitLocker, Group Policy and Remote Desktop by Edition", "V8yJaVK3V2o"],
+        ["ap.6.8", "Task Manager", "306KJQKtDT0"],
+        ["ap.6.9", "MMC Snap-ins: Device Manager, Disk Management and More", "KX7aHzld_Io"],
+        ["ap.6.10", "Event Viewer, Task Scheduler and Performance Monitor", "KeTTBwqEJUM"],
+        ["ap.6.11", "Six Windows Utilities", "E3KL_xa4FLg"],
+        ["ap.6.12", "Command Prompt: Navigation and File Management", "CpCkNwhreMk"],
+        ["ap.6.13", "Windows Network Commands", "jDa9hxRNab4"],
+        ["ap.6.14", "Disk and System Commands", "r1CI_AuxF2A"],
+        ["ap.6.15", "Control Panel Utilities", "JXYOAwR3gBA"],
+        ["ap.6.16", "The Windows Settings App", "7znBPtUzcCU"],
+        ["ap.6.17", "Shares, Mapped Drives and Domain Join", "XkJ2wmvPCHg"],
+        ["ap.6.18", "Windows Client Network Settings", "alM1J5i1BQE"],
+        ["ap.6.19", "macOS Apps, Finder, Dock, Mission Control, Spotlight and Continuity", "NrGAK6h8FUA"],
+        ["ap.6.20", "macOS Apple ID, iCloud, Time Machine, FileVault, Keychain, Disk Utility and Terminal", "gXFVhI1dYXE"],
+        ["ap.6.21", "Linux Desktop, File System and File Commands", "Kew2dAb4HeI"],
+        ["ap.6.22", "Linux Permissions, Root, sudo and Packages", "JIo4JoGJ0zY"],
+        ["ap.6.23", "Linux Processes, Disks and Network Commands", "Oaxn80zp21o"],
+        ["ap.6.24", "Linux Config Files, systemd, the Kernel and the Bootloader", "TsHJif8hC_U"],
+        ["ap.6.25", "Installing Applications", "cKuVaiqneL8"],
+        ["ap.6.26", "Cloud Productivity Tools", "BEquFVCX-h0"]
+      ]},
+    { core: 2, code: "2.0", title: "Security", weight: "28%", color: "#a78bfa", desc: "Threats, social engineering, malware, authentication, permissions, encryption, hardening and data destruction.",
+      lessons: [
+        ["ap.7.1", "Security Basics: the CIA Triad, Threats, Vulnerabilities and Exploits"],
+        ["ap.7.2", "Physical Security: Bollards, Badges, Cameras and Locks"],
+        ["ap.7.3", "Social Engineering: Phishing, Vishing, Smishing, Whaling and Tailgating"],
+        ["ap.7.4", "Attacks and Vulnerabilities: DoS, Evil Twin, Zero-Day, On-Path, SQL Injection and XSS"],
+        ["ap.7.5", "Malware Types: from Viruses to Fileless Malware and Stalkerware"],
+        ["ap.7.6", "Anti-Malware Tools: Antivirus, EDR, MDR, XDR and Recovery Mode"],
+        ["ap.7.7", "Authentication: Passwords, PIN, Windows Hello, Biometrics, SSO and MFA"],
+        ["ap.7.8", "Users, Groups, UAC and NTFS versus Share Permissions"],
+        ["ap.7.9", "Active Directory for Technicians"],
+        ["ap.7.10", "Microsoft Defender Antivirus, Windows Firewall, BitLocker and EFS"],
+        ["ap.7.11", "Wireless Security: WPA2, WPA3, AES, TKIP, RADIUS, TACACS+ and Kerberos"],
+        ["ap.7.12", "Securing a SOHO Router and Network"],
+        ["ap.7.13", "Workstation Hardening: Passwords, BIOS Passwords, Lockouts and AutoRun"],
+        ["ap.7.14", "Securing Mobile Devices: Encryption, Screen Locks, Remote Wipe and Locator Apps"],
+        ["ap.7.15", "Encryption, Hashing and Certificates"],
+        ["ap.7.16", "Data Destruction: Shredding, Degaussing, Wiping and Certificates"],
+        ["ap.7.17", "Browser Security: Trusted Downloads, Extensions, Password Managers and Pop-Ups"]
+      ]},
+    { core: 2, code: "3.0", title: "Software Troubleshooting", weight: "23%", color: "#ef4444", desc: "Malware removal, Windows and mobile problems, security symptoms and the fixes that solve them.",
+      lessons: [
+        ["ap.8.1", "The Malware Removal Procedure, Step by Step"],
+        ["ap.8.2", "Windows Problems: Blue Screens, Boot Failures and Frequent Shutdowns"],
+        ["ap.8.3", "Windows Problems: Slow Systems, Services, App Crashes, Low Memory and Time Drift"],
+        ["ap.8.4", "Windows Fixes: SFC, System Restore, Roll Back, Repair, Reimage and Rebuild a Profile"],
+        ["ap.8.5", "Mobile OS and App Problems"],
+        ["ap.8.6", "Mobile Security Problems: Sideloading, Root, Jailbreak and Fake Warnings"],
+        ["ap.8.7", "PC Security Problems: Pop-Ups, Redirects, Certificate Warnings and Altered Files"],
+        ["ap.8.8", "Network Sharing, VPN, Linux and macOS Problems"]
+      ]},
+    { core: 2, code: "4.0", title: "Operational Procedures", weight: "21%", color: "#22c55e", desc: "Tickets and documentation, assets, change management, backups, safety, environment, privacy, communication, scripting, remote access and AI.",
+      lessons: [
+        ["ap.9.1", "Ticketing Systems and Documentation: SOPs, Knowledge Base, Onboarding and SLA"],
+        ["ap.9.2", "Asset Management: CMDB, Procurement, Warranty and Licensing"],
+        ["ap.9.3", "Change Management"],
+        ["ap.9.4", "Backups: Full, Incremental, Differential, GFS and the 3-2-1 Rule"],
+        ["ap.9.5", "Safety: ESD, Grounding, Electrical Safety, Lifting, PPE and Fire"],
+        ["ap.9.6", "Environment: SDS, Temperature, Humidity, UPS and Surge Protection"],
+        ["ap.9.7", "Incident Response, Chain of Custody, Licensing, PII, PCI, GDPR and PHI"],
+        ["ap.9.8", "Communication and Professionalism"],
+        ["ap.9.9", "Scripting Basics: Batch, PowerShell, VBScript, Shell, JavaScript and Python"],
+        ["ap.9.10", "Remote Access: RDP, VPN, VNC, SSH, RMM and Other Remote Tools"],
+        ["ap.9.11", "AI Basics: Appropriate Use, Bias, Hallucinations, Private and Public AI"]
+      ]},
+    { core: 2, code: "Exam", title: "Core 2 Exam Assessment", weight: "", color: "#e8253f", desc: "Test yourself: a 20-question practice quiz, then a full mock exam with the real number of questions (90) and the real time (90 minutes).", exam: true,
+      lessons: [
+        ["ap.e2.1", "Practice Quiz: 20 Exam-Style Questions", null, "20 questions · about 20 min"],
+        ["ap.e2.2", "Full Mock Exam: 90 Questions in 90 Minutes", null, "90 questions · 90 min"]
+      ]}
+  ]
+};
+(function () {
+  var di = { 1: 0, 2: 0 };
+  APLUS_COURSE.domains.forEach(function (d, i) {
+    if (!d.exam) { di[d.core]++; d.n = di[d.core]; }
+    d.lessons.forEach(function (r, j) { if (r[2]) VIDEOS[r[0]] = r[2]; LBL[r[0]] = d.exam ? "E" + r[0].slice(4, 5) + "." + (j + 1) : d.core + "." + d.n + "." + (j + 1); });
+    COURSE_LEVELS.push({ id: "aplus-" + (i + 1), name: d.exam ? "A+ Core " + d.core : "A+ Core " + d.core + " · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
+      href: "comptia.html?d=" + (i + 1) + "#a", group: "aplus", crumbs: [["Certifications", "certs.html"], ["CompTIA A+", "comptia.html#a"]] });
+  });
+})();
+
 /* ---- tool lessons shown as lessons inside the beginner levels (they also stay in the Tools section) ----
    Level 5:   Job-Search Platforms  (LinkedIn, Glassdoor, Indeed)
    Level 5.1: Ticketing Systems     (ServiceNow, Jira Service Management: their beginner lessons)
