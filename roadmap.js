@@ -163,7 +163,7 @@ const INTERMEDIATE_LEVELS = [
       ["im7.1","Understanding Databases"],["im7.2","Relational vs Non-Relational Databases"],
       ["im7.3","Tables, Rows and Columns"],
       ["im7.6","Primary Keys and Foreign Keys"],
-      ["im7.7","Database Relationships"],["im7.4","SQL Fundamentals"],["im7.8","Database Backup and Recovery"],
+      ["im7.7","Database Relationships"],["im7.4","SQL Fundamentals"],["im7.9","SQL Queries and Filtering"],["im7.8","Database Backup and Recovery"],
       ["im7.lab","Lab: Create Your First Database and Run SQL Queries"]
     ]},
   { id: "im12", name: "Module 8", title: "Artificial Intelligence Fundamentals", color: "#e879f9",
@@ -577,6 +577,7 @@ const VIDEOS = {
   "im7.7": "sTXNhhfqRGc", // Database Relationships
   "im7.4": "wm9qmYsMjxA", // SQL Fundamentals
   "im7.8": "MEqBCsecnQg", // Database Backup & Recovery
+  "im7.9": "K2manP2bMZ4", // SQL Queries and Filtering
   "im1.2": "67BngL6bF1U", // Understanding Processes (Deep Operating System)
   "im1.3": "4CbXYvWZFXg", // Understanding Threads (Deep Operating System)
   "im1.4": "0RwGa7Iryqg", // Memory Management (Deep Operating System)
