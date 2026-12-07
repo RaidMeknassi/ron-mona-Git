@@ -115,7 +115,7 @@
     }
     /* Required → Recommended → Fundamentals: three labelled rows of links (with progress), nothing copied or locked */
     var PQ = typeof SPEC_PREREQ !== "undefined" && SPEC_PREREQ[i === 0 ? "sp0" : tid];
-    var COMPACT = PQ && i === 0;   // compact "before you start" bar: tried on Cybersecurity first
+    var COMPACT = !!PQ;   // "before you start" as three interlocking arrows, on every specialization
     if (COMPACT) {
       var bar = el("div", "sp-prebar"); bar.style.setProperty("--pc", P.color);
       [["req", "Required first", "Learn these before you start."], ["rec", "Recommended", "Helpful, not required."], ["fund", "Fundamentals", "Where this field really starts."]].forEach(function (g, gi) {
@@ -132,9 +132,11 @@
           var a = el(soon ? "span" : "a", "sp-orb" + (soon ? " is-soon" : "") + (done ? " is-done" : "")); if (!soon) a.href = bc[1];
           a.title = bc[2] + (soon ? " \u00B7 coming soon" : pr && pr.n ? " \u00B7 " + pr.c + " / " + pr.n + " done" : "");
           var ring = el("span", "sp-orb-ring"); ring.style.setProperty("--p", pct + "%");
+          function ini() { return el("span", "sp-orb-ini", bc[0].split(/\s+/).filter(function (w) { return /^[A-Z0-9]/.test(w); }).slice(0, 2).map(function (w) { return w.charAt(0); }).join("")); }
           var m = /level\.html\?l=(?:adv-)?([^&#]+)/.exec(bc[1]), lm = /language\.html\?l=([^&#]+)/.exec(bc[1]);
           if (lm && typeof langById === "function" && langById(lm[1])) ring.innerHTML = langIcon(langById(lm[1]), 46);
-          else if (m) { var im = document.createElement("img"); im.alt = ""; im.src = "assets/" + (/^im/.test(m[1]) ? "int-icons" : "beg-icons") + "/" + m[1] + ".png"; im.onerror = function () { im.remove(); }; ring.appendChild(im); }
+          else if (m) { var im = document.createElement("img"); im.alt = ""; im.src = "assets/" + (/^im/.test(m[1]) ? "int-icons" : "beg-icons") + "/" + m[1] + ".png"; im.onerror = function () { im.remove(); ring.insertBefore(ini(), ring.firstChild); }; ring.appendChild(im); }
+          else ring.appendChild(ini());
           if (done) ring.appendChild(el("em", "", "\u2713"));
           a.appendChild(ring); a.appendChild(el("b", "", bc[0])); a.appendChild(el("small", "", soon ? "soon" : done ? "done" : pr && pr.n ? pr.c + " / " + pr.n : ""));
           list.appendChild(a);

@@ -1585,3 +1585,4 @@ a.sp-orb:hover .sp-orb-ring { transform: translateY(-2px) scale(1.06); box-shado
 .obj-box .obj-why { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.12); font-size: 14px; line-height: 1.5; }
 .obj-box .obj-why + .obj-why { border-top: 0; padding-top: 0; margin-top: 4px; }
 .obj-box .obj-why b { color: #fff; }
+.sp-orb-ring > .sp-orb-ini { display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff; background: color-mix(in srgb, var(--pbc, #22d3ee) 35%, #121829); }
