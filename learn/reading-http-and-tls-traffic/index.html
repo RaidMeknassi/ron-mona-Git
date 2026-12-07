@@ -29,6 +29,10 @@
 <p>HTTP is sent in plain text, so you can read the request (GET, POST and the URL) and the response with its status code, such as 200 OK or 404 Not Found. HTTPS wraps HTTP in TLS, so the content is encrypted. Even then you can still see the TCP handshake, the IP addresses, the TLS Client Hello with the server name (SNI), the TLS version and the packet sizes and timing. Filter with http and tls.</p>
 <h2>Key points</h2>
 <ul class="list"><li>HTTP is readable: methods, URLs, status codes</li><li>TLS encrypts the content</li><li>Still visible: IPs, SNI, TLS version, sizes</li><li>Filters: http, tls</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. Why is HTTP easy to read in Wireshark?</summary><ol class="opts" type="A"><li>It is compressed</li><li>It is always short</li><li>It is not encrypted</li><li>It uses UDP</li></ol><p class="ans"><b>Answer:</b> It is not encrypted</p><p>Plain HTTP shows methods, URLs and status codes.</p></details>
+<details><summary>2. What stays visible in TLS traffic?</summary><ol class="opts" type="A"><li>The page content</li><li>IP addresses and the server name (SNI)</li><li>Passwords</li><li>Cookies</li></ol><p class="ans"><b>Answer:</b> IP addresses and the server name (SNI)</p><p>Metadata is visible, content is not.</p></details>
+<details><summary>3. Which filter shows encrypted web handshakes?</summary><ol class="opts" type="A"><li>tls</li><li>http</li><li>arp</li><li>dhcp</li></ol><p class="ans"><b>Answer:</b> tls</p><p>tls shows TLS records.</p></details>
 <p style="margin-top:28px">← <a href="/learn/reading-dns-dhcp-and-arp-traffic/">Reading DNS, DHCP and ARP Traffic</a></p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

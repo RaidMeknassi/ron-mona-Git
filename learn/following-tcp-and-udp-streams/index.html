@@ -29,6 +29,10 @@
 <p>A stream is one conversation between two endpoints, split across many packets. Reading packet by packet is hard, so right-click a packet and choose Follow &gt; TCP Stream (or UDP Stream) to see the whole conversation as text, with client and server in different colours. Wireshark applies a filter such as tcp.stream eq 0, and you can move between streams with the stream number. Encrypted traffic only shows unreadable data. Use Find to search inside a stream.</p>
 <h2>Key points</h2>
 <ul class="list"><li>A stream = one conversation</li><li>Follow &gt; TCP Stream / UDP Stream</li><li>tcp.stream eq N moves between streams</li><li>Encrypted data stays unreadable</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What is a stream?</summary><ol class="opts" type="A"><li>One packet</li><li>One file</li><li>One interface</li><li>One conversation between two endpoints</li></ol><p class="ans"><b>Answer:</b> One conversation between two endpoints</p><p>A stream groups a conversation.</p></details>
+<details><summary>2. How do you rebuild a conversation?</summary><ol class="opts" type="A"><li>File &gt; Print</li><li>View &gt; Zoom</li><li>Follow &gt; TCP Stream</li><li>Edit &gt; Copy</li></ol><p class="ans"><b>Answer:</b> Follow &gt; TCP Stream</p><p>Follow shows the whole exchange.</p></details>
+<details><summary>3. What does a followed TLS stream look like?</summary><ol class="opts" type="A"><li>Plain text passwords</li><li>Unreadable encrypted data</li><li>An image</li><li>Empty</li></ol><p class="ans"><b>Answer:</b> Unreadable encrypted data</p><p>Encryption hides the content.</p></details>
 <p style="margin-top:28px">← <a href="/learn/display-filters-for-ip-ports-and-protocols/">Display Filters for IP, Ports and Protocols</a> &nbsp;·&nbsp; <a href="/learn/colouring-rules-and-columns/">Colouring Rules and Columns</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

@@ -29,6 +29,10 @@
 <p>TCP starts a connection with a three-way handshake: SYN, SYN-ACK, ACK. The time between SYN and SYN-ACK gives a first measure of the round trip. A connection ends with FIN or RST. Three common problems look different: a closed port answers the SYN with an immediate RST, a blocked port (firewall) gets no reply and the SYN is repeated, and a reset later means one side dropped the connection. Useful filters: tcp.flags.syn == 1 and tcp.flags.reset == 1.</p>
 <h2>Key points</h2>
 <ul class="list"><li>SYN, SYN-ACK, ACK</li><li>Closed port = immediate RST</li><li>Blocked port = no answer, SYN repeats</li><li>tcp.flags.syn / tcp.flags.reset</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What is the TCP handshake order?</summary><ol class="opts" type="A"><li>SYN, SYN-ACK, ACK</li><li>ACK, SYN, FIN</li><li>SYN, FIN, ACK</li><li>RST, SYN, ACK</li></ol><p class="ans"><b>Answer:</b> SYN, SYN-ACK, ACK</p><p>Three steps open a connection.</p></details>
+<details><summary>2. An immediate RST after a SYN means?</summary><ol class="opts" type="A"><li>The port is filtered by a firewall</li><li>The link is slow</li><li>DNS failed</li><li>The port is closed</li></ol><p class="ans"><b>Answer:</b> The port is closed</p><p>A closed port answers with reset.</p></details>
+<details><summary>3. Repeated SYNs with no answer suggest?</summary><ol class="opts" type="A"><li>The port is open</li><li>TLS failed</li><li>The port is blocked or the host is down</li><li>The file is corrupt</li></ol><p class="ans"><b>Answer:</b> The port is blocked or the host is down</p><p>No reply means something drops it.</p></details>
 <p style="margin-top:28px">← <a href="/learn/where-to-capture-network-taps-span-ports-and-wi-fi-monitor-mode/">Where to Capture: Network Taps, SPAN Ports and Wi-Fi Monitor Mode</a> &nbsp;·&nbsp; <a href="/learn/retransmissions-resets-and-slow-networks/">Retransmissions, Resets and Slow Networks</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

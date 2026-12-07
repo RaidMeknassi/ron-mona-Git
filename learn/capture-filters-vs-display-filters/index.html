@@ -29,6 +29,10 @@
 <p>Filters stop you drowning in packets. A capture filter is set before the capture starts and decides what is recorded at all; it uses BPF syntax, such as port 53 or host 10.0.0.5. A display filter is typed in the filter bar after capturing and only hides packets from view, so nothing is lost; it uses Wireshark's own syntax, such as dns or ip.addr == 10.0.0.5. The two languages are different. The filter bar turns green when valid, red when invalid and yellow as a warning.</p>
 <h2>Key points</h2>
 <ul class="list"><li>Capture filter: before capture, BPF syntax</li><li>Display filter: after capture, Wireshark syntax</li><li>Display filters only hide packets</li><li>Green = valid, red = invalid, yellow = warning</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. When is a capture filter applied?</summary><ol class="opts" type="A"><li>After the capture</li><li>Before packets are saved</li><li>Only when printing</li><li>When exporting</li></ol><p class="ans"><b>Answer:</b> Before packets are saved</p><p>It limits what is captured.</p></details>
+<details><summary>2. What does a display filter do?</summary><ol class="opts" type="A"><li>Hides packets from view without deleting them</li><li>Deletes packets</li><li>Stops the capture</li><li>Encrypts the file</li></ol><p class="ans"><b>Answer:</b> Hides packets from view without deleting them</p><p>The packets stay in the file.</p></details>
+<details><summary>3. What does a red filter bar mean?</summary><ol class="opts" type="A"><li>The filter is valid</li><li>The capture stopped</li><li>The file is saved</li><li>The filter is invalid</li></ol><p class="ans"><b>Answer:</b> The filter is invalid</p><p>Green is valid, red is invalid.</p></details>
 <p style="margin-top:28px"><a href="/learn/display-filters-for-ip-ports-and-protocols/">Display Filters for IP, Ports and Protocols</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

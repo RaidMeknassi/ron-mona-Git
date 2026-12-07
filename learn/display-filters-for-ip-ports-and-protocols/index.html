@@ -29,6 +29,10 @@
 <p>A display filter is a field, an operator and a value. Filter by protocol (http, dns), by address (ip.addr == 192.168.1.10, or ip.src and ip.dst for one direction) and by port (tcp.port == 443, udp.port == 53). Combine with &amp;&amp; (and), || (or) and ! (not), and compare with ==, !=, &gt;, &lt;, contains. Right-click a field and choose Apply as Filter to build one without typing, and save your favourites with the + button.</p>
 <h2>Key points</h2>
 <ul class="list"><li>field operator value</li><li>ip.addr, ip.src, ip.dst, tcp.port, udp.port</li><li>Combine with &amp;&amp; || !</li><li>Apply as Filter and saved filters</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. Which filter shows traffic to or from 10.0.0.5?</summary><ol class="opts" type="A"><li>tcp.port == 10.0.0.5</li><li>dns == 10.0.0.5</li><li>ip.addr == 10.0.0.5</li><li>host.ip 10.0.0.5</li></ol><p class="ans"><b>Answer:</b> ip.addr == 10.0.0.5</p><p>ip.addr matches source or destination.</p></details>
+<details><summary>2. Which operator means AND?</summary><ol class="opts" type="A"><li>|| (two pipes)</li><li>&amp;&amp;</li><li>!</li><li>==</li></ol><p class="ans"><b>Answer:</b> &amp;&amp;</p><p>&amp;&amp; combines two conditions.</p></details>
+<details><summary>3. Which filter shows HTTPS port traffic?</summary><ol class="opts" type="A"><li>tcp.port == 443</li><li>udp.port == 53</li><li>ip.src == 443</li><li>tcp.flags == 443</li></ol><p class="ans"><b>Answer:</b> tcp.port == 443</p><p>HTTPS normally uses TCP 443.</p></details>
 <p style="margin-top:28px">← <a href="/learn/capture-filters-vs-display-filters/">Capture Filters vs Display Filters</a> &nbsp;·&nbsp; <a href="/learn/following-tcp-and-udp-streams/">Following TCP and UDP Streams</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

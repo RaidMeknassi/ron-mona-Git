@@ -29,6 +29,10 @@
 <p>To read encrypted web traffic from your own browser, set the SSLKEYLOGFILE environment variable so the browser writes its session keys to a file, then point Wireshark to it in Preferences &gt; Protocols &gt; TLS. The traffic then appears decrypted. Large captures are slow, so use a capture filter, ring buffers, split files with editcap, and open them with a display filter and the statistics first.</p>
 <h2>Key points</h2>
 <ul class="list"><li>SSLKEYLOGFILE and the TLS key log setting</li><li>Only for your own traffic</li><li>Capture filters and ring buffers</li><li>Split big files and start with statistics</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What does SSLKEYLOGFILE provide?</summary><ol class="opts" type="A"><li>Session keys so Wireshark can decrypt your own TLS</li><li>A faster network</li><li>A new certificate</li><li>A password list</li></ol><p class="ans"><b>Answer:</b> Session keys so Wireshark can decrypt your own TLS</p><p>The browser writes keys to the file.</p></details>
+<details><summary>2. Whose traffic may you decrypt this way?</summary><ol class="opts" type="A"><li>Anyone's</li><li>Your neighbour's</li><li>The whole company's without approval</li><li>Only your own</li></ol><p class="ans"><b>Answer:</b> Only your own</p><p>You need the keys and the right.</p></details>
+<details><summary>3. How do you handle a huge capture?</summary><ol class="opts" type="A"><li>Open it on a phone</li><li>Print it</li><li>Split it and start with statistics</li><li>Delete half at random</li></ol><p class="ans"><b>Answer:</b> Split it and start with statistics</p><p>Statistics give the big picture first.</p></details>
 <p style="margin-top:28px">← <a href="/learn/finding-suspicious-traffic-and-exporting-objects/">Finding Suspicious Traffic and Exporting Objects</a> &nbsp;·&nbsp; <a href="/learn/a-packet-analysis-workflow/">A Packet Analysis Workflow</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

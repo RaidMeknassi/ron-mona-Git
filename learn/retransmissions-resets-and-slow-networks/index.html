@@ -29,6 +29,10 @@
 <p>When a packet is lost, TCP sends it again, and Wireshark marks it as a TCP Retransmission (usually in black). A few are normal; many mean loss on the path, and the position of the capture helps locate where. TCP Zero Window means the receiver's buffer is full, so the problem is the receiving device, not the network. Timing columns show where delay builds up. Resets that happen in the middle of a transfer can break applications.</p>
 <h2>Key points</h2>
 <ul class="list"><li>Retransmissions = packet loss</li><li>Zero Window = receiver is full</li><li>Time columns show delay</li><li>Mid-transfer resets hurt applications</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What do retransmissions usually indicate?</summary><ol class="opts" type="A"><li>Fast network</li><li>Packet loss</li><li>Encryption</li><li>A closed port</li></ol><p class="ans"><b>Answer:</b> Packet loss</p><p>Lost packets are sent again.</p></details>
+<details><summary>2. What does Zero Window mean?</summary><ol class="opts" type="A"><li>The receiver cannot take more data</li><li>The link is down</li><li>DNS failed</li><li>The file is empty</li></ol><p class="ans"><b>Answer:</b> The receiver cannot take more data</p><p>Its buffer is full.</p></details>
+<details><summary>3. Which helps you spot delay?</summary><ol class="opts" type="A"><li>Colour of the toolbar</li><li>File name</li><li>Font size</li><li>Time columns such as delta time</li></ol><p class="ans"><b>Answer:</b> Time columns such as delta time</p><p>Gaps between packets show delay.</p></details>
 <p style="margin-top:28px">← <a href="/learn/the-tcp-handshake-and-connection-problems/">The TCP Handshake and Connection Problems</a> &nbsp;·&nbsp; <a href="/learn/expert-information-and-statistics/">Expert Information and Statistics</a> →</p>
 </main>
 <footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>

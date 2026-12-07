@@ -71,7 +71,7 @@
       var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); g.appendChild(path);
       var m = pt((RO + RI) / 2, mid), label = SHORT[p.name] || p.name, words = label.split(" "), lines = [], cur = "";
       words.forEach(function (w) { if ((cur + " " + w).trim().length > 13 && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }); lines.push(cur);
-      var ic = document.createElementNS(NS, "g"); ic.setAttribute("class", "sp-ico"); ic.setAttribute("transform", "translate(" + (m[0] - 21) + " " + (m[1] - 38 - lines.length * 11) + ") scale(1.75)"); ic.innerHTML = ICON[i] || ICON[0]; g.appendChild(ic);
+      var ic = document.createElementNS(NS, "g"); ic.setAttribute("class", "sp-ico"); ic.setAttribute("transform", "translate(" + (m[0] - 21) + " " + (m[1] - 38 - lines.length * 11) + ") scale(1.75)"); ic.innerHTML = PATHS[i].name === "Artificial Intelligence" ? '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' : (ICON[i] || ICON[0]); g.appendChild(ic);
       var tx = document.createElementNS(NS, "text"); tx.setAttribute("x", m[0]); tx.setAttribute("text-anchor", "middle");
       lines.forEach(function (ln, k) { var ts = document.createElementNS(NS, "tspan"); ts.setAttribute("x", m[0]); ts.setAttribute("y", m[1] + 28 - lines.length * 11 + k * 24); ts.textContent = ln; tx.appendChild(ts); });
       g.appendChild(tx);
