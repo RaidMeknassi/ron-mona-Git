@@ -136,6 +136,7 @@ const LANG_SUGGEST = {   // each language is recommended once, under the module 
 function langById(id) { return LANGS.filter(function (l) { return l.id === id; })[0]; }
 function langDone() { var d = {}; try { d = JSON.parse(localStorage.getItem("itroadmap-v2-done") || "{}"); } catch (e) {} return d; }
 /* how far a learner is: 0 = starting Beginner ... 3 = all three levels done */
+function langLevelsDone(L) { var d = langDone(); return L.lv.map(function (rows) { return rows.length > 0 && rows.every(function (r) { return d[r[0]]; }); }); }
 function langProgress(L) { var d = langDone(), p = 0; for (var i = 0; i < 3; i++) { if (L.lv[i].every(function (r) { return d[r[0]]; })) p = i + 1; else break; } return p; }
 /* small square icon with the language's short name */
 function langIcon(L, size) {
@@ -154,6 +155,7 @@ function langGauge(pos, opts) {
     var d = "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " A" + R + " " + R + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + " L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + " A" + r + " " + r + " 0 0 0 " + p3[0].toFixed(1) + " " + p3[1].toFixed(1) + " Z";
     var on = opts.sel === i, dim = opts.sel != null && opts.sel !== i;
     out.push('<path class="g-seg' + (on ? " on" : "") + '" data-i="' + i + '" d="' + d + '" fill="' + lv.color + '"' + (dim ? ' opacity="0.62"' : "") + '><title>' + lv.name + '</title></path>');
+    if (opts.done) { var mc = pt(180 - i * 60 - 30, (R + r) / 2); out.push('<text x="' + mc[0].toFixed(1) + '" y="' + (mc[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-num">' + (opts.done[i] ? "✓" : "L" + (i + 1)) + '</text>'); }   // ✓ on every completed level, like the tool gauges
     if (opts.labels) { var m = pt(180 - i * 60 - 30, R + 16); out.push('<text x="' + m[0].toFixed(1) + '" y="' + (m[1] + 4).toFixed(1) + '" text-anchor="middle" class="g-lbl">' + lv.name.toUpperCase() + '</text>'); }
   });
   var ang = pos >= 3 ? 8 : 180 - pos * 60 - 30, tip = pt(ang, R - 12), b1 = pt(ang + 90, 6), b2 = pt(ang - 90, 6);

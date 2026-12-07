@@ -32,7 +32,7 @@
     sel = i; var lvl = LANG_LEVELS[i], rows = L.lv[i], c = 0;
     rows.forEach(function (r) { if (done[r[0]]) c++; });
     var prev = pick.last; pick.last = i;
-    gWrap.innerHTML = langGauge(i, { sel: i, labels: true, cls: "big" });   // the needle points at the level you clicked
+    gWrap.innerHTML = langGauge(i, { sel: i, labels: true, cls: "big", done: langLevelsDone(L) });   // the needle points at the level you clicked
     var nd = gWrap.querySelector(".g-needle");
     if (nd && prev != null && prev !== i) {   // swing from the previous level to the new one
       nd.style.transformOrigin = "100px 100px"; nd.style.transformBox = "view-box"; nd.style.transform = "rotate(" + ((prev - i) * 60) + "deg)";
