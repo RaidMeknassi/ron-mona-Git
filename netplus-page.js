@@ -68,7 +68,7 @@ function renderNetplusCourse(main, course, hash) {
     head.querySelector(".tp-cert").textContent = d.lessons.length + " lessons · " + c + " / " + d.lessons.length + " done";
     panel.appendChild(head);
     var goals = typeof LEVEL_OBJECTIVES !== "undefined" && LEVEL_OBJECTIVES[C.id + "-" + i];
-    if (goals) { var ob = el("div", "obj-box"); ob.appendChild(el("h3", "", "🎯 Objective")); ob.appendChild(el("p", "", "By the end of this domain you will be able to:")); var ul = el("ul"); goals.forEach(function (g) { ul.appendChild(el("li", "", g)); }); ob.appendChild(ul); var lw = typeof LEVEL_WHY !== "undefined" && LEVEL_WHY[C.id + "-" + i]; if (lw) whyRows(ob, lw[0], lw[1]); panel.appendChild(ob); }
+    if (goals) { var ob = el("div", "obj-box"); ob.appendChild(el("h3", "", "🎯 Objective")); ob.appendChild(el("p", "", "By the end of this domain you will be able to:")); var ul = el("ul"); goals.forEach(function (g) { ul.appendChild(el("li", "", g)); }); ob.appendChild(ul); var lw = typeof LEVEL_WHY !== "undefined" && LEVEL_WHY[C.id + "-" + i]; if (lw) whyRows(ob, null, lw[1]); panel.appendChild(ob); }
     var list = el("div", "lvlist"); d.lessons.forEach(function (r) { list.appendChild(lessonCard(r)); }); panel.appendChild(list);
     var nav = el("nav", "lv-nav");
     function nb(j, txt) { var a = el("a", "lv-nl", txt); a.href = "comptia.html?d=" + j + "#" + H; a.style.setProperty("--c", C.domains[j - 1].color); a.addEventListener("click", function (e) { e.preventDefault(); pick(j, true); panel.scrollIntoView({ behavior: "smooth" }); }); return a; }
