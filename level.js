@@ -26,6 +26,7 @@
     var ob = el("div", "obj-box"); ob.appendChild(el("h3", "", "🎯 Objective"));
     ob.appendChild(el("p", "", "By the end of this level you will be able to:"));
     var ul = el("ul"); goals.forEach(function (g) { ul.appendChild(el("li", "", g)); }); ob.appendChild(ul);
+    var lw = typeof LEVEL_WHY !== "undefined" && LEVEL_WHY[lv.id]; if (lw) whyRows(ob, lw[0], lw[1]);
     list.parentNode.insertBefore(ob, list);
   })();
 

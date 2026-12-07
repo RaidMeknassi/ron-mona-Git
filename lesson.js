@@ -128,6 +128,7 @@
   var goal = (typeof LESSON_OBJECTIVES !== "undefined" && LESSON_OBJECTIVES[item.n]) || ("Explain the key ideas of \u201C" + item.title + "\u201D.");
   var ob = el("div", "obj-box obj-lesson"); ob.appendChild(el("h3", "", "🎯 Objective"));
   ob.appendChild(el("p", "", "By the end of this lesson you will be able to: " + goal.charAt(0).toLowerCase() + goal.slice(1)));
+  if (typeof LESSON_WHY !== "undefined" && LESSON_WHY[item.n]) whyRows(ob, null, LESSON_WHY[item.n]);
   main.appendChild(ob);
   var PF = (typeof PRACTICE_FILES !== "undefined" && PRACTICE_FILES[item.n]) || null;
   var box = el("div", "lp-stage"), note = el("p", "lp-note"); main.appendChild(box); main.appendChild(note);

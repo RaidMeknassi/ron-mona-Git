@@ -453,3 +453,202 @@ const LESSON_OBJECTIVES = {
 (function () { var O = {"ap.1.1": "Name the main internal components of a smartphone or tablet and explain why most are not upgradeable.", "ap.1.2": "Describe mobile battery types, signs of failure and how storage and memory work in phones.", "ap.1.3": "Compare LCD and OLED, and explain the roles of the digitizer, cameras and microphones.", "ap.1.4": "List the wireless radios and biometric features of a mobile device and what each is used for.", "ap.1.5": "Describe safe steps and tools for repairing a mobile device.", "ap.1.6": "Identify USB-C, Micro-USB and Lightning connectors and their typical uses.", "ap.1.7": "Pair a Bluetooth device and share a phone's connection by hotspot or tethering.", "ap.1.8": "Explain what docking stations and port replicators do and name common mobile accessories.", "ap.1.9": "Compare cellular generations and explain SIM and eSIM.", "ap.1.10": "Configure Wi-Fi, Bluetooth and location permissions on a phone.", "ap.1.11": "Distinguish MDM, MAM, BYOD and corporate-owned device models.", "ap.1.12": "Set up and troubleshoot mobile sync of mail, contacts, calendar and cloud apps.", "ap.2.1": "Compare TCP and UDP and describe the three-way handshake.", "ap.2.2": "Recall the standard port numbers for common services.", "ap.2.3": "Recall more common ports: POP3, IMAP, NetBIOS, LDAP, SMB and RDP.", "ap.2.4": "Match Wi-Fi standards to bands and describe the trade-offs.", "ap.2.5": "Choose wireless channels and recognise interference sources.", "ap.2.6": "Compare Bluetooth, NFC and RFID by range and use.", "ap.2.7": "Describe the DNS, DHCP, file, print and mail server roles.", "ap.2.8": "Explain the roles of web, database, AAA, syslog and NTP servers.", "ap.2.9": "Explain proxies, load balancers, spam gateways, UTM, SCADA and IoT.", "ap.2.10": "Recognise DNS record types and the email protections SPF, DKIM and DMARC.", "ap.2.11": "Describe DHCP scopes, leases and reservations.", "ap.2.12": "Explain what VLANs and VPNs do and why.", "ap.2.13": "Distinguish routers, switches and access points.", "ap.2.14": "Explain firewalls, patch panels and PoE.", "ap.2.15": "Identify modems, ONTs, NICs and describe SDN.", "ap.2.16": "Compare the main internet connection types.", "ap.2.17": "Match network types to their scale.", "ap.2.18": "Identify IPv4 and IPv6 formats and tell public from private addresses.", "ap.2.19": "Explain static vs DHCP addressing, APIPA, subnet mask and default gateway.", "ap.2.20": "Configure a SOHO router with secure Wi-Fi and a guest network.", "ap.2.21": "Choose the right tool for each networking cabling task.", "ap.3.1": "Identify common data and power cables and connectors.", "ap.3.2": "Match video connectors to features and use adapters correctly.", "ap.3.3": "Name PC internals and choose a matching motherboard form factor.", "ap.3.4": "Identify motherboard power, data and expansion connectors.", "ap.3.5": "Choose and install RAM correctly.", "ap.3.6": "Describe CPU architectures, cores, threads and virtualization support.", "ap.3.7": "Check CPU compatibility and install a CPU safely.", "ap.3.8": "Explain BIOS/UEFI, CMOS battery, Secure Boot and TPM.", "ap.3.9": "Describe HDD technology, speeds and form factors.", "ap.3.10": "Compare SATA, M.2 and NVMe SSDs.", "ap.3.11": "Choose a RAID level and state its fault tolerance.", "ap.3.12": "Identify removable storage media and their capacities.", "ap.3.13": "Select a PSU and identify its connectors.", "ap.3.14": "Describe PC cooling methods and airflow.", "ap.3.15": "Start a PC build by preparing and populating the motherboard.", "ap.3.16": "Finish a PC build and check connections.", "ap.3.17": "Perform a first boot and a safe firmware update.", "ap.3.18": "Compare display technologies and specs.", "ap.3.19": "Name the seven steps of laser printing.", "ap.3.20": "Compare inkjet, thermal, impact and 3D printers.", "ap.3.21": "List printer consumables and maintenance tasks.", "ap.3.22": "Install, share and secure a printer.", "ap.4.1": "Explain hypervisors, VM resources and snapshots.", "ap.4.2": "Describe virtual network modes, sandboxes and containers.", "ap.4.3": "Distinguish cloud deployment and service models.", "ap.4.4": "Explain the key characteristics of the cloud.", "ap.5.1": "Apply the six-step CompTIA troubleshooting methodology.", "ap.5.2": "Diagnose POST errors, beep codes and no-boot problems.", "ap.5.3": "Troubleshoot CPU, RAM and motherboard problems.", "ap.5.4": "Diagnose power supply problems safely.", "ap.5.5": "Troubleshoot HDD, SSD and RAID failures.", "ap.5.6": "Troubleshoot display, GPU and projector problems.", "ap.5.7": "Fix common print quality problems.", "ap.5.8": "Troubleshoot jams, connectivity and print queue problems.", "ap.5.9": "Troubleshoot common mobile device problems.", "ap.5.10": "Troubleshoot IP, APIPA, DNS and DHCP problems on wired networks.", "ap.5.11": "Troubleshoot wireless, slow network, VPN, router and switch issues.", "ap.5.12": "Apply the troubleshooting method to a PC that will not boot.", "ap.5.13": "Diagnose a PC with no display.", "ap.5.14": "Diagnose and fix a slow PC.", "ap.5.15": "Troubleshoot a network outage step by step.", "ap.5.16": "Troubleshoot a printer that will not print.", "ap.6.1": "Compare the major desktop and mobile operating systems.", "ap.6.2": "Match file systems to operating systems and explain OS life cycles.", "ap.6.3": "Choose a boot method and an installation type.", "ap.6.4": "Install Windows 11 and understand GPT vs MBR.", "ap.6.5": "Plan feature updates, upgrade paths and multiboot setups.", "ap.6.6": "Compare Windows editions and Windows 11 requirements.", "ap.6.7": "Explain domain vs workgroup and which features each edition has.", "ap.6.8": "Use Task Manager to monitor and manage processes.", "ap.6.9": "Use MMC snap-ins for devices, disks, certificates and users.", "ap.6.10": "Use Event Viewer, Task Scheduler and Performance Monitor.", "ap.6.11": "Use the six core Windows utilities.", "ap.6.12": "Navigate folders and manage files in Command Prompt.", "ap.6.13": "Use core Windows network commands.", "ap.6.14": "Use disk and system maintenance commands.", "ap.6.15": "Find the right Control Panel utility for a task.", "ap.6.16": "Navigate the Windows Settings app.", "ap.6.17": "Use shares, mapped drives and domain join.", "ap.6.18": "Configure client network settings in Windows.", "ap.6.19": "Navigate macOS and use Continuity.", "ap.6.20": "Use Apple ID, iCloud, Time Machine, FileVault, Keychain, Disk Utility and Terminal.", "ap.6.21": "Move around the Linux file system and manage files.", "ap.6.22": "Manage Linux permissions, root access and packages.", "ap.6.23": "Use Linux commands for processes, disks and networks.", "ap.6.24": "Understand Linux config files, systemd, kernel and bootloader.", "ap.6.25": "Install applications safely and plan their impact.", "ap.6.26": "Describe cloud productivity services and how they are managed.", "ap.e1.1": "Check your readiness across the Core 1 (220-1201) domains with 20 exam-style questions.", "ap.e1.2": "Sit a full-length, timed A+ Core 1 (220-1201) mock exam and find the domains you still need to review.", "ap.e2.1": "Check your readiness across the Core 2 (220-1202) domains with 20 exam-style questions.", "ap.e2.2": "Sit a full-length, timed A+ Core 2 (220-1202) mock exam and find the domains you still need to review."}; Object.keys(O).forEach(function (k) { LESSON_OBJECTIVES[k] = O[k]; }); })();
 
 (function () { var O = {"im7.9": "Write queries that choose columns, filter with WHERE, AND, OR, IN, LIKE and IS NULL, sort and limit results, and use DISTINCT and aggregates."}; Object.keys(O).forEach(function (k) { LESSON_OBJECTIVES[k] = O[k]; }); })();
+
+/* What each module teaches in one line, and why it matters: LEVEL_WHY[id] = [in short, why you need it].
+   LESSON_WHY[lessonKey] = why you need that lesson. Shown inside the Objective box. */
+var LEVEL_WHY = {
+"l0": [
+"What IT is, which jobs exist in it and how to study it step by step.",
+"You cannot choose a path you do not know. This gives you the map before you start walking, so you do not waste months on the wrong things."
+],
+"l1": [
+"What a computer is, the parts inside it, and how it turns data into results.",
+"Every IT job touches computers. If you know what is inside and how it works, problems stop looking like magic and you can explain them to users."
+],
+"l2": [
+"What an operating system does, and how Windows, Linux and mobile systems differ.",
+"Most support tickets are about the operating system. You need to move around Windows and Linux with confidence before you can fix or manage them."
+],
+"l3": [
+"How devices connect and talk: networks, devices, IP and MAC addresses, and your first network commands.",
+"Almost every problem ends with 'is it the network?'. With these basics you can answer that question yourself in minutes."
+],
+"l4": [
+"The main cyber threats and the daily habits that stop them: strong passwords, MFA and safe behaviour.",
+"IT staff hold the keys to company data. One careless click can cost a company millions, so every employer expects these habits from day one."
+],
+"l5": [
+"How to find and get your first IT job, and what a normal working day looks like.",
+"Skills alone do not get you hired. You need a good profile, the right job sites and realistic expectations of the work."
+],
+"l55": [
+"How a support technician works: the role, a troubleshooting method, remote tools, ITSM and ticketing.",
+"Help desk is the most common first IT job. This is exactly what you will do there every day, so you arrive ready instead of lost."
+],
+"l54": [
+"The tools used to talk to users and fix their computers from far away: Slack, Zoom, RDP, Quick Assist, TeamViewer and AnyDesk.",
+"Most support today is remote. If you cannot connect to a user's screen and communicate clearly, you cannot solve their problem."
+],
+"l52": [
+"What Microsoft 365 includes and how to solve the everyday user problems in Outlook, Teams, OneDrive and accounts.",
+"Most companies run on Microsoft 365. A large share of first-line tickets are about it, so this knowledge is used daily."
+],
+"l53": [
+"How to help users with Gmail, Drive, Meet, Docs and their Google account.",
+"Many companies and schools use Google Workspace instead of Microsoft 365. Knowing both doubles the jobs you can apply for."
+],
+"l56": [
+"How to talk to users, listen, stay calm, write clearly, manage your time and work in a team.",
+"People are rarely fired for weak technical skills; they are fired or passed over for poor communication. These skills get you hired and promoted."
+],
+"im4": [
+"How data really moves: IP addressing and subnetting, ARP, DHCP, DNS, TCP and UDP, NAT and VLANs.",
+"This is the base of networking, cloud and security jobs. Without it you cannot read a packet capture, design a network or understand an attack."
+],
+"im2": [
+"How to manage Windows properly: users, permissions, services, storage, updates, PowerShell and troubleshooting tools.",
+"Most company computers and many servers run Windows. Administrators who can manage them without guessing are always needed."
+],
+"im3": [
+"How to work on the Linux command line: files, permissions, users, packages, services, logs and basic scripts.",
+"Most servers, cloud systems and security tools run Linux. You cannot work in cloud, DevOps or security without it."
+],
+"im5": [
+"How Active Directory organises a company: domains, users, groups, OUs and Group Policy.",
+"Nearly every medium and large company logs in through Active Directory. Managing accounts and access in it is a daily admin task and a main target for attackers."
+],
+"im8": [
+"How the web works: HTTP, browsers, servers, HTML basics, APIs and web security basics.",
+"Almost every application is now a web application. You need this to support, host, test or secure anything that runs in a browser."
+],
+"im10": [
+"How one computer runs many: virtual machines, hypervisors and containers.",
+"Modern IT runs on virtual machines and containers. They also let you build a home lab and practise everything else for free."
+],
+"im7": [
+"How applications store data: tables, keys, relationships, SQL queries and backups.",
+"Every application has a database behind it. Being able to read and query data is useful in support, development, data and security work."
+],
+"im12": [
+"What AI is, how it works in simple terms, and how to use it safely at work.",
+"AI tools are now part of daily IT work. You need to use them well and know their risks, or you fall behind those who do."
+],
+"im11": [
+"What the cloud is, its service models, and the main services of the big providers.",
+"Companies are moving their systems to the cloud. Almost every IT job advert now asks for cloud knowledge."
+],
+"im9": [
+"How security is done in practice: hardening, monitoring, SIEM tools and incident response basics.",
+"This turns security theory into the tasks a SOC analyst or admin actually performs. It is the bridge to a cybersecurity career."
+],
+"adv-im4": [
+"Advanced networking: switching, routing protocols, high availability, security, monitoring and design.",
+"This is the level real network engineers work at. It is what you need to build and fix company networks and pass professional exams."
+],
+"adv-im2": [
+"Advanced Windows: server roles, automation, patching and monitoring at scale.",
+"Managing one server is easy; managing hundreds needs these skills. This is what separates a senior administrator from a junior one."
+],
+"adv-im3": [
+"Advanced Linux: servers, shell scripting, networking services, security and hardening.",
+"Production Linux servers must stay fast, safe and online. These are the skills employers pay for in Linux, cloud and DevOps roles."
+],
+"adv-im5": [
+"Active Directory at scale: design, replication, trusts, security and recovery.",
+"When Active Directory breaks, the whole company stops. Engineers who can design, protect and recover it are highly valued."
+],
+"adv-im8": [
+"Advanced web: architecture, performance, security and modern APIs.",
+"Fast and secure web systems are a business need. You need this depth to run, build or attack and defend real web applications."
+],
+"adv-im10": [
+"Running virtualization and containers in production: clusters, storage, networking and orchestration.",
+"This is how real data centers and cloud platforms run. It is required knowledge for infrastructure, cloud and DevOps engineers."
+],
+"adv-im7": [
+"Advanced databases: design, performance, high availability and security.",
+"Slow or lost data stops a business. These skills keep databases fast, safe and always available."
+],
+"adv-im12": [
+"Advanced AI: how models are built, used in systems, evaluated and kept safe.",
+"Companies are putting AI into their products. People who understand how it really works and where it fails are in strong demand."
+],
+"adv-im11": [
+"Advanced cloud: architecture, networking, identity, automation and cost control.",
+"Designing cloud systems that are secure, reliable and affordable is what cloud engineers and architects are hired to do."
+],
+"adv-im9": [
+"Advanced security: detection, investigation, threat hunting and response.",
+"This is the daily work of experienced SOC analysts and security engineers, and the difference between noticing an attack and stopping it."
+],
+"netplus-1": [
+"The networking theory of the exam: OSI and TCP/IP, devices, ports, cabling, topologies and IP addressing.",
+"It is 23% of the Network+ exam and the base for every other domain. Engineers use these ideas every day."
+],
+"netplus-2": [
+"How to build networks: routing, switching, VLANs, wireless and physical installation.",
+"It is the hands-on part of the job: this is what you actually configure as a network technician."
+],
+"netplus-3": [
+"How to keep a network running: monitoring, documentation, DHCP, DNS, access and disaster recovery.",
+"Networks must stay up after they are built. Operations is where most network staff spend their time."
+],
+"netplus-4": [
+"How to protect a network: threats, attacks, hardening, access control and security devices.",
+"Every network is attacked. Employers expect network staff to secure what they build."
+],
+"netplus-5": [
+"A method and the tools to find and fix cable, wireless, addressing and service problems.",
+"It is the largest skill employers test in interviews: can you find out why the network is not working?"
+],
+"netplus-6": [
+"Your exam readiness, with a practice quiz and a full timed mock exam.",
+"Practising under real conditions shows your weak domains before the real exam, which costs money to retake."
+]
+};
+var LESSON_WHY = {
+"0.1": "So you know how this site is organised and can follow it in the right order without getting lost.",
+"0.2": "So you understand what the field really is before you invest time and money in it.",
+"0.3": "So you can pick a direction that fits you instead of studying everything at random.",
+"0.4": "So you study in a way that sticks and do not give up after a few weeks.",
+"1": "Everything in IT runs on a computer. You must be able to explain it simply to users and in interviews.",
+"2": "So you can name the parts when something breaks and know what to check or replace.",
+"3": "So you can tell a hardware problem from a software problem, which is the first question in any ticket.",
+"4": "So you understand why a computer is slow or freezes instead of guessing.",
+"5": "Sizes, speeds, addresses and permissions are all written this way. Without it they are just strange numbers.",
+"58": "You need binary to understand IP addresses and subnetting later; both are asked in exams and interviews.",
+"6": "So you know what the operating system is responsible for when you troubleshoot a problem.",
+"10": "Windows is on most work computers, so most of your first tickets will be about it.",
+"11": "Linux runs most servers and security tools. Starting early makes cloud and security much easier later.",
+"13": "Users bring phones, tablets and Macs to work, and you will be asked to support them too.",
+"15": "So 'the network is down' becomes something you can understand and investigate.",
+"n3.2": "So you know what people mean by LAN, WAN or Wi-Fi network when they describe a problem or a project.",
+"16": "So you know which box does what, and which one to check when a connection fails.",
+"n3.6": "So you can read a network diagram and understand how one failure affects the rest.",
+"17": "Addresses are how you find and identify any device. You will read them in every network problem.",
+"51": "It gives you a step-by-step way to think about network problems, and everyone in IT speaks in these layers.",
+"n3.10": "These four commands solve a large share of everyday connection problems.",
+"n3.11": "'No internet' is one of the most common tickets. A fixed order of checks finds the cause quickly.",
+"27": "So you understand what you are protecting and why security is part of every IT job.",
+"28": "You cannot stop what you cannot recognise. Knowing the attacks lets you spot them and warn users.",
+"31": "Stolen passwords are the most common way attackers get in. This is the first protection you will set up for users.",
+"52": "These daily habits prevent most incidents and are expected from every IT employee.",
+"54": "So you apply in the right places with the right profile and get interviews sooner.",
+"55": "So you know what to expect at work and can speak about it confidently in an interview.",
+"linkedin.0.1": "Most IT recruiters search LinkedIn first. A good profile brings job offers to you.",
+"glassdoor.0.1": "So you can check salary, reviews and interview questions before you apply or accept an offer.",
+"indeed.0.1": "It is one of the largest job sites. Good searches and filters save hours and find more suitable jobs.",
+"5.5.1": "So you know exactly what the job asks of you before your first day.",
+"5.5.2": "A method stops you from guessing and lets you solve problems you have never seen before.",
+"5.5.3": "Most users are not next to you. Remote tools let you see and fix their problem directly.",
+"5.5.4": "Good notes, honesty and follow-up are what make users and managers trust you.",
+"57": "Companies run support with these processes. Knowing the words lets you fit into a team quickly.",
+"ss.1": "Users do not speak IT. If they do not understand you, the problem is not solved for them.",
+"ss.2": "The user's first description is often incomplete. Good questions get you to the real problem faster.",
+"ss.3": "Angry users are part of support. Staying calm keeps the call short and protects your reputation.",
+"ss.4": "Your tickets and emails are read by colleagues and managers. Clear writing saves everyone time and shows your quality.",
+"ss.5": "You will have more tickets than time. Choosing the right order keeps the important things from being late.",
+"ss.6": "Nobody knows everything. Asking and escalating at the right moment solves problems faster than struggling alone.",
+"ss.7": "Small daily habits are what turn a beginner into the person the team relies on."
+};
+function whyRows(ob, short, why) { function row(ic, t, x) { var p = document.createElement("p"); p.className = "obj-why"; var b = document.createElement("b"); b.textContent = ic + " " + t + " "; p.appendChild(b); p.appendChild(document.createTextNode(x)); ob.appendChild(p); } if (short) row("\uD83D\uDCD8", "In short:", short); if (why) row("\uD83D\uDCA1", "Why you need it:", why); }
