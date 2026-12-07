@@ -139,7 +139,8 @@
       var CIMG = { "Security Analyst": "analyst", "Penetration Tester": "pentester", "Security Engineer": "engineer", "AI Security": "ai" };
       var gh = el("div", "sp-ghead"), ws = g.name.split(" "), lt = el("div", "sp-gl");
       lt.appendChild(el("span", "", ws.slice(0, -1).join(" "))); lt.appendChild(el("b", "", ws[ws.length - 1]));
-      if (CIMG[g.name]) { gh.classList.add("sp-gimg"); var gi2 = document.createElement("img"); gi2.src = "assets/career-icons/" + CIMG[g.name] + ".png?v=2"; gi2.alt = ""; gi2.title = g.blurb; gh.appendChild(gi2); gh.appendChild(lt); gh.title = g.blurb; }
+      var CSVG = typeof CAREER_SVG !== "undefined" && CAREER_SVG.indexOf(g.name) > -1;   // logos drawn by tools/make-career-icons.py
+      if (CIMG[g.name] || CSVG) { gh.classList.add("sp-gimg"); var gi2 = document.createElement("img"); gi2.src = CIMG[g.name] ? "assets/career-icons/" + CIMG[g.name] + ".png?v=2" : "assets/career-icons/" + g.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".svg?v=1"; gi2.alt = ""; gi2.title = g.blurb; gh.appendChild(gi2); gh.appendChild(lt); gh.title = g.blurb; }
       else if (g.icon) { gh.classList.add("sp-gimg", "sp-gsvg"); var ic = el("div", "sp-gico"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.icon + '</svg>'; gh.appendChild(ic); gh.appendChild(lt); gh.title = g.blurb; }
       else { gh.appendChild(el("h3", "", g.name)); gh.appendChild(el("p", "", g.blurb)); }
       col.appendChild(gh);
