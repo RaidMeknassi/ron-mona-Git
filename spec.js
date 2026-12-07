@@ -119,9 +119,13 @@
     if (COMPACT) {
       var bar = el("div", "sp-prebar"); bar.style.setProperty("--pc", P.color);
       [["req", "Required first", "Learn these before you start."], ["rec", "Recommended", "Helpful, not required."], ["fund", "Fundamentals", "Where this field really starts."]].forEach(function (g, gi) {
-        if (gi) bar.appendChild(el("span", "sp-pb-arrow", "\u203A"));
-        var col = el("div", "sp-pb sp-pb-" + g[0]), h = el("div", "sp-pb-h");
-        h.appendChild(el("i", "", String(gi + 1))); h.appendChild(el("b", "", g[1])); h.appendChild(el("span", "", g[2])); col.appendChild(h);
+        var PBC = ["#3b82f6", "#8b5cf6", "#ec4899"], PBI = [
+          '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+          '<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/>',
+          '<path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/>'];
+        var col = el("div", "sp-pb sp-pb-" + g[0]), h = el("div", "sp-pb-h"); col.style.setProperty("--pbc", PBC[gi]);
+        var ico = el("span", "sp-pb-ico"); ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PBI[gi] + '</svg>'; col.appendChild(ico);
+        var chev = el("div", "sp-pb-chev"); chev.appendChild(el("b", "", (gi + 1) + " \u00B7 " + g[1])); h.appendChild(chev); h.appendChild(el("span", "", g[2])); col.appendChild(h);
         var list = el("div", "sp-pb-list");
         PQ[g[0]].forEach(function (bc) {
           var pr = baseProgress(bc[1], bc[3]), soon = pr && pr.soon, done = pr && pr.n && pr.c === pr.n, pct = pr && pr.n && !soon ? Math.round(pr.c / pr.n * 100) : 0;
