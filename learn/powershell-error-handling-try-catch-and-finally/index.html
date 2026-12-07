@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell Error Handling: Try, Catch and Finally – Free 10-Minute IT Lesson</title>
+<meta name="description" content="PowerShell has terminating errors, which stop the command, and non-terminating errors, which print a message and continue. try/catch only catches terminating…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://10minitroadmap.com/learn/powershell-error-handling-try-catch-and-finally/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PowerShell Error Handling: Try, Catch and Finally – Free 10-Minute IT Lesson">
+<meta property="og:description" content="PowerShell has terminating errors, which stop the command, and non-terminating errors, which print a message and continue. try/catch only catches terminating…">
+<meta property="og:url" content="https://10minitroadmap.com/learn/powershell-error-handling-try-catch-and-finally/">
+<meta property="og:site_name" content="10-Minute IT Roadmap">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"PowerShell Error Handling: Try, Catch and Finally","description":"PowerShell has terminating errors, which stop the command, and non-terminating errors, which print a message and continue. try/catch only catches terminating…","url":"https://10minitroadmap.com/learn/powershell-error-handling-try-catch-and-finally/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Video lesson","timeRequired":"PT10M","educationalLevel":"Languages","teaches":"Handle errors with -ErrorAction, try, catch, finally and throw.","isPartOf":{"@type":"Course","name":"Languages · PowerShell · Intermediate","url":"https://10minitroadmap.com/language.html?l=powershell&v=2","provider":{"@type":"Organization","name":"10-Minute IT Roadmap","url":"https://10minitroadmap.com"}},"video":{"@type":"VideoObject","name":"PowerShell Error Handling: Try, Catch and Finally","description":"PowerShell has terminating errors, which stop the command, and non-terminating errors, which print a message and continue. try/catch only catches terminating…","thumbnailUrl":"https://i.ytimg.com/vi/CBCQIkO7qEI/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/CBCQIkO7qEI"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a0a14;color:#e7e7f0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:#7dd3fc}main{max-width:820px;margin:0 auto;padding:24px 16px 60px}header{border-bottom:1px solid #22223a;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{color:#fff}header a{text-decoration:none;color:#c4c4d8;font-size:14px}.crumb{font-size:14px;color:#9a9ab3}.crumb a{color:#9a9ab3}h1{font-size:30px;line-height:1.2;margin:10px 0 6px}h2{font-size:20px;margin:28px 0 8px}.goal{background:#1b1424;border-left:4px solid #f472b6;padding:10px 14px;border-radius:8px}.video{display:block;position:relative;border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:16/9;background:#13131f}.video img{width:100%;height:100%;object-fit:cover;display:block}.video span{position:absolute;inset:auto 12px 12px auto;background:#e11d48;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}.cta{display:inline-block;background:#f472b6;color:#14101c;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}.cta.alt{background:#1e1e33;color:#e7e7f0}details{background:#13131f;border:1px solid #22223a;border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}ol.opts{margin:6px 0}.ans{color:#4ade80}footer{color:#77779a;font-size:13px;text-align:center;padding:30px 16px}ul.list li{margin:3px 0}</style>
+</head>
+<body>
+<header><a href="/"><b>10-Minute IT Roadmap</b></a><a href="/learn/">All lessons</a><a href="/index.html#map">Road map</a><a href="/certs.html">Certifications</a><a href="/tools.html">Tools</a></header>
+<main>
+<p class="crumb"><a href="/learn/">All lessons</a> › <a href="/language.html?l=powershell&amp;v=2">Languages · PowerShell · Intermediate</a></p>
+<h1>PowerShell Error Handling: Try, Catch and Finally</h1>
+<p class="crumb">Lesson 2.6 · 10 minutes · free</p>
+<p class="goal"><b>Objective:</b> by the end of this lesson you will be able to handle errors with -ErrorAction, try, catch, finally and throw.</p>
+<a class="video" href="https://www.youtube.com/watch?v=CBCQIkO7qEI" rel="noopener"><img src="https://i.ytimg.com/vi/CBCQIkO7qEI/hqdefault.jpg" alt="PowerShell Error Handling: Try, Catch and Finally video lesson" width="480" height="360" loading="lazy"><span>▶ Watch on YouTube</span></a>
+<p><a class="cta" href="/lesson.html?n=lang.powershell.2.5">Open the interactive lesson</a><a class="cta alt" href="/language.html?l=powershell&amp;v=2">See the whole module</a></p>
+<h2>Summary</h2>
+<p>PowerShell has terminating errors, which stop the command, and non-terminating errors, which print a message and continue. try/catch only catches terminating errors, so add -ErrorAction Stop to make a command's error catchable. The code in catch runs on failure, and $_ holds the error. finally always runs, which is good for cleanup. You can catch a specific error type and use throw to raise your own error.</p>
+<h2>Key points</h2>
+<ul class="list"><li>Terminating vs non-terminating errors</li><li>-ErrorAction Stop</li><li>try { } catch { } finally { }</li><li>throw raises your own error</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. Why add -ErrorAction Stop inside a try block?</summary><ol class="opts" type="A"><li>To hide all errors</li><li>To turn a non-terminating error into one catch can handle</li><li>To make it faster</li><li>To log in</li></ol><p class="ans"><b>Answer:</b> To turn a non-terminating error into one catch can handle</p><p>Otherwise catch does not run.</p></details>
+<details><summary>2. When does the finally block run?</summary><ol class="opts" type="A"><li>Only on success</li><li>Only on failure</li><li>Always</li><li>Never</li></ol><p class="ans"><b>Answer:</b> Always</p><p>Use it for cleanup.</p></details>
+<details><summary>3. What does throw do?</summary><ol class="opts" type="A"><li>Deletes the script</li><li>Raises an error on purpose</li><li>Restarts the computer</li><li>Hides an error</li></ol><p class="ans"><b>Answer:</b> Raises an error on purpose</p><p>Useful to stop on bad input.</p></details>
+<p style="margin-top:28px">← <a href="/learn/manage-windows-services-and-processes-with-powershell/">Manage Windows Services and Processes with PowerShell</a> &nbsp;·&nbsp; <a href="/learn/debugging-and-logging-in-powershell/">Debugging and Logging in PowerShell</a> →</p>
+</main>
+<footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>
+</body>
+</html>

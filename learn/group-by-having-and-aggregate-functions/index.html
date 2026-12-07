@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROUP BY, HAVING and Aggregate Functions – Free 10-Minute IT Lesson</title>
+<meta name="description" content="Aggregate functions summarise many rows: COUNT, SUM, AVG, MIN and MAX. GROUP BY makes groups, so one result row is returned per group (orders per customer,…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://10minitroadmap.com/learn/group-by-having-and-aggregate-functions/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GROUP BY, HAVING and Aggregate Functions – Free 10-Minute IT Lesson">
+<meta property="og:description" content="Aggregate functions summarise many rows: COUNT, SUM, AVG, MIN and MAX. GROUP BY makes groups, so one result row is returned per group (orders per customer,…">
+<meta property="og:url" content="https://10minitroadmap.com/learn/group-by-having-and-aggregate-functions/">
+<meta property="og:site_name" content="10-Minute IT Roadmap">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"GROUP BY, HAVING and Aggregate Functions","description":"Aggregate functions summarise many rows: COUNT, SUM, AVG, MIN and MAX. GROUP BY makes groups, so one result row is returned per group (orders per customer,…","url":"https://10minitroadmap.com/learn/group-by-having-and-aggregate-functions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Video lesson","timeRequired":"PT10M","educationalLevel":"Languages","teaches":"Summarise data with aggregates, GROUP BY and HAVING.","isPartOf":{"@type":"Course","name":"Languages · SQL · Intermediate","url":"https://10minitroadmap.com/language.html?l=sql&v=2","provider":{"@type":"Organization","name":"10-Minute IT Roadmap","url":"https://10minitroadmap.com"}},"video":{"@type":"VideoObject","name":"GROUP BY, HAVING and Aggregate Functions","description":"Aggregate functions summarise many rows: COUNT, SUM, AVG, MIN and MAX. GROUP BY makes groups, so one result row is returned per group (orders per customer,…","thumbnailUrl":"https://i.ytimg.com/vi/Z9htrY3re4k/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/Z9htrY3re4k"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a0a14;color:#e7e7f0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:#7dd3fc}main{max-width:820px;margin:0 auto;padding:24px 16px 60px}header{border-bottom:1px solid #22223a;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{color:#fff}header a{text-decoration:none;color:#c4c4d8;font-size:14px}.crumb{font-size:14px;color:#9a9ab3}.crumb a{color:#9a9ab3}h1{font-size:30px;line-height:1.2;margin:10px 0 6px}h2{font-size:20px;margin:28px 0 8px}.goal{background:#1b1424;border-left:4px solid #f472b6;padding:10px 14px;border-radius:8px}.video{display:block;position:relative;border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:16/9;background:#13131f}.video img{width:100%;height:100%;object-fit:cover;display:block}.video span{position:absolute;inset:auto 12px 12px auto;background:#e11d48;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}.cta{display:inline-block;background:#f472b6;color:#14101c;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}.cta.alt{background:#1e1e33;color:#e7e7f0}details{background:#13131f;border:1px solid #22223a;border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}ol.opts{margin:6px 0}.ans{color:#4ade80}footer{color:#77779a;font-size:13px;text-align:center;padding:30px 16px}ul.list li{margin:3px 0}</style>
+</head>
+<body>
+<header><a href="/"><b>10-Minute IT Roadmap</b></a><a href="/learn/">All lessons</a><a href="/index.html#map">Road map</a><a href="/certs.html">Certifications</a><a href="/tools.html">Tools</a></header>
+<main>
+<p class="crumb"><a href="/learn/">All lessons</a> › <a href="/language.html?l=sql&amp;v=2">Languages · SQL · Intermediate</a></p>
+<h1>GROUP BY, HAVING and Aggregate Functions</h1>
+<p class="crumb">Lesson 2.4 · 10 minutes · free</p>
+<p class="goal"><b>Objective:</b> by the end of this lesson you will be able to summarise data with aggregates, GROUP BY and HAVING.</p>
+<a class="video" href="https://www.youtube.com/watch?v=Z9htrY3re4k" rel="noopener"><img src="https://i.ytimg.com/vi/Z9htrY3re4k/hqdefault.jpg" alt="GROUP BY, HAVING and Aggregate Functions video lesson" width="480" height="360" loading="lazy"><span>▶ Watch on YouTube</span></a>
+<p><a class="cta" href="/lesson.html?n=lang.sql.2.4">Open the interactive lesson</a><a class="cta alt" href="/language.html?l=sql&amp;v=2">See the whole module</a></p>
+<h2>Summary</h2>
+<p>Aggregate functions summarise many rows: COUNT, SUM, AVG, MIN and MAX. GROUP BY makes groups, so one result row is returned per group (orders per customer, sales per city). The golden rule: every column in SELECT must be inside an aggregate or listed in GROUP BY. WHERE filters rows before grouping; HAVING filters groups after grouping. The full order of a query is SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.</p>
+<h2>Key points</h2>
+<ul class="list"><li>COUNT, SUM, AVG, MIN, MAX</li><li>GROUP BY: one row per group</li><li>WHERE filters rows; HAVING filters groups</li><li>Every selected column is aggregated or grouped</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What is the difference between WHERE and HAVING?</summary><ol class="opts" type="A"><li>WHERE filters rows before grouping; HAVING filters groups after</li><li>WHERE only works on text</li><li>They are the same</li><li>HAVING sorts</li></ol><p class="ans"><b>Answer:</b> WHERE filters rows before grouping; HAVING filters groups after</p><p>HAVING is used with aggregate results such as COUNT(*) &gt; 5.</p></details>
+<details><summary>2. Which function adds numbers together?</summary><ol class="opts" type="A"><li>COUNT</li><li>AVG</li><li>SUM</li><li>MAX</li></ol><p class="ans"><b>Answer:</b> SUM</p><p>SUM totals, COUNT counts rows, AVG averages.</p></details>
+<details><summary>3. Which query shows the number of orders per customer?</summary><ol class="opts" type="A"><li>DELETE FROM orders GROUP BY customer_id</li><li>SELECT customer_id FROM orders HAVING 1</li><li>SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id</li><li>SELECT COUNT(*) FROM orders ORDER BY customer_id</li></ol><p class="ans"><b>Answer:</b> SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id</p><p>Group by the customer, then count the rows in each group.</p></details>
+<p style="margin-top:28px">← <a href="/learn/joins-explained/">JOINs Explained</a> &nbsp;·&nbsp; <a href="/learn/case-expressions/">CASE Expressions</a> →</p>
+</main>
+<footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>
+</body>
+</html>

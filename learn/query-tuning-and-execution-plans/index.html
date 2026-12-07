@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query Tuning and Execution Plans – Free 10-Minute IT Lesson</title>
+<meta name="description" content="To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table (slow on big…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://10minitroadmap.com/learn/query-tuning-and-execution-plans/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Query Tuning and Execution Plans – Free 10-Minute IT Lesson">
+<meta property="og:description" content="To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table (slow on big…">
+<meta property="og:url" content="https://10minitroadmap.com/learn/query-tuning-and-execution-plans/">
+<meta property="og:site_name" content="10-Minute IT Roadmap">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Query Tuning and Execution Plans","description":"To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table (slow on big…","url":"https://10minitroadmap.com/learn/query-tuning-and-execution-plans/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Video lesson","timeRequired":"PT10M","educationalLevel":"Languages","teaches":"Read an execution plan and speed up a slow query.","isPartOf":{"@type":"Course","name":"Languages · SQL · Advanced","url":"https://10minitroadmap.com/language.html?l=sql&v=3","provider":{"@type":"Organization","name":"10-Minute IT Roadmap","url":"https://10minitroadmap.com"}},"video":{"@type":"VideoObject","name":"Query Tuning and Execution Plans","description":"To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table (slow on big…","thumbnailUrl":"https://i.ytimg.com/vi/FA9X-ypGyUE/hqdefault.jpg","embedUrl":"https://www.youtube.com/embed/FA9X-ypGyUE"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0a0a14;color:#e7e7f0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:#7dd3fc}main{max-width:820px;margin:0 auto;padding:24px 16px 60px}header{border-bottom:1px solid #22223a;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}header b{color:#fff}header a{text-decoration:none;color:#c4c4d8;font-size:14px}.crumb{font-size:14px;color:#9a9ab3}.crumb a{color:#9a9ab3}h1{font-size:30px;line-height:1.2;margin:10px 0 6px}h2{font-size:20px;margin:28px 0 8px}.goal{background:#1b1424;border-left:4px solid #f472b6;padding:10px 14px;border-radius:8px}.video{display:block;position:relative;border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:16/9;background:#13131f}.video img{width:100%;height:100%;object-fit:cover;display:block}.video span{position:absolute;inset:auto 12px 12px auto;background:#e11d48;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}.cta{display:inline-block;background:#f472b6;color:#14101c;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0}.cta.alt{background:#1e1e33;color:#e7e7f0}details{background:#13131f;border:1px solid #22223a;border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}ol.opts{margin:6px 0}.ans{color:#4ade80}footer{color:#77779a;font-size:13px;text-align:center;padding:30px 16px}ul.list li{margin:3px 0}</style>
+</head>
+<body>
+<header><a href="/"><b>10-Minute IT Roadmap</b></a><a href="/learn/">All lessons</a><a href="/index.html#map">Road map</a><a href="/certs.html">Certifications</a><a href="/tools.html">Tools</a></header>
+<main>
+<p class="crumb"><a href="/learn/">All lessons</a> › <a href="/language.html?l=sql&amp;v=3">Languages · SQL · Advanced</a></p>
+<h1>Query Tuning and Execution Plans</h1>
+<p class="crumb">Lesson 3.7 · 10 minutes · free</p>
+<p class="goal"><b>Objective:</b> by the end of this lesson you will be able to read an execution plan and speed up a slow query.</p>
+<a class="video" href="https://www.youtube.com/watch?v=FA9X-ypGyUE" rel="noopener"><img src="https://i.ytimg.com/vi/FA9X-ypGyUE/hqdefault.jpg" alt="Query Tuning and Execution Plans video lesson" width="480" height="360" loading="lazy"><span>▶ Watch on YouTube</span></a>
+<p><a class="cta" href="/lesson.html?n=lang.sql.3.7">Open the interactive lesson</a><a class="cta alt" href="/language.html?l=sql&amp;v=3">See the whole module</a></p>
+<h2>Summary</h2>
+<p>To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table (slow on big tables) or SEARCH using an index (fast). Fix a slow query by adding an index on the filtered column, then run the plan again. Warning signs: SCAN on a big table, a function on a column in WHERE, a leading % in LIKE and SELECT * of many columns. Write planner-friendly queries: select less, join smart, filter early. A composite index covers several columns. Routine: measure, read the plan, change one thing, measure again.</p>
+<h2>Key points</h2>
+<ul class="list"><li>EXPLAIN shows the plan</li><li>SCAN = slow, SEARCH using index = fast</li><li>Add an index, then check again</li><li>Select less, filter early, one change at a time</li></ul>
+<h2>Practice questions</h2>
+<details><summary>1. What does a SCAN in a plan usually mean?</summary><ol class="opts" type="A"><li>The database reads the whole table</li><li>The table is empty</li><li>It uses an index</li><li>The query is locked</li></ol><p class="ans"><b>Answer:</b> The database reads the whole table</p><p>SEARCH using an index is the faster result.</p></details>
+<details><summary>2. What is the first fix for a slow WHERE on a big table?</summary><ol class="opts" type="A"><li>Restart the PC</li><li>Add an index on the filtered column</li><li>Use SELECT *</li><li>Delete the table</li></ol><p class="ans"><b>Answer:</b> Add an index on the filtered column</p><p>Then run EXPLAIN again to check the plan changed.</p></details>
+<details><summary>3. What is a good tuning routine?</summary><ol class="opts" type="A"><li>Guess and hope</li><li>Never measure</li><li>Measure, read the plan, change one thing, measure again</li><li>Change everything at once</li></ol><p class="ans"><b>Answer:</b> Measure, read the plan, change one thing, measure again</p><p>One change at a time shows what really helped.</p></details>
+<p style="margin-top:28px">← <a href="/learn/database-security-users-grant-revoke-and-roles/">Database Security: Users, GRANT, REVOKE and Roles</a> &nbsp;·&nbsp; <a href="/learn/final-project-build-and-query-a-bookshop-database/">Final Project: Build and Query a Bookshop Database</a> →</p>
+</main>
+<footer>© 2026 10-Minute IT Roadmap · Free IT lessons from complete beginner to specialist</footer>
+</body>
+</html>
