@@ -736,6 +736,8 @@ const VIDEOS = {
   "lang.php.3.7": "-0f7RyrJ5uQ", // PHP: Composer and Namespaces in PHP for Beginners
   "lang.php.3.8": "ZRCOtZuLFqA", // PHP: PHP Final Project: Build a Notes App with Login
   "quickassist.0.1": "WED8Ga0zuXI", // Quick Assist Tutorial for Beginners: Free Remote Help in Windows 11
+  "bitwarden.0.1": "IZiN0Gdrk2o", // Bitwarden Tutorial for Beginners: Free Password Manager Step by Step
+  "onepassword.0.1": "5-f1r2u2Jzo", // 1Password Tutorial for Beginners: Secret Key, Watchtower and Travel Mode
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

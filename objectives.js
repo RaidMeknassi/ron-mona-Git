@@ -662,7 +662,7 @@ function whyRows(ob, short, why) { function row(ic, t, x) { var p = document.cre
 (function () {
 LESSON_OBJECTIVES["bitwarden.0.1"] = "Create a vault with a strong master password, save and fill passwords, and turn on two-step login.";
 LESSON_WHY["bitwarden.0.1"] = "Reused passwords are the easiest way into your accounts. A password manager fixes this for free.";
-LESSON_OBJECTIVES["onepassword.0.1"] = "Set up your account and Secret Key, save, fill and generate passwords, and use vaults.";
+LESSON_OBJECTIVES["onepassword.0.1"] = "Set up your account and Secret Key, save and fill passwords, check them with Watchtower and use Travel Mode.";
 LESSON_WHY["onepassword.0.1"] = "Many companies use 1Password. Knowing it helps you protect accounts at work and at home.";
 })();
 

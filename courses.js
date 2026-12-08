@@ -248,13 +248,13 @@ const TOOLS = [
     desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely. One short lesson.",
     note: "Bitwarden has no certification. It is the practical answer to the password lessons in Module 5.",
     levels: [
-      { title: "Bitwarden", role: "Everyday user", color: "#175ddc", lessons: ["Bitwarden for Beginners"] }
+      { title: "Bitwarden", role: "Everyday user", color: "#175ddc", lessons: ["Bitwarden Tutorial for Beginners: Free Password Manager Step by Step"] }
     ]},
   { id: "onepassword", name: "1Password", group: "everyday", color: "#0572ec", tags: ["Passwords", "Paid", "Security"],
     desc: "A popular paid password manager used by many companies. Store logins safely and fill them in with one click. One short lesson.",
     note: "1Password has no certification. It is an alternative to Bitwarden for the password lessons in Module 5.",
     levels: [
-      { title: "1Password", role: "Everyday user", color: "#0572ec", lessons: ["1Password for Beginners"] }
+      { title: "1Password", role: "Everyday user", color: "#0572ec", lessons: ["1Password Tutorial for Beginners: Secret Key, Watchtower and Travel Mode"] }
     ]},
   { id: "packettracer", name: "Cisco Packet Tracer", group: "network", color: "#049fd9", tags: ["Network Simulator", "Free", "CCNA Practice"],
     desc: "Cisco's free network simulator. Build networks with routers, switches and PCs, configure them and test them, all on your laptop.",

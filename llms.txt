@@ -502,6 +502,14 @@
 
 - [Notepad and Notepad++ for Beginners](https://10minitroadmap.com/learn/notepad-and-notepad-for-beginners/): A text editor opens and saves plain text with no hidden formatting, which is what logs, configuration files and scripts need. Notepad is…
 
+## Tools · Bitwarden
+
+- [Bitwarden Tutorial for Beginners: Free Password Manager Step by Step](https://10minitroadmap.com/learn/bitwarden-tutorial-for-beginners-free-password-manager-step-by-step/): Bitwarden is a free password manager. You remember one strong master password, and it creates and stores a different strong password for…
+
+## Tools · 1Password
+
+- [1Password Tutorial for Beginners: Secret Key, Watchtower and Travel Mode](https://10minitroadmap.com/learn/1password-tutorial-for-beginners-secret-key-watchtower-and-travel-mode/): 1Password is a paid password manager. It stores your logins in an encrypted vault and fills them in for you, so every account can have its…
+
 ## Tools · Cisco Packet Tracer · Level 1: Packet Tracer Basics
 
 - [What Is Cisco Packet Tracer? Free Download and Install](https://10minitroadmap.com/learn/what-is-cisco-packet-tracer-free-download-and-install/): Cisco Packet Tracer is a free network simulator from Cisco Networking Academy. You build networks with virtual routers, switches, PCs and…
