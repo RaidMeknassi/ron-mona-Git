@@ -232,12 +232,11 @@ const TOOLS = [
       { title: "Quick Assist Basics", role: "1st Line Support", color: "#4aa3ea", lessons: ["What Is Quick Assist? Get and Give Help", "Starting a Session with the Security Code", "View or Take Control, Chat and Pointer"] },
       { title: "Quick Assist for IT Teams", role: "Support Team", color: "#0078d4", lessons: ["When to Use Quick Assist Instead of RDP or TeamViewer", "Quick Assist Security and Scam Warnings", "Quick Assist Problems and Fixes"] }
     ]},
-  { id: "notepadpp", name: "Notepad++", group: "editors", color: "#5aa13c", tags: ["Windows", "Free", "Text Editor"],
-    desc: "A free, light text editor for Windows. Better than Notepad for logs, config files, scripts and quick edits.",
-    note: "Notepad++ has no certification. It is a small tool every Windows support person should know.",
+  { id: "notepadpp", name: "Notepad and Notepad++", group: "editors", color: "#5aa13c", tags: ["Windows", "Free", "Text Editor"],
+    desc: "Notepad is the text editor built into Windows; Notepad++ is the free, stronger one for logs, config files and scripts. One short lesson covers both.",
+    note: "No certification. One lesson is all you need to start using them.",
     levels: [
-      { title: "Notepad++ Basics", role: "Everyday user", color: "#8fcf72", lessons: ["Notepad and Notepad++ for Beginners: Install and First Look", "Tabs, Search and Replace", "Syntax Highlighting and Encoding"] },
-      { title: "Notepad++ for IT Work", role: "IT Support", color: "#5aa13c", lessons: ["Reading Big Log Files", "Compare Files and Find Changes", "Useful Plugins and Shortcuts"] }
+      { title: "Notepad and Notepad++", role: "Everyday user", color: "#5aa13c", lessons: ["Notepad and Notepad++ for Beginners"] }
     ]},
   { id: "vscode", name: "Visual Studio Code", group: "editors", color: "#007acc", tags: ["Free", "Code Editor", "Scripting"],
     desc: "The most popular free code editor. Used for PowerShell, Bash, Python, HTML, JSON and Git.",

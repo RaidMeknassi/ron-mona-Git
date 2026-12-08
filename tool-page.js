@@ -139,7 +139,7 @@
     }
     var all = lv.lessons.concat(lv.exam || []);
     all.forEach(function (r) { if (done[r[0]]) c++; });
-    panel.appendChild(el("p", "lv-meta", all.length + " lessons · " + c + " / " + all.length + " done"));
+    panel.appendChild(el("p", "lv-meta", all.length + (all.length === 1 ? " lesson · " : " lessons · ") + c + " / " + all.length + " done"));
     var list = el("div", "lvlist");
     var gi = 0, gleft = 0;
     lv.lessons.forEach(function (r) {
