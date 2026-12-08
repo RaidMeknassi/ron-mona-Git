@@ -594,18 +594,6 @@
 - [Finding Malware with Sysinternals](https://10minitroadmap.com/learn/finding-malware-with-sysinternals/): A calm malware hunt with Sysinternals follows steps. First disconnect the computer from the network. Then use Process Explorer to look for…
 - [A Real Troubleshooting Workflow](https://10minitroadmap.com/learn/a-real-troubleshooting-workflow/): A real troubleshooting case uses a clear workflow: understand the problem, reproduce it, look with Process Explorer, capture with Process…
 
-## Tools · Composer
-
-- [Composer and Namespaces for Beginners](https://10minitroadmap.com/learn/composer-and-namespaces-for-beginners/): Composer installs PHP libraries from Packagist and creates an autoloader, so you can use them with one require line. Namespaces keep your…
-
-## Tools · phpMyAdmin
-
-- [Create a Database in phpMyAdmin and Connect from PHP](https://10minitroadmap.com/learn/create-a-database-in-phpmyadmin-and-connect-from-php/): phpMyAdmin lets you manage MySQL in the browser. Open it from XAMPP, create a database and table, add rows, then connect from PHP with PDO.
-
-## Tools · XAMPP
-
-- [Install XAMPP and VS Code for PHP (Windows)](https://10minitroadmap.com/learn/install-xampp-and-vs-code-for-php-windows/): XAMPP installs Apache, PHP and MySQL on your PC in one step. You start them from the Control Panel and put your files in the htdocs folder.
-
 ## CompTIA A+ · Core 1 · Domain 1.0: Mobile Devices
 
 - [Smartphone and Tablet Components](https://10minitroadmap.com/learn/smartphone-and-tablet-components/): Phones and tablets are built as sealed, mostly non-upgradeable devices. The main parts are the SoC (CPU, GPU and modem on one chip), RAM,…
