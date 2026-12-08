@@ -735,6 +735,7 @@ const VIDEOS = {
   "lang.php.3.6": "cSwlGNs_8ZA", // PHP: JSON and APIs in PHP: Build Your Own Small API
   "lang.php.3.7": "-0f7RyrJ5uQ", // PHP: Composer and Namespaces in PHP for Beginners
   "lang.php.3.8": "ZRCOtZuLFqA", // PHP: PHP Final Project: Build a Notes App with Login
+  "quickassist.0.1": "WED8Ga0zuXI", // Quick Assist Tutorial for Beginners: Free Remote Help in Windows 11
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

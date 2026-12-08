@@ -226,11 +226,10 @@ const TOOLS = [
       { title: "AnyDesk for IT Teams", role: "Support Team", color: "#ef443b", lessons: ["Unattended Access and Address Book", "Spotting Remote Support Scams", "Security Settings"] }
     ]},
   { id: "quickassist", name: "Quick Assist", group: "collab", color: "#0078d4", tags: ["Windows", "Built-in", "Remote Support"],
-    desc: "The free remote help tool built into Windows 10 and 11. A helper sees or controls a user's screen with a 6-digit code.",
+    desc: "The free remote help tool built into Windows 10 and 11. A helper sees or controls a user's screen with a 6-digit code. One short lesson.",
     note: "Quick Assist has no certification. It is a fast first tool for family, friends and 1st line support.",
     levels: [
-      { title: "Quick Assist Basics", role: "1st Line Support", color: "#4aa3ea", lessons: ["What Is Quick Assist? Get and Give Help", "Starting a Session with the Security Code", "View or Take Control, Chat and Pointer"] },
-      { title: "Quick Assist for IT Teams", role: "Support Team", color: "#0078d4", lessons: ["When to Use Quick Assist Instead of RDP or TeamViewer", "Quick Assist Security and Scam Warnings", "Quick Assist Problems and Fixes"] }
+      { title: "Quick Assist", role: "1st Line Support", color: "#0078d4", lessons: ["Quick Assist Tutorial for Beginners: Free Remote Help in Windows 11"] }
     ]},
   { id: "notepadpp", name: "Notepad and Notepad++", group: "editors", color: "#5aa13c", tags: ["Windows", "Free", "Text Editor"],
     desc: "Notepad is the text editor built into Windows; Notepad++ is the free, stronger one for logs, config files and scripts. One short lesson covers both.",
