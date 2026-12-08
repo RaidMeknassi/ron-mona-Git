@@ -875,3 +875,36 @@
 - [Query Tuning and Execution Plans](https://10minitroadmap.com/learn/query-tuning-and-execution-plans/): To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table…
 - [Final Project: Build and Query a Bookshop Database](https://10minitroadmap.com/learn/final-project-build-and-query-a-bookshop-database/): Use everything from the course in one real project. Start with an empty bookshop.db and build four linked tables with primary keys, foreign…
 
+## Languages · PHP · Beginner
+
+- [What Is PHP? PHP for Beginners Explained Simply](https://10minitroadmap.com/learn/what-is-php-php-for-beginners-explained-simply/): PHP runs on the server and sends plain HTML to the browser.
+- [How to Install XAMPP and VS Code for PHP (Windows, Step by Step)](https://10minitroadmap.com/learn/how-to-install-xampp-and-vs-code-for-php-windows-step-by-step/): XAMPP gives you Apache, PHP and MySQL on your own PC.
+- [Your First PHP Page: echo, PHP Tags and Errors](https://10minitroadmap.com/learn/your-first-php-page-echo-php-tags-and-errors/): Code goes inside PHP tags and echo prints output.
+- [PHP Variables and Data Types for Beginners](https://10minitroadmap.com/learn/php-variables-and-data-types-for-beginners/): Variables start with $ and hold strings, numbers, booleans and more.
+- [PHP Strings and Numbers: Joining Text and Doing Maths](https://10minitroadmap.com/learn/php-strings-and-numbers-joining-text-and-doing-maths/): Use the dot to join strings and normal operators for maths.
+- [PHP if, else and Comparisons Explained](https://10minitroadmap.com/learn/php-if-else-and-comparisons-explained/): if and else run code only when a condition is true.
+- [PHP Arrays for Beginners: Lists and Associative Arrays](https://10minitroadmap.com/learn/php-arrays-for-beginners-lists-and-associative-arrays/): Arrays hold many values under one name, by number or by key.
+- [PHP Loops: for, while and foreach](https://10minitroadmap.com/learn/php-loops-for-while-and-foreach/): foreach is the easiest way to go through an array.
+
+## Languages · PHP · Intermediate
+
+- [PHP Functions: Parameters, Return Values and Scope](https://10minitroadmap.com/learn/php-functions-parameters-return-values-and-scope/): A function takes input, returns a result and has its own scope.
+- [PHP Built-in Functions and How to Use the PHP Manual](https://10minitroadmap.com/learn/php-built-in-functions-and-how-to-use-the-php-manual/): PHP ships with hundreds of ready functions documented in the manual.
+- [PHP include and require: Reuse Headers and Footers](https://10minitroadmap.com/learn/php-include-and-require-reuse-headers-and-footers/): require stops on a missing file, include only warns.
+- [PHP Forms with GET and POST for Beginners](https://10minitroadmap.com/learn/php-forms-with-get-and-post-for-beginners/): GET puts data in the URL, POST sends it in the request body.
+- [Validating and Cleaning Form Input in PHP](https://10minitroadmap.com/learn/validating-and-cleaning-form-input-in-php/): Check required fields and formats, and escape output.
+- [PHP Sessions and Cookies Explained](https://10minitroadmap.com/learn/php-sessions-and-cookies-explained/): Cookies live in the browser; session data lives on the server.
+- [PHP Files and Uploads: Read, Write and Upload Safely](https://10minitroadmap.com/learn/php-files-and-uploads-read-write-and-upload-safely/): Check file type and size, and store uploads away from the code.
+- [PHP Errors and Debugging for Beginners](https://10minitroadmap.com/learn/php-errors-and-debugging-for-beginners/): Turn on error display while developing and read the line number.
+
+## Languages · PHP · Advanced
+
+- [Connect PHP to MySQL with PDO (phpMyAdmin Tutorial)](https://10minitroadmap.com/learn/connect-php-to-mysql-with-pdo-phpmyadmin-tutorial/): PDO is the safe, modern way to talk to a database.
+- [PHP CRUD with Prepared Statements (PDO)](https://10minitroadmap.com/learn/php-crud-with-prepared-statements-pdo/): Prepared statements keep user input apart from the SQL.
+- [PHP Security Basics: SQL Injection, XSS, Passwords and CSRF](https://10minitroadmap.com/learn/php-security-basics-sql-injection-xss-passwords-and-csrf/): Use prepared statements, escape output, hash passwords and use CSRF tokens.
+- [Build a Login System in PHP and MySQL (Step by Step)](https://10minitroadmap.com/learn/build-a-login-system-in-php-and-mysql-step-by-step/): Store password hashes, check them at login and start a session.
+- [Object-Oriented PHP for Beginners: Classes and Objects](https://10minitroadmap.com/learn/object-oriented-php-for-beginners-classes-and-objects/): A class is a blueprint and an object is one thing built from it.
+- [JSON and APIs in PHP: Build Your Own Small API](https://10minitroadmap.com/learn/json-and-apis-in-php-build-your-own-small-api/): json_encode turns PHP data into JSON for other programs.
+- [Composer and Namespaces in PHP for Beginners](https://10minitroadmap.com/learn/composer-and-namespaces-in-php-for-beginners/): Composer installs libraries; namespaces avoid name clashes.
+- [PHP Final Project: Build a Notes App with Login](https://10minitroadmap.com/learn/php-final-project-build-a-notes-app-with-login/): The project uses forms, sessions, PDO, security and functions.
+

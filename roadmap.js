@@ -711,6 +711,30 @@ const VIDEOS = {
   "sysinternals.2.3": "PDJWdDrdGlk", // Sysinternals: AccessChk and AccessEnum: Checking Permissions
   "sysinternals.2.4": "Zq49IoF9DNI", // Sysinternals: Finding Malware with Sysinternals
   "sysinternals.2.5": "m4ufKUrbOb0", // Sysinternals: A Real Troubleshooting Workflow
+  "lang.php.1.1": "jO4px5Wg92o", // PHP: What Is PHP? PHP for Beginners Explained Simply
+  "lang.php.1.2": "m18dy82Z984", // PHP: How to Install XAMPP and VS Code for PHP (Windows, Step by Step)
+  "lang.php.1.3": "V0M5EXafkVo", // PHP: Your First PHP Page: echo, PHP Tags and Errors
+  "lang.php.1.4": "yx-wor509fM", // PHP: PHP Variables and Data Types for Beginners
+  "lang.php.1.5": "9b9C7-kZGPw", // PHP: PHP Strings and Numbers: Joining Text and Doing Maths
+  "lang.php.1.6": "VcjAwSifoUA", // PHP: PHP if, else and Comparisons Explained
+  "lang.php.1.7": "wk1vqxAi__w", // PHP: PHP Arrays for Beginners: Lists and Associative Arrays
+  "lang.php.1.8": "RdTBahqttRM", // PHP: PHP Loops: for, while and foreach
+  "lang.php.2.1": "AnUhiIcGMCE", // PHP: PHP Functions: Parameters, Return Values and Scope
+  "lang.php.2.2": "hwbHFLbgI-g", // PHP: PHP Built-in Functions and How to Use the PHP Manual
+  "lang.php.2.3": "pPrQ4JJqzh4", // PHP: PHP include and require: Reuse Headers and Footers
+  "lang.php.2.4": "LHuOwt_B71w", // PHP: PHP Forms with GET and POST for Beginners
+  "lang.php.2.5": "yYw922IaBA0", // PHP: Validating and Cleaning Form Input in PHP
+  "lang.php.2.6": "0xB0VTy59Rg", // PHP: PHP Sessions and Cookies Explained
+  "lang.php.2.7": "FlL-hxaC9sM", // PHP: PHP Files and Uploads: Read, Write and Upload Safely
+  "lang.php.2.8": "KLE2XqjsjBk", // PHP: PHP Errors and Debugging for Beginners
+  "lang.php.3.1": "nU7pKPztAWw", // PHP: Connect PHP to MySQL with PDO (phpMyAdmin Tutorial)
+  "lang.php.3.2": "tMT8SfNFoEE", // PHP: PHP CRUD with Prepared Statements (PDO)
+  "lang.php.3.3": "R4vf3NA_xcY", // PHP: PHP Security Basics: SQL Injection, XSS, Passwords and CSRF
+  "lang.php.3.4": "chZ5rPAIVPU", // PHP: Build a Login System in PHP and MySQL (Step by Step)
+  "lang.php.3.5": "U7BYaMIMHxg", // PHP: Object-Oriented PHP for Beginners: Classes and Objects
+  "lang.php.3.6": "cSwlGNs_8ZA", // PHP: JSON and APIs in PHP: Build Your Own Small API
+  "lang.php.3.7": "-0f7RyrJ5uQ", // PHP: Composer and Namespaces in PHP for Beginners
+  "lang.php.3.8": "ZRCOtZuLFqA", // PHP: PHP Final Project: Build a Notes App with Login
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
