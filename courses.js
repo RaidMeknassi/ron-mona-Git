@@ -236,7 +236,7 @@ const TOOLS = [
     desc: "A free, light text editor for Windows. Better than Notepad for logs, config files, scripts and quick edits.",
     note: "Notepad++ has no certification. It is a small tool every Windows support person should know.",
     levels: [
-      { title: "Notepad++ Basics", role: "Everyday user", color: "#8fcf72", lessons: ["What Is Notepad++? Install and First Look", "Tabs, Search and Replace", "Syntax Highlighting and Encoding"] },
+      { title: "Notepad++ Basics", role: "Everyday user", color: "#8fcf72", lessons: ["Notepad and Notepad++ for Beginners: Install and First Look", "Tabs, Search and Replace", "Syntax Highlighting and Encoding"] },
       { title: "Notepad++ for IT Work", role: "IT Support", color: "#5aa13c", lessons: ["Reading Big Log Files", "Compare Files and Find Changes", "Useful Plugins and Shortcuts"] }
     ]},
   { id: "vscode", name: "Visual Studio Code", group: "editors", color: "#007acc", tags: ["Free", "Code Editor", "Scripting"],

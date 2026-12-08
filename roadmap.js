@@ -512,6 +512,7 @@ const VIDEOS = {
   "im8.7": "KGI4T7W59-A", // APIs and REST
   "im8.8": "tlQS3Z5l-2A", // Web Apps and Databases
   "zoom.0.1": "JR_r2w0pONY",       // Zoom Meetings for IT Support (Level 5.1)
+  "notepadpp.0.1": "nwrQLoFRHF8", // Notepad and Notepad++ for Beginners
   "rdp.0.1": "1RHpe7gc_Po",        // Microsoft Remote Desktop (RDP) (Level 5.1)
   "teamviewer.0.1": "aMg-MOJWcoo", // TeamViewer for IT Support (Level 5.1)
   "anydesk.0.1": "pbgu2ydPWXg",    // AnyDesk for IT Support (Level 5.1)
