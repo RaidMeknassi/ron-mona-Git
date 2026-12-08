@@ -70,7 +70,7 @@ const TOOL_GROUPS = [
   { id: "virtual", name: "Virtualization Tools", emoji: "🖥️" },
   { id: "containers", name: "Containers", emoji: "🐳" },
   { id: "wintools", name: "Windows Admin Tools", emoji: "🪟" },
-  { id: "apitools", name: "API Tools", emoji: "🔌" },
+  { id: "apitools", name: "Developer & API Tools", emoji: "🔌" },
   { id: "dbtools", name: "Database Tools", emoji: "🗄️" },
   { id: "sectools", name: "Security Tools", emoji: "🔍" },
   { id: "endpoint", name: "Device Management", emoji: "💻" },
@@ -296,12 +296,24 @@ const TOOLS = [
       { title: "Docker Basics", role: "Getting started", color: "#5b8cf5", lessons: ["What Is a Container?", "Installing Docker", "Running Your First Container", "Images, Containers and Docker Hub", "Basic Docker Commands"] },
       { title: "Working with Docker", role: "Admin and DevOps", color: "#1d63ed", lessons: ["Writing a Dockerfile", "Volumes: Keeping Your Data", "Docker Networks and Ports", "Docker Compose: Many Containers Together", "Container Security Basics"] }
     ]},
+  { id: "composer", name: "Composer", group: "apitools", color: "#885630", tags: ["Free", "PHP", "Packages"],
+    desc: "The package manager for PHP. Install ready-made libraries from Packagist and load them automatically in your project. One short lesson.",
+    note: "Composer has no certification. Every modern PHP project and framework uses it.",
+    levels: [
+      { title: "Composer", role: "Getting started", color: "#885630", lessons: ["Composer and Namespaces for Beginners"] }
+    ]},
   { id: "postman", name: "Postman", group: "apitools", color: "#ff6c37", tags: ["APIs", "REST", "Testing"],
     desc: "The popular tool to send requests to APIs, read the answers and test that web services work.",
     note: "Postman offers free learning badges. It is used by developers, testers and support engineers who work with APIs.",
     levels: [
       { title: "Postman Basics", role: "Getting started", color: "#ff9a73", lessons: ["What Is Postman?", "Sending Your First GET Request", "POST, PUT and DELETE Requests", "Headers, Status Codes and JSON Answers"] },
       { title: "Testing APIs", role: "Support and Developer", color: "#ff6c37", lessons: ["API Keys and Authentication", "Collections and Environments", "Writing Simple Tests", "Troubleshooting a Failing API"] }
+    ]},
+  { id: "phpmyadmin", name: "phpMyAdmin", group: "dbtools", color: "#6c78af", tags: ["Free", "MySQL", "Web Based"],
+    desc: "A free web tool to manage MySQL databases in the browser: create databases and tables, add data and run SQL. It comes with XAMPP. One short lesson.",
+    note: "phpMyAdmin has no certification. It is a common tool on web hosting and in small companies.",
+    levels: [
+      { title: "phpMyAdmin", role: "Getting started", color: "#6c78af", lessons: ["Create a Database in phpMyAdmin and Connect from PHP"] }
     ]},
   { id: "mysqlworkbench", name: "MySQL Workbench", group: "dbtools", color: "#00758f", tags: ["Databases", "SQL", "Free"],
     desc: "A free visual tool to connect to MySQL databases, design tables and run SQL queries.",
@@ -379,6 +391,12 @@ const TOOLS = [
     levels: [
       { title: "Burp Basics", role: "Getting started", color: "#ff9473", lessons: ["What Is Burp Suite?", "Setting Up the Proxy and Browser", "Reading Requests and Responses", "Repeater: Changing Requests"] },
       { title: "Testing Web Apps", role: "Web Security Tester", color: "#ff6633", lessons: ["Finding SQL Injection in a Lab", "Finding Cross-Site Scripting (XSS)", "Intruder and Automated Tests", "Writing Up a Web Vulnerability"] }
+    ]},
+  { id: "xampp", name: "XAMPP", group: "webserver", color: "#fb7a24", tags: ["Free", "Local Server", "PHP"],
+    desc: "A free package that installs Apache, PHP and MySQL on your own PC, so you can build and test websites locally. One short lesson.",
+    note: "XAMPP has no certification. It is the easiest way to get a local web server for practice.",
+    levels: [
+      { title: "XAMPP", role: "Getting started", color: "#fb7a24", lessons: ["Install XAMPP and VS Code for PHP (Windows)"] }
     ]},
   { id: "apache", name: "Apache HTTP Server", group: "webserver", color: "#d22128", tags: ["Web Server", "Linux", "HTTPS"],
     desc: "One of the most used web servers in the world. Admins install it, host websites on it, secure it with HTTPS and read its logs.",
@@ -635,7 +653,7 @@ var LEVEL52 = (function () {
     lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M9." + (k + 1); } };
 })();
 /* tools shown under a level (they also stay in the Tools section) */
-var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
+var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "xampp", "postman", "composer", "vscode", "phpmyadmin"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"],
   "spec-analyst": ["sentinel", "splunk"], "spec-pentester": ["burp"] };
 function levelToolsBox(levelId) {
