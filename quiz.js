@@ -135,6 +135,7 @@
 
   window.renderQuiz = function (n, box, onScore) {
     var q = QUIZZES[n]; if (!q) return false;
+    if (q.__stub) { if (typeof loadLessonExtras === "function") loadLessonExtras(function () { window.renderQuiz(n, box, onScore); }); return true; }
     function start() {
       box.className = "quiz quiz-" + q.type; box.style.setProperty("--qc", q.color);
       var wrap = el("div", "q-inner"); box.innerHTML = ""; box.appendChild(el("h4", "q-title", q.title)); box.appendChild(wrap);

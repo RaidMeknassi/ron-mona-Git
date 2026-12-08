@@ -110,3 +110,5 @@ llm += "## Main pages\n\n- [Road map](" + SITE + "/): Beginner modules 1 to 10\n
 groups.forEach(g => { llm += "## " + g.name + "\n\n" + g.lessons.map(k => "- [" + bySlug[k].title + "](" + bySlug[k].url + "): " + short(bySlug[k].desc, 140)).join("\n") + "\n\n"; });
 fs.writeFileSync(path.join(ROOT, "llms.txt"), llm);
 console.log("lesson pages:", pages.length, "groups:", groups.length, "sitemap urls:", urls.length);
+
+require("./build-index.js");
