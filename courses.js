@@ -246,11 +246,16 @@ const TOOLS = [
       { title: "VS Code for IT and Scripting", role: "IT Support and Admin", color: "#007acc", lessons: ["Writing and Running PowerShell and Bash in VS Code", "Git and GitHub in VS Code", "Debugging a Script", "Settings, Themes and Productivity Tips"] }
     ]},
   { id: "bitwarden", name: "Bitwarden", group: "everyday", color: "#175ddc", tags: ["Passwords", "Free", "Security"],
-    desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely.",
+    desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely. One short lesson.",
     note: "Bitwarden has no certification. It is the practical answer to the password lessons in Module 5.",
     levels: [
-      { title: "Bitwarden Basics", role: "Everyday user", color: "#6f9cf0", lessons: ["Why Use a Password Manager?", "Creating Your Vault and Master Password", "Saving and Filling Passwords", "Two-Step Login for Your Vault"] },
-      { title: "Bitwarden for Teams", role: "IT Support and Admin", color: "#175ddc", lessons: ["Organizations and Collections", "Sharing Passwords Safely", "Helping Users Who Lost Access", "Policies and Reports"] }
+      { title: "Bitwarden", role: "Everyday user", color: "#175ddc", lessons: ["Bitwarden for Beginners"] }
+    ]},
+  { id: "onepassword", name: "1Password", group: "everyday", color: "#0572ec", tags: ["Passwords", "Paid", "Security"],
+    desc: "A popular paid password manager used by many companies. Store logins safely and fill them in with one click. One short lesson.",
+    note: "1Password has no certification. It is an alternative to Bitwarden for the password lessons in Module 5.",
+    levels: [
+      { title: "1Password", role: "Everyday user", color: "#0572ec", lessons: ["1Password for Beginners"] }
     ]},
   { id: "packettracer", name: "Cisco Packet Tracer", group: "network", color: "#049fd9", tags: ["Network Simulator", "Free", "CCNA Practice"],
     desc: "Cisco's free network simulator. Build networks with routers, switches and PCs, configure them and test them, all on your laptop.",
@@ -630,7 +635,7 @@ var LEVEL52 = (function () {
     lessons: m.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M9." + (k + 1); } };
 })();
 /* tools shown under a level (they also stay in the Tools section) */
-var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
+var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "postman", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"],
   "spec-analyst": ["sentinel", "splunk"], "spec-pentester": ["burp"] };
 function levelToolsBox(levelId) {
