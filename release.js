@@ -28,7 +28,8 @@ var RELEASE = {
   "adv-im7":  "soon",   // Databases
   "adv-im12": "soon",   // Artificial Intelligence
   "adv-im11": "soon",   // Cloud
-  "adv-im9":  "soon"    // Cybersecurity
+  "adv-im9":  "soon",   // Cybersecurity
+  "adv-dev":  "soon"    // DevOps and Automation
 };
 function isLive(id) { return RELEASE[id] !== "soon"; }
 /* a small "Coming soon" message that replaces a page which is not released yet */

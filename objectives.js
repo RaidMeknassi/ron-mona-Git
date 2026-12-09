@@ -577,6 +577,10 @@ var LEVEL_WHY = {
 "Advanced cloud: architecture, networking, identity, automation and cost control.",
 "Designing cloud systems that are secure, reliable and affordable is what cloud engineers and architects are hired to do."
 ],
+"adv-dev": [
+"Git, Python scripting, YAML, CI/CD pipelines, Ansible and monitoring.",
+"Every DevOps, cloud, SRE and developer job expects you to use version control and automate your work."
+],
 "adv-im9": [
 "Advanced security: detection, investigation, threat hunting and response.",
 "This is the daily work of experienced SOC analysts and security engineers, and the difference between noticing an attack and stopping it."
