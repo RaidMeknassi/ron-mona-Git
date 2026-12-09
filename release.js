@@ -56,7 +56,13 @@ function markSoon(a) { a.removeAttribute("href"); a.classList.add("is-soon"); a.
 function soonNote(text) { var d = document.createElement("div"); d.className = "soon-box soon-note"; d.innerHTML = '<span class="soon-ico">🚧</span><h2>Lessons coming soon</h2><p></p>'; d.querySelector("p").textContent = text || "The lessons for this part are being recorded. They will appear here as soon as they are ready."; return d; }
 
 /* certifications: only the ones with lessons on this site can be opened (ITIL Foundation for now) */
-function certLinkReady(href) { return /^(course\.html\?c=itil(#|$)|comptia\.html#(network|a)$)/.test(href || ""); }   // certifications with a full course on the site
+function certLinkReady(href) {
+  if (/^(course\.html\?c=itil(#|$)|comptia\.html#(network|a)$)/.test(href || "")) return true;
+  /* a certification that points at a tool level (e.g. AB-900 -> Microsoft 365, l=1 is the second level) opens once that level has lessons */
+  var m = /^tool\.html\?t=([a-z0-9]+)&l=(\d+)/.exec(href || "");
+  if (m && typeof TOOLS !== "undefined") { var t = TOOLS.filter(function (x) { return x.id === m[1]; })[0]; return !!t && toolLevelReady(t, +m[2]); }
+  return false;
+}   // certifications with a full course on the site
 function lockCertLinks(node) {
   if (!node) return node;
   var list = [].slice.call(node.querySelectorAll ? node.querySelectorAll("a") : []); if (node.tagName === "A") list.unshift(node);
