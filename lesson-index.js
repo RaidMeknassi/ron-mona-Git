@@ -9,7 +9,7 @@ var PRACTICE_FILES = {};
     if (state === 2) { cb(); return; }
     waiting.push(cb); if (state === 1) return; state = 1;
     var keep = {}; Object.keys(QUIZZES).forEach(function (k) { if (QUIZZES[k].__stub) delete QUIZZES[k]; else keep[k] = QUIZZES[k]; });
-    var s = document.createElement("script"); s.src = "lesson-extras.js?v=d32e7457";
+    var s = document.createElement("script"); s.src = "lesson-extras.js?v=8b46d212";
     s.onload = function () { Object.keys(keep).forEach(function (k) { QUIZZES[k] = keep[k]; }); state = 2; waiting.forEach(function (f) { f(); }); waiting = []; };
     s.onerror = function () { state = 0; waiting = []; };
     document.head.appendChild(s);

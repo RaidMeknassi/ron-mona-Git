@@ -762,6 +762,32 @@ const VIDEOS = {
   "lang.javascript.3.6": "ZN10BIQkYL8", // JavaScript: JavaScript JSON and Local Storage Tutorial
   "lang.javascript.3.7": "O0lNycOYOOg", // JavaScript: Node.js and npm Basics for Beginners
   "lang.javascript.3.8": "7O9tXvVPOqo", // JavaScript: JavaScript Project for Beginners: Build a To-Do App
+  "microsoft365.1.1": "JgUlffp10G8", // AB-900: What Is Microsoft 365 Copilot?
+  "microsoft365.1.2": "KEMHKF7K_W0", // AB-900: Microsoft 365 Licenses: Who Gets Which Feature
+  "microsoft365.1.3": "lfyKKkrYEjU", // AB-900: Microsoft 365 Admin Center: Domains and Org Settings
+  "microsoft365.1.4": "axliXUY6axU", // AB-900: Exchange Admin Center: Mailboxes and Groups
+  "microsoft365.1.5": "K47luUxPetA", // AB-900: SharePoint Admin Center: Sites and Permissions
+  "microsoft365.1.6": "sYzLiDTenQs", // AB-900: Teams Admin Center: Teams, Channels and Policies
+  "microsoft365.1.7": "MLnLh9IhUdo", // AB-900: Zero Trust, Sign-in and Permissions
+  "microsoft365.1.8": "nEDtDsAQ_X8", // AB-900: Threat Protection and Microsoft Defender XDR
+  "microsoft365.1.9": "dbbXk3IHbO8", // AB-900: Microsoft Entra ID: Users, Groups, SSO and Apps
+  "microsoft365.1.10": "Ss0-bynx-jQ", // AB-900: Conditional Access and Sign-in Problems
+  "microsoft365.1.11": "2ALgOjKy588", // AB-900: Secure Score, Audit Logs and PIM
+  "microsoft365.1.12": "SI-iDdFBvMc", // AB-900: Microsoft Purview: The Big Picture
+  "microsoft365.1.13": "M7AbQUIRsfk", // AB-900: Sensitivity Labels and Data Classification
+  "microsoft365.1.14": "mHpB0X7_nI0", // AB-900: DLP, Retention and Data Lifecycle
+  "microsoft365.1.15": "IN6lO_kKqKg", // AB-900: How Microsoft 365 Copilot Uses Your Data
+  "microsoft365.1.16": "h-PEy0CI4lg", // AB-900: Compliance Manager, Data Explorer and Activity Explorer
+  "microsoft365.1.17": "nIthWFESuLY", // AB-900: Insider Risk, DLP Alerts and Communication Compliance
+  "microsoft365.1.18": "k7FTEpbpmMA", // AB-900: DSPM for AI and eDiscovery Search
+  "microsoft365.1.19": "NjR4hcW0kJc", // AB-900: Stopping Oversharing in SharePoint Before Copilot
+  "microsoft365.1.20": "xlW1Qm5EY_A", // AB-900: Copilot, Agents, Researcher and Analyst
+  "microsoft365.1.21": "1V_K3Q3Yoak", // AB-900: Copilot Licenses vs Pay-as-you-go Billing
+  "microsoft365.1.22": "yUUuhOYxRr8", // AB-900: Assigning Copilot Licenses and Turning Features On or Off
+  "microsoft365.1.23": "QOBLOki6iVU", // AB-900: Copilot Usage Reports, Adoption and Prompts
+  "microsoft365.1.24": "wn-TKAJ9Gxw", // AB-900: Creating Your First Copilot Agent
+  "microsoft365.1.25": "wNY-1qmia9s", // AB-900: Agent Access, Approval and Monitoring
+  "microsoft365.1.26": "w0E-_y0ra9U", // AB-900: AB-900 Exam Guide: Format, Domains and Study Plan
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

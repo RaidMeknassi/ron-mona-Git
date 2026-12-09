@@ -498,6 +498,35 @@
 - [CAD Exam Objectives Checklist (All 6 Domains)](https://10minitroadmap.com/learn/cad-exam-objectives-checklist-all-6-domains/): This lesson turns the CAD blueprint into a checklist across all six domains. Mark a topic complete only when you can explain and do it, not…
 - [CAD Exam: Booking & Exam Day Tips](https://10minitroadmap.com/learn/cad-exam-booking-and-exam-day-tips/): Book only after reviewing all six domains, practising in your PDI and scoring well on a mock exam. Register through ServiceNow University…
 
+## Tools · Microsoft 365 · Level 2: Microsoft 365 Fundamentals
+
+- [What Is Microsoft 365 Copilot?](https://10minitroadmap.com/learn/what-is-microsoft-365-copilot/): Copilot is an AI assistant inside the Microsoft 365 apps that works with your organisation's own data.
+- [Microsoft 365 Licenses: Who Gets Which Feature](https://10minitroadmap.com/learn/microsoft-365-licenses-who-gets-which-feature/): A user's licence decides which apps and features they can use.
+- [Microsoft 365 Admin Center: Domains and Org Settings](https://10minitroadmap.com/learn/microsoft-365-admin-center-domains-and-org-settings/): The Microsoft 365 admin center manages users, domains and organisation-wide settings.
+- [Exchange Admin Center: Mailboxes and Groups](https://10minitroadmap.com/learn/exchange-admin-center-mailboxes-and-groups/): The Exchange admin center manages mailboxes, shared mailboxes and mail groups.
+- [SharePoint Admin Center: Sites and Permissions](https://10minitroadmap.com/learn/sharepoint-admin-center-sites-and-permissions/): The SharePoint admin center controls sites, sharing and who can open what.
+- [Teams Admin Center: Teams, Channels and Policies](https://10minitroadmap.com/learn/teams-admin-center-teams-channels-and-policies/): The Teams admin center manages teams, channels and the policies applied to users.
+- [Zero Trust, Sign-in and Permissions](https://10minitroadmap.com/learn/zero-trust-sign-in-and-permissions/): Zero Trust means never trust by default: verify each sign-in and give the least access needed.
+- [Threat Protection and Microsoft Defender XDR](https://10minitroadmap.com/learn/threat-protection-and-microsoft-defender-xdr/): Defender XDR brings threat signals from email, devices, identities and apps into one place.
+- [Microsoft Entra ID: Users, Groups, SSO and Apps](https://10minitroadmap.com/learn/microsoft-entra-id-users-groups-sso-and-apps/): Entra ID is the identity service: it holds users and groups and signs them in to apps.
+- [Conditional Access and Sign-in Problems](https://10minitroadmap.com/learn/conditional-access-and-sign-in-problems/): Conditional Access allows or blocks a sign-in based on conditions such as user, device and location.
+- [Secure Score, Audit Logs and PIM](https://10minitroadmap.com/learn/secure-score-audit-logs-and-pim/): Secure Score rates your security setup, audit logs record actions, and PIM gives admin rights only when needed.
+- [Microsoft Purview: The Big Picture](https://10minitroadmap.com/learn/microsoft-purview-the-big-picture/): Purview is the set of tools for classifying, protecting and governing your organisation's data.
+- [Sensitivity Labels and Data Classification](https://10minitroadmap.com/learn/sensitivity-labels-and-data-classification/): Sensitivity labels mark how confidential content is and can apply protection such as encryption.
+- [DLP, Retention and Data Lifecycle](https://10minitroadmap.com/learn/dlp-retention-and-data-lifecycle/): DLP stops sensitive data from leaving; retention decides how long content is kept or when it is deleted.
+- [How Microsoft 365 Copilot Uses Your Data](https://10minitroadmap.com/learn/how-microsoft-365-copilot-uses-your-data/): Copilot only uses content the signed-in user already has permission to see.
+- [Compliance Manager, Data Explorer and Activity Explorer](https://10minitroadmap.com/learn/compliance-manager-data-explorer-and-activity-explorer/): Compliance Manager tracks compliance tasks; the explorers show labelled data and what users do with it.
+- [Insider Risk, DLP Alerts and Communication Compliance](https://10minitroadmap.com/learn/insider-risk-dlp-alerts-and-communication-compliance/): These Purview tools flag risky user behaviour, policy matches and inappropriate messages.
+- [DSPM for AI and eDiscovery Search](https://10minitroadmap.com/learn/dspm-for-ai-and-ediscovery-search/): DSPM for AI shows how AI tools touch your data; eDiscovery searches content across Microsoft 365.
+- [Stopping Oversharing in SharePoint Before Copilot](https://10minitroadmap.com/learn/stopping-oversharing-in-sharepoint-before-copilot/): Review site access and sharing links so Copilot does not surface files people should not see.
+- [Copilot, Agents, Researcher and Analyst](https://10minitroadmap.com/learn/copilot-agents-researcher-and-analyst/): Agents are focused assistants built on Copilot; Researcher and Analyst are ready-made agents for deep tasks.
+- [Copilot Licenses vs Pay-as-you-go Billing](https://10minitroadmap.com/learn/copilot-licenses-vs-pay-as-you-go-billing/): Copilot can be paid per user licence or by usage, depending on how people use it.
+- [Assigning Copilot Licenses and Turning Features On or Off](https://10minitroadmap.com/learn/assigning-copilot-licenses-and-turning-features-on-or-off/): Admins assign Copilot licences to users or groups and control which features are enabled.
+- [Copilot Usage Reports, Adoption and Prompts](https://10minitroadmap.com/learn/copilot-usage-reports-adoption-and-prompts/): Usage reports show who uses Copilot and where; good prompts help people get value from it.
+- [Creating Your First Copilot Agent](https://10minitroadmap.com/learn/creating-your-first-copilot-agent/): An agent is built by giving it instructions and knowledge sources for a specific job.
+- [Agent Access, Approval and Monitoring](https://10minitroadmap.com/learn/agent-access-approval-and-monitoring/): Admins decide who can use or publish agents, approve them and watch their activity.
+- [AB-900 Exam Guide: Format, Domains and Study Plan](https://10minitroadmap.com/learn/ab-900-exam-guide-format-domains-and-study-plan/): The AB-900 exam tests Microsoft 365 admin basics, security and data protection, and Copilot and agents.
+
 ## Tools · Notepad and Notepad++
 
 - [Notepad and Notepad++ for Beginners](https://10minitroadmap.com/learn/notepad-and-notepad-for-beginners/): A text editor opens and saves plain text with no hidden formatting, which is what logs, configuration files and scripts need. Notepad is…
