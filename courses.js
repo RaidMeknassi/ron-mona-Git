@@ -1560,17 +1560,6 @@ var LEVEL53 = (function () {
     lessons: g.levels[0].lessons.map(function (r) { return [r[0], r[1], 0, 1]; }), lbl: function (k) { return "B.M10." + (k + 1); } };
 })();
 
-/* ---- Module 11: Soft Skills for IT (beginner) ---- */
-var LEVEL56 = { id: "l56", name: "Module 11", title: "Soft Skills for IT", desc: "Talk to users, write clearly and work well in a team. The skills that get you hired and promoted.", color: "#ec4899", lessons: [
-  ["ss.1", "Talking to Users: Plain Words, No Jargon", 0],
-  ["ss.2", "Active Listening and Asking the Right Questions", 0],
-  ["ss.3", "Staying Calm with Frustrated Users", 0],
-  ["ss.4", "Writing Clear Emails and Ticket Notes", 0],
-  ["ss.5", "Time Management and Priorities", 0],
-  ["ss.6", "Teamwork, Asking for Help and Escalating", 0],
-  ["ss.7", "Professional Habits: Reliability, Ownership and Learning", 0]
-], lbl: function (k) { return "B.M11." + (k + 1); } };
-
 /* ---- certification badge pictures for tool levels (assets/cert-badges/<tool>-<level>.png) ---- */
 var TOOL_BADGES = { microsoft365: [0, 1, 2, 3, 4, 5], servicenow: [0, 1, 2, 3, 4, 5, 6], jira: [3, 4], wireshark: [2] };
 function toolBadgeSrc(toolId, i) { var l = TOOL_BADGES[toolId]; return l && l.indexOf(i) >= 0 ? "assets/cert-badges/" + toolId + "-" + i + ".png?v=5" : null; }

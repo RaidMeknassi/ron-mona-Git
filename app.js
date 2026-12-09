@@ -22,7 +22,7 @@
 
   // ----- level chips (jump links) -----
   var chips = document.getElementById("chips");
-  if (chips) LEVELS.concat([LEVEL55, LEVEL54, LEVEL52, LEVEL53, LEVEL56, INTERMEDIATE, LEVEL6]).forEach(function (lv) {
+  if (chips) LEVELS.concat([LEVEL55, LEVEL54, LEVEL52, LEVEL53, INTERMEDIATE, LEVEL6]).forEach(function (lv) {
     var a = document.createElement("a");
     a.href = "#" + lv.id;
     a.style.setProperty("--c", lv.color);
@@ -271,7 +271,7 @@
   });
 
   // Module 11: Soft Skills for IT (placed after Google Workspace)
-  if (!LEVEL_MODE) [LEVEL56].forEach(function (lv) {
+  if (!LEVEL_MODE && typeof LEVEL56 !== "undefined") [LEVEL56].forEach(function (lv) {
     var en = makeLevel(lv, l56El, false);
     var tb56 = levelToolsBox("l56"); if (tb56) l56El.appendChild(tb56);
     var list = en.lv.querySelector(".fl-list");
