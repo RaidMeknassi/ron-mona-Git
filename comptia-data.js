@@ -62,7 +62,7 @@ var COMPTIA_REC = {
   l2: ["tech"], l3: ["ccstnet"], l4: ["isc2cc"], l5: ["a"],
   l52: ["ab900"],
   im4: ["network"], im3: ["linux"], im10: ["server"], im7: ["datasys"], im11: ["cloud", "az900", "awsccp", "gcdl"], im9: ["security", "ccnacyber"],
-  "adv-im4": ["ccna"], "adv-im3": ["rhcsa"], "adv-im10": ["cka"],
+  "adv-im4": ["ccna"], "adv-im3": ["rhcsa"], "adv-im10": ["cka"], "adv-dev": ["ghf"],
   "adv-im9": ["securityx", "sscp"],
   /* Cybersecurity specialization: certificates for each career */
   "spec-analyst": ["cysa", "sc900"], "spec-pentester": ["pentest"], "spec-engineer": ["secot"], "spec-ai": ["secai"], "adv-im7": ["data", "dataai"], "adv-im11": ["cloudnetx", "awssaa"]
