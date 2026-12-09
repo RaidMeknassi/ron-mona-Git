@@ -378,6 +378,13 @@ const TOOLS = [
       { title: "Splunk Basics", role: "SOC Analyst", color: "#8fc56a", lessons: ["What Is Splunk?", "Adding Data to Splunk", "Searching with SPL", "Fields, Filters and Time Ranges"] },
       { title: "Security with Splunk", role: "Senior SOC Analyst", color: "#65a637", lessons: ["Reports and Dashboards", "Alerts", "Investigating a Security Incident", "Splunk for Threat Hunting"] }
     ]},
+  { id: "qradar", name: "IBM QRadar", group: "siem", color: "#0f62fe", tags: ["SIEM", "AQL", "SOC"],
+    desc: "IBM's SIEM used by many large companies and SOC teams to collect logs, correlate events and raise offenses.",
+    note: "IBM offers QRadar certifications. Always check IBM's training site for the current exams before you book.",
+    levels: [
+      { title: "QRadar Basics", role: "SOC Analyst", color: "#78a9ff", lessons: ["What Is IBM QRadar?", "Log Sources and Data Collection", "Log Activity and Network Activity", "Searching with Filters and AQL"] },
+      { title: "Security with QRadar", role: "Senior SOC Analyst", color: "#0f62fe", lessons: ["Offenses: Investigating and Closing", "Rules and Building Blocks", "Reports and Dashboards", "Investigating a Security Incident"] }
+    ]},
   { id: "kali", name: "Kali Linux", group: "sectools", color: "#367bf0", tags: ["Penetration Testing", "Linux", "Ethical Hacking"],
     desc: "A Linux system full of security testing tools, used by penetration testers and security students.",
     note: "Use Kali only on your own lab or with written permission. OffSec's OSCP is the best-known exam built on it.",
@@ -655,7 +662,7 @@ var LEVEL52 = (function () {
 /* tools shown under a level (they also stay in the Tools section) */
 var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "xampp", "postman", "composer", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"],
-  "spec-analyst": ["sentinel", "splunk"], "spec-pentester": ["burp"] };
+  "spec-analyst": ["sentinel", "splunk", "qradar"], "spec-pentester": ["burp"] };
 function levelToolsBox(levelId) {
   var ids = LEVEL_TOOLS[levelId]; if (!ids) return null;
   var box = document.createElement("div"); box.className = "node-tools";
