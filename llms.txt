@@ -884,6 +884,39 @@
 - [Query Tuning and Execution Plans](https://10minitroadmap.com/learn/query-tuning-and-execution-plans/): To see how the database will run a query, use EXPLAIN (EXPLAIN QUERY PLAN in SQLite). The plan shows whether it will SCAN the whole table…
 - [Final Project: Build and Query a Bookshop Database](https://10minitroadmap.com/learn/final-project-build-and-query-a-bookshop-database/): Use everything from the course in one real project. Start with an empty bookshop.db and build four linked tables with primary keys, foreign…
 
+## Languages · JavaScript · Beginner
+
+- [What Is JavaScript? JavaScript for Absolute Beginners](https://10minitroadmap.com/learn/what-is-javascript-javascript-for-absolute-beginners/): What is JavaScript and why does every website use it? We compare HTML, CSS and JavaScript, see where JavaScript runs, and take a first look…
+- [JavaScript Setup: VS Code, Chrome and the Console](https://10minitroadmap.com/learn/javascript-setup-vs-code-chrome-and-the-console/): Set up everything you need to write JavaScript: VS Code, a browser and the DevTools console. Run your first commands and make a project…
+- [Your First JavaScript Program: script.js, console.log and alert](https://10minitroadmap.com/learn/your-first-javascript-program-script-js-console-log-and-alert/): Write your first real JavaScript program. Make a page, add a script.js file, connect it, and use console.log, alert and your first DOM…
+- [JavaScript Variables: let, const and var Explained](https://10minitroadmap.com/learn/javascript-variables-let-const-and-var-explained/): Variables are named boxes for data. Learn let and const, how to change a value, naming rules, and why we avoid var.
+- [JavaScript Data Types: Strings, Numbers, Booleans, null and undefined](https://10minitroadmap.com/learn/javascript-data-types-strings-numbers-booleans-null-and-undefined/): Learn the basic data types in JavaScript: strings, numbers and booleans, typeof, undefined and null, and the surprise when you add a string…
+- [JavaScript Operators and Math for Beginners](https://10minitroadmap.com/learn/javascript-operators-and-math-for-beginners/): Do maths in JavaScript: + - * /, remainder, powers, order of operations, shortcut operators and the Math helper. Then roll a dice.
+- [JavaScript Strings and Template Literals](https://10minitroadmap.com/learn/javascript-strings-and-template-literals/): Work with text in JavaScript: join strings, use template literals, length, indexes, upper and lower case, trim, includes, slice and replace.
+- [JavaScript if, else and Comparisons](https://10minitroadmap.com/learn/javascript-if-else-and-comparisons/): Teach your code to make decisions: comparison operators, === vs ==, if, else, else if, && || !, truthy and falsy, and the ternary operator.
+
+## Languages · JavaScript · Intermediate
+
+- [JavaScript Loops: for and while](https://10minitroadmap.com/learn/javascript-loops-for-and-while/): Repeat code with loops: the while loop, the for loop, counting in different ways, building text, break and continue.
+- [JavaScript Functions for Beginners](https://10minitroadmap.com/learn/javascript-functions-for-beginners/): Functions are reusable blocks of code. Learn parameters, return, default values, function expressions and arrow functions.
+- [JavaScript Arrays for Beginners](https://10minitroadmap.com/learn/javascript-arrays-for-beginners/): Store many values in one list. Make arrays, read items by position, push, pop, shift, unshift, find things, loop, join and split.
+- [JavaScript Objects for Beginners](https://10minitroadmap.com/learn/javascript-objects-for-beginners/): Group related data with objects: properties, dot notation, adding and deleting, methods, loops, arrays of objects and copies.
+- [JavaScript DOM Tutorial: Find and Change Page Elements](https://10minitroadmap.com/learn/javascript-dom-tutorial-find-and-change-page-elements/): The DOM is the page as JavaScript sees it. Find elements with querySelector, change text, HTML, styles, classes and attributes, and create…
+- [JavaScript Events: Clicks, Inputs and Forms](https://10minitroadmap.com/learn/javascript-events-clicks-inputs-and-forms/): Make pages react: addEventListener, click counters, toggles, reading input, the event object and form submit with preventDefault.
+- [JavaScript Array Methods: forEach, map, filter, find, reduce](https://10minitroadmap.com/learn/javascript-array-methods-foreach-map-filter-find-reduce/): The array methods every developer uses: forEach, map, filter, find, some, every, reduce and sort, plus chaining and data to the page.
+- [JavaScript Errors and Debugging with Chrome DevTools](https://10minitroadmap.com/learn/javascript-errors-and-debugging-with-chrome-devtools/): Bugs are normal. Read error messages, know the common error types, use console.log, breakpoints in the Sources panel, try and catch, and…
+
+## Languages · JavaScript · Advanced
+
+- [JavaScript Scope and Closures Explained](https://10minitroadmap.com/learn/javascript-scope-and-closures-explained/): Understand global, function and block scope, the scope chain, shadowing, the trouble with var, and closures with simple examples.
+- [Modern JavaScript: Arrow Functions, Destructuring, Spread and Modules](https://10minitroadmap.com/learn/modern-javascript-arrow-functions-destructuring-spread-and-modules/): Write modern JavaScript: arrow functions, destructuring objects and arrays, spread and rest, optional chaining, ?? and ES modules with…
+- [JavaScript Classes and this Explained](https://10minitroadmap.com/learn/javascript-classes-and-this-explained/): Build objects with classes: constructor, instances, this, methods, extends and super, getters and private fields.
+- [Async JavaScript: setTimeout, Callbacks and Promises](https://10minitroadmap.com/learn/async-javascript-settimeout-callbacks-and-promises/): Understand asynchronous JavaScript: one thing at a time, setTimeout, setInterval, callbacks, the event loop and promises.
+- [JavaScript async await and fetch: Load Data from an API](https://10minitroadmap.com/learn/javascript-async-await-and-fetch-load-data-from-an-api/): Load real data from the internet with fetch and async/await. See requests in the Network tab, show data on the page, handle errors and send…
+- [JavaScript JSON and Local Storage Tutorial](https://10minitroadmap.com/learn/javascript-json-and-local-storage-tutorial/): Save data that survives a reload: JSON format, JSON.stringify and JSON.parse, localStorage, the Application tab, dark mode and a saved list.
+- [Node.js and npm Basics for Beginners](https://10minitroadmap.com/learn/node-js-and-npm-basics-for-beginners/): Run JavaScript outside the browser with Node.js. Check the install, use the Node console, read and write files with fs, and install…
+- [JavaScript Project for Beginners: Build a To-Do App](https://10minitroadmap.com/learn/javascript-project-for-beginners-build-a-to-do-app/): Build a complete to-do app step by step with HTML, CSS and JavaScript: render from an array, add tasks, done and delete with event…
+
 ## Languages · PHP · Beginner
 
 - [What Is PHP? PHP for Beginners Explained Simply](https://10minitroadmap.com/learn/what-is-php-php-for-beginners-explained-simply/): PHP runs on the server and sends plain HTML to the browser.

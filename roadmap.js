@@ -738,6 +738,30 @@ const VIDEOS = {
   "quickassist.0.1": "WED8Ga0zuXI", // Quick Assist Tutorial for Beginners: Free Remote Help in Windows 11
   "bitwarden.0.1": "IZiN0Gdrk2o", // Bitwarden Tutorial for Beginners: Free Password Manager Step by Step
   "onepassword.0.1": "5-f1r2u2Jzo", // 1Password Tutorial for Beginners: Secret Key, Watchtower and Travel Mode
+  "lang.javascript.1.1": "cdQbFPKUpHo", // JavaScript: What Is JavaScript? JavaScript for Absolute Beginners
+  "lang.javascript.1.2": "6xWUTNUOKts", // JavaScript: JavaScript Setup: VS Code, Chrome and the Console
+  "lang.javascript.1.3": "qLujSjXzDZA", // JavaScript: Your First JavaScript Program: script.js, console.log and alert
+  "lang.javascript.1.4": "QEPQLRDhZIs", // JavaScript: JavaScript Variables: let, const and var Explained
+  "lang.javascript.1.5": "bj6CjUVTq24", // JavaScript: JavaScript Data Types: Strings, Numbers, Booleans, null and undefined
+  "lang.javascript.1.6": "Hk1C_M7unuI", // JavaScript: JavaScript Operators and Math for Beginners
+  "lang.javascript.1.7": "3w3cKeY7j7c", // JavaScript: JavaScript Strings and Template Literals
+  "lang.javascript.1.8": "BGKeAsVNoeY", // JavaScript: JavaScript if, else and Comparisons
+  "lang.javascript.2.1": "czUn3kkJ214", // JavaScript: JavaScript Loops: for and while
+  "lang.javascript.2.2": "qtJiLgx1vic", // JavaScript: JavaScript Functions for Beginners
+  "lang.javascript.2.3": "mzS_nwAZGrI", // JavaScript: JavaScript Arrays for Beginners
+  "lang.javascript.2.4": "a1sZZd7yvrA", // JavaScript: JavaScript Objects for Beginners
+  "lang.javascript.2.5": "tAaO_DUS--0", // JavaScript: JavaScript DOM Tutorial: Find and Change Page Elements
+  "lang.javascript.2.6": "kYgnftiPOP4", // JavaScript: JavaScript Events: Clicks, Inputs and Forms
+  "lang.javascript.2.7": "bhOEI2jErqs", // JavaScript: JavaScript Array Methods: forEach, map, filter, find, reduce
+  "lang.javascript.2.8": "1PbfYLyl0fI", // JavaScript: JavaScript Errors and Debugging with Chrome DevTools
+  "lang.javascript.3.1": "eKwMx_Abx8M", // JavaScript: JavaScript Scope and Closures Explained
+  "lang.javascript.3.2": "vAZ3hEZbXh8", // JavaScript: Modern JavaScript: Arrow Functions, Destructuring, Spread and Modules
+  "lang.javascript.3.3": "q6gsket4ugw", // JavaScript: JavaScript Classes and this Explained
+  "lang.javascript.3.4": "375IdDK42l0", // JavaScript: Async JavaScript: setTimeout, Callbacks and Promises
+  "lang.javascript.3.5": "lYDZ0u23_5o", // JavaScript: JavaScript async await and fetch: Load Data from an API
+  "lang.javascript.3.6": "ZN10BIQkYL8", // JavaScript: JavaScript JSON and Local Storage Tutorial
+  "lang.javascript.3.7": "O0lNycOYOOg", // JavaScript: Node.js and npm Basics for Beginners
+  "lang.javascript.3.8": "7O9tXvVPOqo", // JavaScript: JavaScript Project for Beginners: Build a To-Do App
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

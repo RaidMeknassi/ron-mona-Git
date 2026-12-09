@@ -162,7 +162,7 @@
       if (PF && !(lab && lab.video) && !labPage) {
         box.className = "lp-stage t-card"; var pd = el("div", "lp-card pf-lab");
         pd.appendChild(el("h3", "", "\uD83E\uDDEA Lab: practice with the files"));
-        pd.appendChild(el("p", "", "Download the files, open them in the tool below, then follow along with the video and try your own queries."));
+        pd.appendChild(el("p", "", "Download the files, open them in the tool below, then follow along with the video and try it yourself."));
         pd.appendChild(el("p", "pf-tool", "Tool: " + PF.tool));
         var pl = el("ul", "pf-list");
         PF.files.forEach(function (f) { var li = el("li"), a = el("a", "", "\u2B07 " + f.name); a.href = f.href; a.setAttribute("download", f.name); li.appendChild(a); li.appendChild(el("span", "", " \u2013 " + f.note)); pl.appendChild(li); });
