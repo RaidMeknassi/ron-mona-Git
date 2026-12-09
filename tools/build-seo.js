@@ -8,7 +8,7 @@ const stub = { document: { querySelector() { return null; }, getElementById() { 
   localStorage: { getItem() { return null; }, setItem() {} }, location: { search: "", href: "" }, navigator: {}, console, setTimeout() {}, setInterval() {}, addEventListener() {}, URLSearchParams };
 stub.window = stub; const ctx = vm.createContext(stub);
 let code = files.map(f => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n;\n");
-code += '\n;this.__d={AP:typeof APLUS_COURSE!=="undefined"?APLUS_COURSE:null,LG:typeof LANGS!=="undefined"?LANGS:[],LGL:typeof LANG_LEVELS!=="undefined"?LANG_LEVELS:[],VIDEOS,SUMMARIES,QUIZZES,LESSON_OBJECTIVES,LBL:typeof LBL!=="undefined"?LBL:{},LEVELS,IL:typeof INTERMEDIATE_LEVELS!=="undefined"?INTERMEDIATE_LEVELS:[],AL:typeof ADVANCED_LEVELS!=="undefined"?ADVANCED_LEVELS:[],TOOLS,ITIL:typeof ITIL_COURSE!=="undefined"?ITIL_COURSE:null,NP:typeof NETPLUS_COURSE!=="undefined"?NETPLUS_COURSE:null,SPEC:typeof SPEC_LESSONS!=="undefined"?SPEC_LESSONS:{},X:[typeof LEVEL55!=="undefined"?LEVEL55:null,typeof LEVEL54!=="undefined"?LEVEL54:null,typeof LEVEL52!=="undefined"?LEVEL52:null,typeof LEVEL53!=="undefined"?LEVEL53:null].filter(Boolean)};';
+code += '\n;this.__d={AP:typeof APLUS_COURSE!=="undefined"?APLUS_COURSE:null,TP:typeof TECHPLUS_COURSE!=="undefined"?TECHPLUS_COURSE:null,LG:typeof LANGS!=="undefined"?LANGS:[],LGL:typeof LANG_LEVELS!=="undefined"?LANG_LEVELS:[],VIDEOS,SUMMARIES,QUIZZES,LESSON_OBJECTIVES,LBL:typeof LBL!=="undefined"?LBL:{},LEVELS,IL:typeof INTERMEDIATE_LEVELS!=="undefined"?INTERMEDIATE_LEVELS:[],AL:typeof ADVANCED_LEVELS!=="undefined"?ADVANCED_LEVELS:[],TOOLS,ITIL:typeof ITIL_COURSE!=="undefined"?ITIL_COURSE:null,NP:typeof NETPLUS_COURSE!=="undefined"?NETPLUS_COURSE:null,SPEC:typeof SPEC_LESSONS!=="undefined"?SPEC_LESSONS:{},X:[typeof LEVEL55!=="undefined"?LEVEL55:null,typeof LEVEL54!=="undefined"?LEVEL54:null,typeof LEVEL52!=="undefined"?LEVEL52:null,typeof LEVEL53!=="undefined"?LEVEL53:null].filter(Boolean)};';
 vm.runInContext(code, ctx); const D = ctx.__d;
 
 /* ---------- where each lesson lives (first match wins) ---------- */
@@ -27,6 +27,7 @@ if (D.NP) D.NP.domains.forEach((d, i) => add("CompTIA Network+ (N10-009) · Doma
 D.TOOLS.forEach(t => t.levels.forEach((l, i) => add("Tools · " + t.name + (t.levels.length > 1 ? " · Level " + (i + 1) + ": " + l.title : ""), "tool.html?t=" + t.id, (l.lessons || []).concat(l.exam || []))));
 Object.keys(D.SPEC).forEach(n => add("Specialization · " + n, "spec.html", D.SPEC[n].lessons));
 /* added last so earlier page addresses never change */
+if (D.TP) D.TP.domains.forEach((d, i) => add("CompTIA Tech+ · " + (d.exam ? "Exam Assessment" : "Domain " + d.code + ": " + d.title), "comptia.html?d=" + (i + 1) + "#tech", d.lessons));
 if (D.AP) D.AP.domains.forEach((d, i) => add("CompTIA A+ · Core " + d.core + " · Domain " + d.code + ": " + d.title, "comptia.html?d=" + (i + 1) + "#a", d.lessons));
 D.LG.forEach(L => L.lv.forEach((rows, i) => add("Languages · " + L.name + " · " + (D.LGL[i] ? D.LGL[i].name : "Level " + (i + 1)), "language.html?l=" + L.id + "&v=" + (i + 1), rows)));
 

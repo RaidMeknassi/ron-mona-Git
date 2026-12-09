@@ -998,6 +998,531 @@ const APLUS_COURSE = {
   });
 })();
 
+/* ---- CompTIA Tech+ (FC0-U71) ---- */
+const TECHPLUS_COURSE = {
+ "id": "techplus",
+ "name": "CompTIA Tech+ (FC0-U71)",
+ "color": "#e8253f",
+ "desc": "The complete Tech+ course: every exam objective in short videos, grouped by the six official exam domains, with a quiz on every lesson, a domain quiz after each domain, practice exams and a full mock exam.",
+ "note": "Exam FC0-U71 \u00b7 up to 70 questions \u00b7 60 minutes \u00b7 passing score 650 (on a 100\u2013900 scale). The percentage on each domain is its weight in the exam.",
+ "examNote": "2 practice exams + 20-question quiz + 70-question mock",
+ "domains": [
+  {
+   "code": "1.0",
+   "title": "IT Concepts and Terminology",
+   "weight": "13%",
+   "color": "#38bdf8",
+   "desc": "Computing basics, notational systems (binary, hex, octal), units of measure and the troubleshooting methodology.",
+   "lessons": [
+    [
+     "tp.1.1",
+     "What Is Information Technology?",
+     "U1CuXNvzLro"
+    ],
+    [
+     "tp.1.2",
+     "How Computers Work",
+     "-x_WpS135sw"
+    ],
+    [
+     "tp.1.3",
+     "Understanding Computer Systems",
+     "h8DSGTl3c3U"
+    ],
+    [
+     "tp.1.4",
+     "Number Systems and Binary",
+     "S9jd7zOkkJU"
+    ],
+    [
+     "tp.1.5",
+     "Decimal, Hexadecimal and Octal",
+     "P3Gweu_4iHE"
+    ],
+    [
+     "tp.1.6",
+     "Converting Between Number Systems",
+     "rRsf5CFJHEU"
+    ],
+    [
+     "tp.1.7",
+     "Bits, Bytes and Storage Units",
+     "x3CccDc8FvQ"
+    ],
+    [
+     "tp.1.8",
+     "Speed Units",
+     "M1Dlu_yUuLc"
+    ],
+    [
+     "tp.1.9",
+     "The Troubleshooting Methodology",
+     "DJpnIvNEk-k"
+    ],
+    [
+     "tp.1.10",
+     "Troubleshooting in Practice",
+     "u4EJ3MoO4yY"
+    ],
+    [
+     "tp.1.q",
+     "Domain Quiz: IT Concepts and Terminology",
+     "eZ_GfQcRe5g",
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "2.0",
+   "title": "Infrastructure",
+   "weight": "24%",
+   "color": "#a78bfa",
+   "desc": "Computing devices, internal components, storage, peripherals and interfaces, virtualization and cloud, internet types, networking and wireless.",
+   "lessons": [
+    [
+     "tp.2.1",
+     "Types of Computing Devices",
+     "RGaA22OAZBg"
+    ],
+    [
+     "tp.2.2",
+     "Desktops, Workstations, Laptops and Mobile Devices",
+     "kAEmdw6vsrA"
+    ],
+    [
+     "tp.2.3",
+     "Servers and Data Centers",
+     "a1KFZV8KYzo"
+    ],
+    [
+     "tp.2.4",
+     "IoT, Smart Homes, Wearables, Consoles, VR and AR",
+     "4zhrUyXWqlA"
+    ],
+    [
+     "tp.2.5",
+     "Inside a Computer: Components and Motherboards",
+     "SCnIRuEkHPg"
+    ],
+    [
+     "tp.2.6",
+     "CPUs and Processing",
+     "SFaLtkY3XmI"
+    ],
+    [
+     "tp.2.7",
+     "RAM and Computer Memory",
+     "9DYhDBojX3A"
+    ],
+    [
+     "tp.2.8",
+     "GPUs and Network Interface Cards",
+     "6vdj_TK1eMg"
+    ],
+    [
+     "tp.2.9",
+     "BIOS, UEFI and Firmware",
+     "243uMI8WB7U"
+    ],
+    [
+     "tp.2.10",
+     "HDD vs SSD, SATA vs NVMe",
+     "Zgv_ZsjDfdY"
+    ],
+    [
+     "tp.2.11",
+     "RAM vs ROM, Volatile vs Non-Volatile",
+     "TbBdzUC4F8E"
+    ],
+    [
+     "tp.2.12",
+     "Local, Network and Cloud Storage",
+     "dB1oyW_s6y0"
+    ],
+    [
+     "tp.2.13",
+     "Peripherals: Monitors, Printers, Scanners and Input Devices",
+     "w33LYgjEwy8"
+    ],
+    [
+     "tp.2.14",
+     "Wired Interfaces: USB, HDMI, DisplayPort and Thunderbolt",
+     "Y3cDitG3_uU"
+    ],
+    [
+     "tp.2.15",
+     "Wireless Interfaces and Installing Peripherals",
+     "7O-YYoe6CSw"
+    ],
+    [
+     "tp.2.16",
+     "Virtualization, Virtual Machines and Hypervisors",
+     "9qCUfnnE-Hs"
+    ],
+    [
+     "tp.2.17",
+     "Cloud Computing: Service and Deployment Models",
+     "rkpILsLftg0"
+    ],
+    [
+     "tp.2.18",
+     "Computer Networks: LAN, WAN, WLAN, PAN, IP and MAC",
+     "_QzPR8ILptU"
+    ],
+    [
+     "tp.2.19",
+     "Routers, Switches, Firewalls, Modems and Internet Access",
+     "dSgtEAcPSt0"
+    ],
+    [
+     "tp.2.20",
+     "Wi-Fi Standards, Bands, Interference and Signal",
+     "_epaXGJwrN0"
+    ],
+    [
+     "tp.2.q",
+     "Domain Quiz: Infrastructure",
+     "3EzcCxCE1Pg",
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "3.0",
+   "title": "Applications and Software",
+   "weight": "18%",
+   "color": "#f59e0b",
+   "desc": "Operating systems, file systems, drivers and services, the command line, application software and licensing, browsers and AI.",
+   "lessons": [
+    [
+     "tp.3.1",
+     "What Is an Operating System and How It Works",
+     "EPgBBvB1on4"
+    ],
+    [
+     "tp.3.2",
+     "Windows, macOS and Linux",
+     "szcSKyYhcW0"
+    ],
+    [
+     "tp.3.3",
+     "Mobile, Server and Embedded Operating Systems",
+     "8MYVpdnyttI"
+    ],
+    [
+     "tp.3.4",
+     "File Systems: NTFS, FAT32 and exFAT",
+     "xKQb24beYP0"
+    ],
+    [
+     "tp.3.5",
+     "Files, Folders and Permissions",
+     "-IjzNzi7EaA"
+    ],
+    [
+     "tp.3.6",
+     "Drivers, Services and Processes",
+     "MGuoC5hvvgk"
+    ],
+    [
+     "tp.3.7",
+     "GUI versus Command Line",
+     "WnjSKpELDyg"
+    ],
+    [
+     "tp.3.8",
+     "Application Software, Installing and Licensing",
+     "muMj_0U3hWA"
+    ],
+    [
+     "tp.3.9",
+     "Productivity Software",
+     "w-aTASAPPn4"
+    ],
+    [
+     "tp.3.10",
+     "Collaboration: Email, Messaging and Video Calls",
+     "ntLBGl4Xdio"
+    ],
+    [
+     "tp.3.11",
+     "Web Browsers, Extensions, Cache and Private Mode",
+     "dT7NSZJnxm4"
+    ],
+    [
+     "tp.3.12",
+     "Browser Security, Password Managers, Sync and Certificates",
+     "8obYMSCBivk"
+    ],
+    [
+     "tp.3.13",
+     "Introduction to AI, Chatbots and Virtual Assistants",
+     "33fWNdZrcn0"
+    ],
+    [
+     "tp.3.14",
+     "Generative AI and AI-Generated Code",
+     "8VUcLiJhRyM"
+    ],
+    [
+     "tp.3.15",
+     "AI Predictions, Recommendations and Responsible Use",
+     "RoR9Dkx-TCg"
+    ],
+    [
+     "tp.3.q",
+     "Domain Quiz: Applications and Software",
+     "hs4EH1rKi0s",
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "4.0",
+   "title": "Software Development Concepts",
+   "weight": "13%",
+   "color": "#22c55e",
+   "desc": "Programming language categories, data types, variables and arrays, functions and objects, pseudocode, flowcharts, branching and loops.",
+   "lessons": [
+    [
+     "tp.4.1",
+     "Introduction to Software Development",
+     "MfkotnqL218"
+    ],
+    [
+     "tp.4.2",
+     "Programming Languages: Compiled vs Interpreted",
+     "gQVkwfAz69g"
+    ],
+    [
+     "tp.4.3",
+     "Scripting, Markup, Query and Assembly Languages",
+     "GRocjAFkpeQ"
+    ],
+    [
+     "tp.4.4",
+     "Data Types: Characters, Strings, Numbers and Boolean",
+     "0DVThugqIBM"
+    ],
+    [
+     "tp.4.5",
+     "Variables, Constants and Arrays",
+     "KauHNbh3BEA"
+    ],
+    [
+     "tp.4.6",
+     "Functions, Objects, Properties and Methods",
+     "nM7WVj2IeMM"
+    ],
+    [
+     "tp.4.7",
+     "Pseudocode, Flowcharts, Sequence and Comments",
+     "5au1T0OrNBw"
+    ],
+    [
+     "tp.4.8",
+     "Conditional Statements and Branching",
+     "VqT7uE_d56Y"
+    ],
+    [
+     "tp.4.9",
+     "Loops and Repetition",
+     "APL6aPJyngo"
+    ],
+    [
+     "tp.4.q",
+     "Domain Quiz: Software Development Concepts",
+     "lO_OsLlUm2c",
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "5.0",
+   "title": "Data and Database Fundamentals",
+   "weight": "13%",
+   "color": "#ec4899",
+   "desc": "The value of data, structured and unstructured data, databases, relational tables and keys, SQL, NoSQL, warehouses, lakes and backups.",
+   "lessons": [
+    [
+     "tp.5.1",
+     "What Is Data? Data versus Information and Its Value",
+     "aOrtE_2S64M"
+    ],
+    [
+     "tp.5.2",
+     "Collecting and Processing Data, Structured versus Unstructured",
+     "yswEuheqnfE"
+    ],
+    [
+     "tp.5.3",
+     "Databases and Database Management Systems",
+     "tnOvnSt-gC4"
+    ],
+    [
+     "tp.5.4",
+     "Relational Databases, Tables, Rows, Columns and Keys",
+     "ezlq38-Gz-A"
+    ],
+    [
+     "tp.5.5",
+     "SQL and Database Queries",
+     "NpQNsFfi9mk"
+    ],
+    [
+     "tp.5.6",
+     "Non-Relational Databases",
+     "zudRo_CRWVc"
+    ],
+    [
+     "tp.5.7",
+     "Data Warehouses and Data Lakes",
+     "IiHbKpp4RVE"
+    ],
+    [
+     "tp.5.8",
+     "Reports, Dashboards and Data Visualization",
+     "eJoMzoHtj00"
+    ],
+    [
+     "tp.5.9",
+     "Database Storage, Scalability, Backup and Recovery",
+     "7X78R2zKKAo"
+    ],
+    [
+     "tp.5.q",
+     "Domain Quiz: Data and Database Fundamentals",
+     null,
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "6.0",
+   "title": "Security",
+   "weight": "19%",
+   "color": "#ef4444",
+   "desc": "The CIA triad, threats and risk, authentication and authorization, device security, patching, passwords, MFA, encryption, HTTPS, phishing and Wi-Fi security.",
+   "lessons": [
+    [
+     "tp.6.1",
+     "Introduction to Cybersecurity and the CIA Triad",
+     "-kEhXku_3C0"
+    ],
+    [
+     "tp.6.2",
+     "Threats, Vulnerabilities and Risks",
+     "qbsVaRKfH9c"
+    ],
+    [
+     "tp.6.3",
+     "Authentication versus Authorization, Physical versus Logical Security",
+     "zAfPKxQNvbw"
+    ],
+    [
+     "tp.6.4",
+     "Securing Devices, Antivirus, Endpoint Protection and Firewalls",
+     "MAxwA46Oawc"
+    ],
+    [
+     "tp.6.5",
+     "Updates, Patching and Device Encryption",
+     "4bojdCqQvBI"
+    ],
+    [
+     "tp.6.6",
+     "Password Security and Password Managers",
+     "I-naccH4G0A"
+    ],
+    [
+     "tp.6.7",
+     "Multifactor Authentication and Biometrics",
+     "VuZZo174PKg"
+    ],
+    [
+     "tp.6.8",
+     "Encryption, Symmetric versus Asymmetric",
+     "b0D6dnryPVk"
+    ],
+    [
+     "tp.6.9",
+     "HTTPS and Digital Certificates",
+     "e9U7KcmwEIY"
+    ],
+    [
+     "tp.6.10",
+     "Safe Browsing, Phishing, Malware and Social Engineering",
+     "npi9e3Vb3Fw"
+    ],
+    [
+     "tp.6.11",
+     "Securing a Home Wi-Fi Network",
+     "ZilhIlnP638"
+    ],
+    [
+     "tp.6.q",
+     "Domain Quiz: Security",
+     null,
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "Exam",
+   "title": "Exam Assessment",
+   "weight": "",
+   "color": "#e8253f",
+   "desc": "Revision, two practice exams from the course, a 20-question practice quiz and a full 70-question mock exam in 60 minutes.",
+   "exam": true,
+   "lessons": [
+    [
+     "tp.e.1",
+     "Course Revision: All Six Domains",
+     null,
+     "video \u00b7 coming soon"
+    ],
+    [
+     "tp.e.2",
+     "Practice Exam 1",
+     null,
+     "16 questions \u00b7 all six domains"
+    ],
+    [
+     "tp.e.3",
+     "Practice Exam 2",
+     null,
+     "16 questions \u00b7 all six domains"
+    ],
+    [
+     "tp.e.4",
+     "Final Exam Preparation",
+     null,
+     "video \u00b7 coming soon"
+    ],
+    [
+     "tp.e.5",
+     "Practice Quiz: 20 Exam-Style Questions",
+     null,
+     "20 questions \u00b7 about 20 min"
+    ],
+    [
+     "tp.e.6",
+     "Full Mock Exam: 70 Questions in 60 Minutes",
+     null,
+     "70 questions \u00b7 60 min"
+    ]
+   ]
+  }
+ ]
+};
+(function () {
+  TECHPLUS_COURSE.domains.forEach(function (d, i) {
+    d.lessons.forEach(function (r, j) { if (r[2]) VIDEOS[r[0]] = r[2]; LBL[r[0]] = d.exam ? "E." + (j + 1) : (i + 1) + "." + (j + 1); });
+    COURSE_LEVELS.push({ id: "techplus-" + (i + 1), name: d.exam ? "Tech+" : "Tech+ · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
+      href: "comptia.html?d=" + (i + 1) + "#tech", group: "techplus", crumbs: [["Certifications", "certs.html"], ["CompTIA Tech+", "comptia.html#tech"]] });
+  });
+})();
+
 /* ---- tool lessons shown as lessons inside the beginner levels (they also stay in the Tools section) ----
    Level 5:   Job-Search Platforms  (LinkedIn, Glassdoor, Indeed)
    Level 5.1: Ticketing Systems     (ServiceNow, Jira Service Management: their beginner lessons)

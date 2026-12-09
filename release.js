@@ -57,7 +57,7 @@ function soonNote(text) { var d = document.createElement("div"); d.className = "
 
 /* certifications: only the ones with lessons on this site can be opened (ITIL Foundation for now) */
 function certLinkReady(href) {
-  if (/^(course\.html\?c=itil(#|$)|comptia\.html#(network|a)$)/.test(href || "")) return true;
+  if (/^(course\.html\?c=itil(#|$)|comptia\.html#(network|a|tech)$)/.test(href || "")) return true;
   /* a certification that points at a tool level (e.g. AB-900 -> Microsoft 365, l=1 is the second level) opens once that level has lessons */
   var m = /^tool\.html\?t=([a-z0-9]+)&l=(\d+)/.exec(href || "");
   if (m && typeof TOOLS !== "undefined") { var t = TOOLS.filter(function (x) { return x.id === m[1]; })[0]; return !!t && toolLevelReady(t, +m[2]); }

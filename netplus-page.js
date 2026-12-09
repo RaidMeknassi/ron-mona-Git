@@ -25,7 +25,7 @@ function renderNetplusCourse(main, course, hash) {
   drawTotal();
   main.appendChild(hero);
 
-  main.appendChild(el("p", "pyr-hint", C.parts ? "The exam domains of both exams. Click a card to see its lessons." : "The five exam domains, then the exam assessment. Click a card to see its lessons."));
+  main.appendChild(el("p", "pyr-hint", C.parts ? "The exam domains of both exams. Click a card to see its lessons." : "The " + (C.domains.length - 1) + " exam domains, then the exam assessment. Click a card to see its lessons."));
   var grid = el("section", "np-grid"); main.appendChild(grid);
   var panel = el("section", "tp-panel"); main.appendChild(panel);
 
@@ -36,7 +36,7 @@ function renderNetplusCourse(main, course, hash) {
     a.querySelector(".np-code").textContent = C.parts ? "C" + d.core + " · " + d.code : d.code; a.querySelector(".np-w").textContent = d.exam ? "Practice" : d.weight + " of exam"; if (d.exam) a.classList.add("np-exam");
     a.querySelector("h3").textContent = d.title; a.querySelector("p").textContent = d.desc;
     a.querySelector(".lv-bar i").style.width = (c / d.lessons.length * 100) + "%";
-    a.querySelector("small").textContent = d.exam ? "20-question quiz + 90-question mock exam" : d.lessons.length + " lessons · " + c + " done";
+    a.querySelector("small").textContent = d.exam ? (C.examNote || "20-question quiz + 90-question mock exam") : d.lessons.length + " lessons · " + c + " done";
     a.addEventListener("click", function (e) { e.preventDefault(); pick(i + 1, true); });
     grid.appendChild(a);
   }); }
@@ -47,7 +47,7 @@ function renderNetplusCourse(main, course, hash) {
     a.innerHTML = '<span class="ico"></span><span class="lc-body"><b></b><small></small></span><span class="lc-tags"></span><span class="lc-check">✓</span>';
     var ic = a.querySelector(".ico"); ic.innerHTML = '<img src="assets/lesson-icons/' + r[0] + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
     ic.querySelector("img").onerror = function () { ic.textContent = LBL[r[0]]; ic.style.fontWeight = "800"; ic.style.fontSize = "12px"; };
-    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = /^np\.6\./.test(r[0]) ? (r[0] === "np.6.2" ? "90 questions · 90 min" : "20 questions · about 20 min") : (/^ap\.e/.test(r[0]) ? r[3] : "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min"));
+    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = /^np\.6\./.test(r[0]) ? (r[0] === "np.6.2" ? "90 questions · 90 min" : "20 questions · about 20 min") : (/^(ap|tp)\.e|\.q$/.test(r[0]) ? r[3] : "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min"));
     lessonTags(r[0]).forEach(function (t) { a.querySelector(".lc-tags").appendChild(el("span", "tg " + t[1], t[0])); });
     return a;
   }

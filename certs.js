@@ -71,6 +71,7 @@
   C.forEach(function (c) { var id = c[1] === "CompTIA" && CT_ID[c[2]]; if (id) { c[5] = c[5] || "comptia.html#" + id; c[8] = "assets/comptia/" + id + ".png"; } });
   /* Network+ has a full course on the site: link to it and track its lessons (progress, ready, done) */
   if (typeof NETPLUS_COURSE !== "undefined") C.forEach(function (c) { if (c[1] === "CompTIA" && c[2] === "N+") { c[5] = "comptia.html#network"; c[7] = function () { var r = []; NETPLUS_COURSE.domains.forEach(function (d) { r = r.concat(d.lessons); }); return r; }; } });
+  if (typeof TECHPLUS_COURSE !== "undefined") C.forEach(function (c) { if (c[1] === "CompTIA" && c[2] === "Tech+") { c[5] = "comptia.html#tech"; c[7] = function () { var r = []; TECHPLUS_COURSE.domains.forEach(function (d) { r = r.concat(d.lessons); }); return r; }; } });
   if (typeof APLUS_COURSE !== "undefined") C.forEach(function (c) { if (c[1] === "CompTIA" && c[2] === "A+") { c[5] = "comptia.html#a"; c[7] = function () { var r = []; APLUS_COURSE.domains.forEach(function (d) { r = r.concat(d.lessons); }); return r; }; } });
   /* certifications from the tool pages (courses.js): each one links to its level on the tool page */
   if (typeof ITIL_COURSE !== "undefined") {
