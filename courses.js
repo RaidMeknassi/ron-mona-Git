@@ -297,10 +297,10 @@ const TOOLS = [
       { title: "Working with Docker", role: "Admin and DevOps", color: "#1d63ed", lessons: ["Writing a Dockerfile", "Volumes: Keeping Your Data", "Docker Networks and Ports", "Docker Compose: Many Containers Together", "Container Security Basics"] }
     ]},
   { id: "composer", name: "Composer", group: "apitools", color: "#885630", tags: ["Free", "PHP", "Packages"],
-    desc: "The package manager for PHP. Install ready-made libraries from Packagist and load them automatically in your project. One short lesson.",
+    desc: "The package manager for PHP. Install ready-made libraries from Packagist, load them automatically, keep them updated and start new projects. 4 short lessons.",
     note: "Composer has no certification. Every modern PHP project and framework uses it.",
     levels: [
-      { title: "Composer", role: "Getting started", color: "#885630", lessons: ["Composer for Beginners"] }
+      { title: "Composer from Zero to Hero", role: "Getting started", color: "#885630", lessons: ["What Is Composer?", "Install Composer and Add Your First Package", "composer.json, composer.lock and Autoloading", "Update, Remove, Scripts and Starting a Project"] }
     ]},
   { id: "postman", name: "Postman", group: "apitools", color: "#ff6c37", tags: ["APIs", "REST", "Testing"],
     desc: "The popular tool to send requests to APIs, read the answers and test that web services work.",

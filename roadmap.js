@@ -818,6 +818,10 @@ const VIDEOS = {
   "xampp.0.3": "hrShAkYfnUk", // XAMPP: Your First Local Website
   "xampp.0.4": "OMuhsfbF-0M", // XAMPP: PHP and MySQL in XAMPP
   "xampp.0.5": "gGVOV2OMlUQ", // XAMPP: Fixing Common XAMPP Problems and Staying Safe
+  "composer.0.1": "FGTEfoE1dB8", // Composer: What Is Composer?
+  "composer.0.2": "pAEERHiBcGI", // Composer: Install Composer and Add Your First Package
+  "composer.0.3": "ea7JH-RuL00", // Composer: composer.json, composer.lock and Autoloading
+  "composer.0.4": "07WYdj1phpM", // Composer: Update, Remove, Scripts and Starting a Project
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
