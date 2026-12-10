@@ -846,6 +846,15 @@ const VIDEOS = {
   "mysqlworkbench.1.2": "Eka21zFp_zE", // MySQL Workbench: Import and Export Data: CSV, Dump, Restore
   "mysqlworkbench.1.3": "7URHh_J4BGk", // MySQL Workbench: Users, Roles and Privileges
   "mysqlworkbench.1.4": "eMP94jOohh8", // MySQL Workbench: Server Status, Performance and Query Plans
+  "apache.0.1": "M-K5Y6ALxqw", // Apache: What Is a Web Server? Meet Apache
+  "apache.0.2": "C9rBr_uCJ7k", // Apache: Install Apache on Windows and Ubuntu Linux
+  "apache.0.3": "2D6oVlyneTc", // Apache: DocumentRoot: Serving Your First Website
+  "apache.0.4": "3L8aQlc7KAU", // Apache: httpd.conf: Reading the Main Config File
+  "apache.0.5": "jQ7KCSqA74k", // Apache: Start, Stop, Restart and Check Apache
+  "apache.1.1": "yGpumGZ28kQ", // Apache: Virtual Hosts: Many Websites on One Server
+  "apache.1.2": "q3CLJiZHN7s", // Apache: Logs: access.log and error.log
+  "apache.1.3": "EabuoiN-Yko", // Apache: Modules, .htaccess and URL Rewriting
+  "apache.1.4": "o-5hJtoXwgI", // Apache: HTTPS with SSL Certificates and Basic Hardening
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

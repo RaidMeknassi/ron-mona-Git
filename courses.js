@@ -407,12 +407,11 @@ const TOOLS = [
       { title: "XAMPP for Beginners", role: "Getting started", color: "#fb7a24", lessons: ["What Is XAMPP and Why Use a Local Server?", "Install XAMPP and Use the Control Panel", "Your First Local Website", "PHP and MySQL in XAMPP", "Fixing Common XAMPP Problems and Staying Safe"] }
     ]},
   { id: "apache", name: "Apache HTTP Server", group: "webserver", color: "#d22128", tags: ["Web Server", "Linux", "HTTPS"],
-    desc: "One of the most used web servers in the world. Admins install it, host websites on it, secure it with HTTPS and read its logs.",
+    desc: "One of the most used web servers in the world. Admins install it, host websites on it, secure it with HTTPS and read its logs. 9 short lessons on Windows and Ubuntu.",
     note: "Apache has no official certification. It is a hands-on skill: practise on your own Linux virtual machine. Linux certifications such as Linux+ and RHCSA cover parts of it.",
     levels: [
-      { title: "Apache Basics", role: "Getting started", color: "#f87171", lessons: ["What Is a Web Server and What Is Apache?", "Installing Apache on Linux", "Starting, Stopping and Checking the Apache Service", "Apache Folders and Configuration Files", "Hosting Your First Web Page"] },
-      { title: "Apache Administration", role: "Web and Linux Admin", color: "#d22128", lessons: ["Virtual Hosts: Many Websites on One Server", "Enabling HTTPS with TLS Certificates", "Apache Modules (mod_rewrite, mod_ssl and More)", "The .htaccess File and Redirects", "File Permissions and Users for Websites", "Reading Access and Error Logs"] },
-      { title: "Advanced Apache", role: "Senior Admin", color: "#991b1b", lessons: ["Apache as a Reverse Proxy", "Load Balancing with Apache", "Performance Tuning and Caching", "Hardening and Securing Apache", "Troubleshooting a Broken Website", "Apache vs Nginx: When to Use Which"] }
+      { title: "Apache Basics", role: "Getting started", color: "#f87171", lessons: ["What Is a Web Server? Meet Apache", "Install Apache on Windows and Ubuntu Linux", "DocumentRoot: Serving Your First Website", "httpd.conf: Reading the Main Config File", "Start, Stop, Restart and Check Apache"] },
+      { title: "Apache Administration", role: "Web and Linux Admin", color: "#d22128", lessons: ["Virtual Hosts: Many Websites on One Server", "Logs: access.log and error.log", "Modules, .htaccess and URL Rewriting", "HTTPS with SSL Certificates and Basic Hardening"] }
     ]}
 ];
 
