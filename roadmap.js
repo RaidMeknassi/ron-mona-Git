@@ -838,6 +838,14 @@ const VIDEOS = {
   "virtualbox.1.2": "j_Y7WIcqU_s", // VirtualBox: Networking Modes: NAT, Bridged, Host-only, Internal
   "virtualbox.1.3": "_LkCxWhDg64", // VirtualBox: Snapshots and Clones
   "virtualbox.1.4": "z3KU1aWl6kg", // VirtualBox: Export/Import (OVA) and Fixing Common Errors
+  "mysqlworkbench.0.1": "EBEtzsMCDow", // MySQL Workbench: What Is MySQL Workbench? Install and Connect
+  "mysqlworkbench.0.2": "8mfKpZcszBI", // MySQL Workbench: Tour: Navigator, SQL Editor, Results
+  "mysqlworkbench.0.3": "ywsCpGEwQfA", // MySQL Workbench: Create a Schema and Tables Without Code
+  "mysqlworkbench.0.4": "CaYKUw1zWJ4", // MySQL Workbench: Write and Run Queries, Edit Results
+  "mysqlworkbench.1.1": "f7xZKQWqAt4", // MySQL Workbench: EER Diagrams and Reverse Engineering
+  "mysqlworkbench.1.2": "Eka21zFp_zE", // MySQL Workbench: Import and Export Data: CSV, Dump, Restore
+  "mysqlworkbench.1.3": "7URHh_J4BGk", // MySQL Workbench: Users, Roles and Privileges
+  "mysqlworkbench.1.4": "eMP94jOohh8", // MySQL Workbench: Server Status, Performance and Query Plans
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

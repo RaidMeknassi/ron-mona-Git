@@ -316,11 +316,11 @@ const TOOLS = [
       { title: "phpMyAdmin for Beginners", role: "Getting started", color: "#6c78af", lessons: ["What Is phpMyAdmin? Log In and Take the Tour", "Create a Database and Tables", "Insert, Browse, Edit and Search Data", "The SQL Tab, Run Your Own Queries", "Import, Export, Backups and User Accounts"] }
     ]},
   { id: "mysqlworkbench", name: "MySQL Workbench", group: "dbtools", color: "#00758f", tags: ["Databases", "SQL", "Free"],
-    desc: "A free visual tool to connect to MySQL databases, design tables and run SQL queries.",
+    desc: "A free visual tool to connect to MySQL databases, design tables, run SQL, back up, secure and tune a database. 8 short lessons in 2 levels.",
     note: "MySQL Workbench has no certification. Oracle offers MySQL certifications if you want to go further.",
     levels: [
-      { title: "Workbench Basics", role: "Getting started", color: "#3aa7bf", lessons: ["What Is MySQL Workbench?", "Installing MySQL and Workbench", "Connecting to a Database", "Creating Tables and Adding Data", "Running Your First Queries"] },
-      { title: "Working with Databases", role: "Database Support", color: "#00758f", lessons: ["Designing a Database with Diagrams", "Users and Permissions", "Backup and Restore", "Finding Slow Queries"] }
+      { title: "Workbench Basics", role: "Getting started", color: "#3aa7bf", lessons: ["What Is MySQL Workbench? Install and Connect", "Tour: Navigator, SQL Editor, Results", "Create a Schema and Tables Without Code", "Write and Run Queries, Edit Results"] },
+      { title: "Working with Databases", role: "Database Support", color: "#00758f", lessons: ["EER Diagrams and Reverse Engineering", "Import and Export Data: CSV, Dump, Restore", "Users, Roles and Privileges", "Server Status, Performance and Query Plans"] }
     ]},
   { id: "nmap", name: "Nmap", group: "sectools", color: "#4b5563", tags: ["Scanning", "Security", "Free"],
     desc: "The classic free network scanner. Find devices on a network, see which ports are open and which services run on them. 20 lessons from your first scan to a full home network audit.",
