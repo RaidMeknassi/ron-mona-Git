@@ -275,11 +275,11 @@ const TOOLS = [
         lessons: [["wireshark.2.w1", "Where to Capture: Network Taps, SPAN Ports and Wi-Fi Monitor Mode"], ["wireshark.2.1", "The TCP Handshake and Connection Problems"], ["wireshark.2.2", "Retransmissions, Resets and Slow Networks"], ["wireshark.2.3", "Expert Information and Statistics"], ["wireshark.2.4", "Finding Suspicious Traffic and Exporting Objects"], ["wireshark.2.5", "Decrypting TLS and Working with Large Captures"], ["wireshark.2.6", "A Packet Analysis Workflow"]] }
     ]},
   { id: "virtualbox", name: "Oracle VirtualBox", group: "virtual", color: "#2f61b4", tags: ["Virtual Machines", "Free", "Home Lab"],
-    desc: "Free software that runs other operating systems as virtual machines on your own computer. The easiest way to build a home lab.",
+    desc: "Free software that runs other operating systems as virtual machines on your own computer. The easiest way to build a home lab. 8 short lessons from your first VM to snapshots, networking and troubleshooting.",
     note: "VirtualBox has no certification. It is the tool you use to practise Windows, Linux, Active Directory and security labs safely.",
     levels: [
-      { title: "VirtualBox Basics", role: "Getting started", color: "#6d93d6", lessons: ["What Is VirtualBox and Why Use It?", "Installing VirtualBox", "Creating Your First Virtual Machine", "Installing Windows or Linux in a VM", "Guest Additions, Shared Folders and Clipboard"] },
-      { title: "Building a Home Lab", role: "IT Support and Admin", color: "#2f61b4", lessons: ["Snapshots and Clones", "VirtualBox Network Modes: NAT, Bridged, Host-Only and Internal", "Building a Small Lab Network of VMs", "Importing and Exporting Appliances (OVA)", "Fixing Common VirtualBox Problems"] }
+      { title: "VirtualBox Basics", role: "Getting started", color: "#6d93d6", lessons: ["What Is VirtualBox and Why Use VMs?", "Install VirtualBox (and Turn On Virtualization in BIOS)", "Create Your First VM: Ubuntu", "Guest Additions: Full Screen, Clipboard, Shared Folders"] },
+      { title: "Building a Home Lab", role: "IT Support and Admin", color: "#2f61b4", lessons: ["A Windows VM for Practice", "Networking Modes: NAT, Bridged, Host-only, Internal", "Snapshots and Clones", "Export/Import (OVA) and Fixing Common Errors"] }
     ]},
   { id: "sysinternals", name: "Sysinternals Suite", group: "wintools", color: "#0078d4", tags: ["Windows", "Troubleshooting", "Security", "Free"],
     desc: "Free Microsoft tools that show what really happens inside Windows: processes, startup programs, files, memory, disks, network connections and security logs.",

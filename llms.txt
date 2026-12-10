@@ -602,6 +602,20 @@
 - [WCA Full Mock Exam and Review](https://10minitroadmap.com/learn/wca-full-mock-exam-and-review/): A 20-question mock exam in four parts: capture and filters, interface and statistics, protocols, and troubleshooting. Take it without…
 - [Booking the Exam and Exam Day Tips](https://10minitroadmap.com/learn/booking-the-exam-and-exam-day-tips/): Before you book, check the objectives and take the mock exam. Then follow the booking steps on the official Wireshark Foundation page, and…
 
+## Tools · Oracle VirtualBox · Level 1: VirtualBox Basics
+
+- [What Is VirtualBox and Why Use VMs?](https://10minitroadmap.com/learn/what-is-virtualbox-and-why-use-vms/): Learn what a virtual machine is, how VirtualBox works, and why IT learners use VMs every day.
+- [Install VirtualBox (and Turn On Virtualization in BIOS)](https://10minitroadmap.com/learn/install-virtualbox-and-turn-on-virtualization-in-bios/): Learn how to check that virtualization is turned on, switch it on in the BIOS or UEFI, and install VirtualBox on Windows 11.
+- [Create Your First VM: Ubuntu](https://10minitroadmap.com/learn/create-your-first-vm-ubuntu/): Learn how to create your first virtual machine and install Ubuntu Desktop in it, step by step.
+- [Guest Additions: Full Screen, Clipboard, Shared Folders](https://10minitroadmap.com/learn/guest-additions-full-screen-clipboard-shared-folders/): Learn how to install Guest Additions so your VM gets full screen, a shared clipboard, drag and drop and shared folders.
+
+## Tools · Oracle VirtualBox · Level 2: Building a Home Lab
+
+- [A Windows VM for Practice](https://10minitroadmap.com/learn/a-windows-vm-for-practice/): Learn how to download Windows 11 and install it in a VM you can use for practice.
+- [Networking Modes: NAT, Bridged, Host-only, Internal](https://10minitroadmap.com/learn/networking-modes-nat-bridged-host-only-internal/): Learn the four main network modes in VirtualBox: NAT, Bridged, Host-only and Internal, plus port forwarding, and when to use each one.
+- [Snapshots and Clones](https://10minitroadmap.com/learn/snapshots-and-clones/): Learn how to take, restore and delete snapshots, and how to clone a whole VM, with full and linked clones.
+- [Export/Import (OVA) and Fixing Common Errors](https://10minitroadmap.com/learn/export-import-ova-and-fixing-common-errors/): Learn how to export a VM as one OVA file and import it on another computer, and how to fix the six errors beginners meet most.
+
 ## Tools · Sysinternals Suite · Level 1: Sysinternals Basics
 
 - [What Is Sysinternals?](https://10minitroadmap.com/learn/what-is-sysinternals/): The Sysinternals Suite is a free collection of Windows tools from Microsoft, started by Mark Russinovich and Bryce Cogswell. The tools show…

@@ -830,6 +830,14 @@ const VIDEOS = {
   "postman.1.2": "sg5wd0TC4AQ", // Postman: Postman Variables and Environments Explained
   "postman.1.3": "ZXEEj_Qu4gE", // Postman: Postman Authorization: API Keys, Bearer Tokens and Basic Auth
   "postman.1.4": "riFKQC5FMzg", // Postman: Postman Tests, Collection Runner and Sharing for Beginners
+  "virtualbox.0.1": "7eDvt9haRBQ", // VirtualBox: What Is VirtualBox and Why Use VMs?
+  "virtualbox.0.2": "da5v84O6ebQ", // VirtualBox: Install VirtualBox (and Turn On Virtualization in BIOS)
+  "virtualbox.0.3": "gRNMbUw7B2I", // VirtualBox: Create Your First VM: Ubuntu
+  "virtualbox.0.4": "nw10bsiLl6Q", // VirtualBox: Guest Additions: Full Screen, Clipboard, Shared Folders
+  "virtualbox.1.1": "g5NbvBfp8GY", // VirtualBox: A Windows VM for Practice
+  "virtualbox.1.2": "j_Y7WIcqU_s", // VirtualBox: Networking Modes: NAT, Bridged, Host-only, Internal
+  "virtualbox.1.3": "_LkCxWhDg64", // VirtualBox: Snapshots and Clones
+  "virtualbox.1.4": "z3KU1aWl6kg", // VirtualBox: Export/Import (OVA) and Fixing Common Errors
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
