@@ -713,6 +713,7 @@
 - [Data Warehouses and Data Lakes](https://10minitroadmap.com/learn/data-warehouses-and-data-lakes/): Operational databases handle everyday transactions, while analysis of large amounts of history is done elsewhere. A data warehouse stores…
 - [Reports, Dashboards and Data Visualization](https://10minitroadmap.com/learn/reports-dashboards-and-data-visualization/): Data visualization shows data as charts, graphs and maps, so patterns are easy to see. A report answers a specific question for a specific…
 - [Database Storage, Scalability, Backup and Recovery](https://10minitroadmap.com/learn/database-storage-scalability-backup-and-recovery/): Databases can be stored locally, on network storage, in the cloud, or in a hybrid mix. Scaling up adds power to one server. Scaling out…
+- [Domain Quiz: Data and Database Fundamentals](https://10minitroadmap.com/learn/domain-quiz-data-and-database-fundamentals/): Check your knowledge of the Data and Database Fundamentals domain with 10 exam-style questions.
 
 ## CompTIA Tech+ · Domain 6.0: Security
 
@@ -727,6 +728,13 @@
 - [HTTPS and Digital Certificates](https://10minitroadmap.com/learn/https-and-digital-certificates/): HTTPS is HTTP with T L S encryption, and it uses port four four three. It gives confidentiality, integrity and authentication of the…
 - [Safe Browsing, Phishing, Malware and Social Engineering](https://10minitroadmap.com/learn/safe-browsing-phishing-malware-and-social-engineering/): Social engineering tricks people, using urgency, authority, fear and curiosity. Phishing uses fake emails, and vishing, smishing and…
 - [Securing a Home Wi-Fi Network](https://10minitroadmap.com/learn/securing-a-home-wi-fi-network/): Change the router's default admin password first. Use W P A three, or W P A two with A E S, and never W E P. Use a long Wi-Fi passphrase…
+- [Domain Quiz: Security](https://10minitroadmap.com/learn/domain-quiz-security/): Check your knowledge of the Security domain with 10 exam-style questions.
+
+## CompTIA Tech+ · Exam Assessment
+
+- [Course Revision: All Six Domains](https://10minitroadmap.com/learn/course-revision-all-six-domains/): Revise the key terms of all six domains.
+- [Practice Exam 2](https://10minitroadmap.com/learn/practice-exam-2/): Answer 16 more exam-style questions from all six domains.
+- [Final Exam Preparation](https://10minitroadmap.com/learn/final-exam-preparation/): Know the exam format, question types and time management.
 
 ## CompTIA A+ · Core 1 · Domain 1.0: Mobile Devices
 

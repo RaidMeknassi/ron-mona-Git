@@ -1396,12 +1396,8 @@ const TECHPLUS_COURSE = {
      "Database Storage, Scalability, Backup and Recovery",
      "7X78R2zKKAo"
     ],
-    [
-     "tp.5.q",
-     "Domain Quiz: Data and Database Fundamentals",
-     null,
-     "10 exam-style questions"
-    ]
+    ["tp.5.q", "Domain Quiz: Data and Database Fundamentals", "rEHxBGR1nH4",
+     "10 exam-style questions"]
    ]
   },
   {
@@ -1466,12 +1462,8 @@ const TECHPLUS_COURSE = {
      "Securing a Home Wi-Fi Network",
      "ZilhIlnP638"
     ],
-    [
-     "tp.6.q",
-     "Domain Quiz: Security",
-     null,
-     "10 exam-style questions"
-    ]
+    ["tp.6.q", "Domain Quiz: Security", "NhNWaP9NQt4",
+     "10 exam-style questions"]
    ]
   },
   {
@@ -1482,30 +1474,15 @@ const TECHPLUS_COURSE = {
    "desc": "Revision, two practice exams from the course, a 20-question practice quiz and a full 70-question mock exam in 60 minutes.",
    "exam": true,
    "lessons": [
-    [
-     "tp.e.1",
-     "Course Revision: All Six Domains",
-     null,
-     "video \u00b7 coming soon"
-    ],
+    ["tp.e.1", "Course Revision: All Six Domains", "CjZqrD-QQ2E", "video · revision of all six domains"],
     [
      "tp.e.2",
      "Practice Exam 1",
      null,
      "16 questions \u00b7 all six domains"
     ],
-    [
-     "tp.e.3",
-     "Practice Exam 2",
-     null,
-     "16 questions \u00b7 all six domains"
-    ],
-    [
-     "tp.e.4",
-     "Final Exam Preparation",
-     null,
-     "video \u00b7 coming soon"
-    ],
+    ["tp.e.3", "Practice Exam 2", "H-YJEVkUpEw", "video + 16 questions · all six domains"],
+    ["tp.e.4", "Final Exam Preparation", "HzrororFt4o", "video · exam day tips"],
     [
      "tp.e.5",
      "Practice Quiz: 20 Exam-Style Questions",
