@@ -669,6 +669,14 @@
 - [Nmap Exam Questions: Security+ and CEH Practice](https://10minitroadmap.com/learn/nmap-exam-questions-security-and-ceh-practice/): Practise ten Nmap questions in the style of CompTIA Security+ and CEH exams, with clear explanations, plus exam tips for scan types, port…
 - [Nmap Lab: Audit Your Home Network Step by Step](https://10minitroadmap.com/learn/nmap-lab-audit-your-home-network-step-by-step/): A full hands-on lab: find your network, discover every device, scan ports and versions, review each device, check your router, look for…
 
+## Tools · XAMPP
+
+- [What Is XAMPP and Why Use a Local Server?](https://10minitroadmap.com/learn/what-is-xampp-and-why-use-a-local-server/): Learn what XAMPP is, what a local server is, and why beginners use one to learn PHP and databases.
+- [Install XAMPP and Use the Control Panel](https://10minitroadmap.com/learn/install-xampp-and-use-the-control-panel/): Learn how to download and install XAMPP on Windows and use every button of the XAMPP Control Panel.
+- [Your First Local Website](https://10minitroadmap.com/learn/your-first-local-website/): Learn how to build your first local website in the htdocs folder and open HTML and PHP pages at localhost.
+- [PHP and MySQL in XAMPP](https://10minitroadmap.com/learn/php-and-mysql-in-xampp/): Learn how to create a database and table in phpMyAdmin and show the data on a PHP page with PDO.
+- [Fixing Common XAMPP Problems and Staying Safe](https://10minitroadmap.com/learn/fixing-common-xampp-problems-and-staying-safe/): Learn how to fix the most common XAMPP problems (port 80 busy, MySQL will not start, errors, upload limits) and keep your setup safe.
+
 ## CompTIA Tech+ · Domain 1.0: IT Concepts and Terminology
 
 - [What Is Information Technology?](https://10minitroadmap.com/learn/what-is-information-technology-tp-1-1/): Information Technology is the use of computers, software, networks and digital systems to manage information. Information is data with…

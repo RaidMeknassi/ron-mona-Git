@@ -401,10 +401,10 @@ const TOOLS = [
       { title: "Testing Web Apps", role: "Web Security Tester", color: "#ff6633", lessons: ["Finding SQL Injection in a Lab", "Finding Cross-Site Scripting (XSS)", "Intruder and Automated Tests", "Writing Up a Web Vulnerability"] }
     ]},
   { id: "xampp", name: "XAMPP", group: "webserver", color: "#fb7a24", tags: ["Free", "Local Server", "PHP"],
-    desc: "A free package that installs Apache, PHP and MySQL on your own PC, so you can build and test websites locally. One short lesson.",
+    desc: "A free package that installs Apache, PHP, MariaDB/MySQL and phpMyAdmin on your own PC, so you can build and test websites locally. 5 short lessons on Windows.",
     note: "XAMPP has no certification. It is the easiest way to get a local web server for practice.",
     levels: [
-      { title: "XAMPP", role: "Getting started", color: "#fb7a24", lessons: ["XAMPP for Beginners"] }
+      { title: "XAMPP for Beginners", role: "Getting started", color: "#fb7a24", lessons: ["What Is XAMPP and Why Use a Local Server?", "Install XAMPP and Use the Control Panel", "Your First Local Website", "PHP and MySQL in XAMPP", "Fixing Common XAMPP Problems and Staying Safe"] }
     ]},
   { id: "apache", name: "Apache HTTP Server", group: "webserver", color: "#d22128", tags: ["Web Server", "Linux", "HTTPS"],
     desc: "One of the most used web servers in the world. Admins install it, host websites on it, secure it with HTTPS and read its logs.",
