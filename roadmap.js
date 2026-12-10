@@ -822,6 +822,14 @@ const VIDEOS = {
   "composer.0.2": "pAEERHiBcGI", // Composer: Install Composer and Add Your First Package
   "composer.0.3": "ea7JH-RuL00", // Composer: composer.json, composer.lock and Autoloading
   "composer.0.4": "07WYdj1phpM", // Composer: Update, Remove, Scripts and Starting a Project
+  "postman.0.1": "OqGwl5oYq4Y", // Postman: What Is an API? What Is Postman? Explained Simply for Beginners
+  "postman.0.2": "IWu4mge4TUE", // Postman: How to Install Postman and Send Your First API Request
+  "postman.0.3": "VKBiwpIOd74", // Postman: HTTP Methods and Status Codes in Postman: GET, POST, PUT, PATCH, DELETE
+  "postman.0.4": "lHGRlUeA4fY", // Postman: Postman Params, Headers and Request Bodies for Beginners
+  "postman.1.1": "5KH4xI9Xr54", // Postman: Postman Collections and Folders: Organise Your API Requests
+  "postman.1.2": "sg5wd0TC4AQ", // Postman: Postman Variables and Environments Explained
+  "postman.1.3": "ZXEEj_Qu4gE", // Postman: Postman Authorization: API Keys, Bearer Tokens and Basic Auth
+  "postman.1.4": "riFKQC5FMzg", // Postman: Postman Tests, Collection Runner and Sharing for Beginners
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

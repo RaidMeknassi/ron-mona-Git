@@ -303,11 +303,11 @@ const TOOLS = [
       { title: "Composer from Zero to Hero", role: "Getting started", color: "#885630", lessons: ["What Is Composer?", "Install Composer and Add Your First Package", "composer.json, composer.lock and Autoloading", "Update, Remove, Scripts and Starting a Project"] }
     ]},
   { id: "postman", name: "Postman", group: "apitools", color: "#ff6c37", tags: ["APIs", "REST", "Testing"],
-    desc: "The popular tool to send requests to APIs, read the answers and test that web services work.",
+    desc: "The popular tool to send requests to APIs, read the answers and test that web services work. 8 short lessons from your first request to automated tests.",
     note: "Postman offers free learning badges. It is used by developers, testers and support engineers who work with APIs.",
     levels: [
-      { title: "Postman Basics", role: "Getting started", color: "#ff9a73", lessons: ["What Is Postman?", "Sending Your First GET Request", "POST, PUT and DELETE Requests", "Headers, Status Codes and JSON Answers"] },
-      { title: "Testing APIs", role: "Support and Developer", color: "#ff6c37", lessons: ["API Keys and Authentication", "Collections and Environments", "Writing Simple Tests", "Troubleshooting a Failing API"] }
+      { title: "Postman Basics", role: "Getting started", color: "#ff9a73", lessons: ["What Is an API? What Is Postman? Explained Simply for Beginners", "How to Install Postman and Send Your First API Request", "HTTP Methods and Status Codes in Postman: GET, POST, PUT, PATCH, DELETE", "Postman Params, Headers and Request Bodies for Beginners"] },
+      { title: "Working Like a Pro", role: "Support and Developer", color: "#ff6c37", lessons: ["Postman Collections and Folders: Organise Your API Requests", "Postman Variables and Environments Explained", "Postman Authorization: API Keys, Bearer Tokens and Basic Auth", "Postman Tests, Collection Runner and Sharing for Beginners"] }
     ]},
   { id: "phpmyadmin", name: "phpMyAdmin", group: "dbtools", color: "#6c78af", tags: ["Free", "MySQL", "Web Based"],
     desc: "A free web tool to manage MySQL and MariaDB databases in the browser: create databases and tables, add and search data, run SQL, back up and manage users. It comes with XAMPP. 5 short lessons.",
