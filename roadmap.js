@@ -808,6 +808,11 @@ const VIDEOS = {
   "nmap.2.4": "a3O-3g3uVrw", // Nmap: Nmap in Penetration Testing: Workflow for Beginners
   "nmap.2.5": "9oAqYOW48rw", // Nmap: Nmap Exam Questions: Security+ and CEH Practice
   "nmap.2.6": "E5ni6zWDSkY", // Nmap: Nmap Lab: Audit Your Home Network Step by Step
+  "phpmyadmin.0.1": "g5bXliLGXLw", // phpMyAdmin: What Is phpMyAdmin? Log In and Take the Tour
+  "phpmyadmin.0.2": "akdbFj3zlkY", // phpMyAdmin: Create a Database and Tables
+  "phpmyadmin.0.3": "6OUK_5fIzrE", // phpMyAdmin: Insert, Browse, Edit and Search Data
+  "phpmyadmin.0.4": "_bCwHj8ftBU", // phpMyAdmin: The SQL Tab, Run Your Own Queries
+  "phpmyadmin.0.5": "1jTuIQvu-Lw", // phpMyAdmin: Import, Export, Backups and User Accounts
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

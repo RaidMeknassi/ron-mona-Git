@@ -310,10 +310,10 @@ const TOOLS = [
       { title: "Testing APIs", role: "Support and Developer", color: "#ff6c37", lessons: ["API Keys and Authentication", "Collections and Environments", "Writing Simple Tests", "Troubleshooting a Failing API"] }
     ]},
   { id: "phpmyadmin", name: "phpMyAdmin", group: "dbtools", color: "#6c78af", tags: ["Free", "MySQL", "Web Based"],
-    desc: "A free web tool to manage MySQL databases in the browser: create databases and tables, add data and run SQL. It comes with XAMPP. One short lesson.",
+    desc: "A free web tool to manage MySQL and MariaDB databases in the browser: create databases and tables, add and search data, run SQL, back up and manage users. It comes with XAMPP. 5 short lessons.",
     note: "phpMyAdmin has no certification. It is a common tool on web hosting and in small companies.",
     levels: [
-      { title: "phpMyAdmin", role: "Getting started", color: "#6c78af", lessons: ["phpMyAdmin for Beginners"] }
+      { title: "phpMyAdmin for Beginners", role: "Getting started", color: "#6c78af", lessons: ["What Is phpMyAdmin? Log In and Take the Tour", "Create a Database and Tables", "Insert, Browse, Edit and Search Data", "The SQL Tab, Run Your Own Queries", "Import, Export, Backups and User Accounts"] }
     ]},
   { id: "mysqlworkbench", name: "MySQL Workbench", group: "dbtools", color: "#00758f", tags: ["Databases", "SQL", "Free"],
     desc: "A free visual tool to connect to MySQL databases, design tables and run SQL queries.",
