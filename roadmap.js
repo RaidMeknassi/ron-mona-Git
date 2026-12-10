@@ -788,6 +788,26 @@ const VIDEOS = {
   "microsoft365.1.24": "wn-TKAJ9Gxw", // AB-900: Creating Your First Copilot Agent
   "microsoft365.1.25": "wNY-1qmia9s", // AB-900: Agent Access, Approval and Monitoring
   "microsoft365.1.26": "w0E-_y0ra9U", // AB-900: AB-900 Exam Guide: Format, Domains and Study Plan
+  "nmap.0.1": "9k_CYbvaOHs", // Nmap: What Is Nmap? Nmap Explained for Beginners
+  "nmap.0.2": "uBYg36GQV3w", // Nmap: How to Install Nmap and Zenmap on Windows and Linux
+  "nmap.0.3": "ZjSe528WKg8", // Nmap: Your First Nmap Scan: Step by Step for Beginners
+  "nmap.0.4": "Q3ASMLFCDcM", // Nmap: Nmap Port States Explained: Open, Closed and Filtered
+  "nmap.0.5": "kF6KAkvUHRY", // Nmap: Zenmap Tutorial for Beginners: Nmap with a Graphical Interface
+  "nmap.0.6": "1kv4EaQiK2I", // Nmap: Nmap Host Discovery: Find Live Hosts with a Ping Scan
+  "nmap.0.7": "lI_xK4cdH5w", // Nmap: Nmap Targets and Ports: Choose What to Scan
+  "nmap.1.1": "l7RBVykDd98", // Nmap: Nmap Scan Types: SYN vs Connect vs UDP Scan
+  "nmap.1.2": "4mEmAzPBz4I", // Nmap: Nmap Version Detection: Find Services and Versions with -sV
+  "nmap.1.3": "ZVvwFg_3rcc", // Nmap: Nmap OS Detection and the Aggressive Scan (-O and -A)
+  "nmap.1.4": "Zjm5YMSoRtk", // Nmap: Nmap Timing and Speed: T0 to T5 Templates Explained
+  "nmap.1.5": "prRas_AClP0", // Nmap: Save and Compare Nmap Scans: Output Formats and Ndiff
+  "nmap.1.6": "r_ogXYpdPyY", // Nmap: Nmap Scripting Engine (NSE) for Beginners
+  "nmap.1.7": "6cygsBi7OZI", // Nmap: Find Vulnerabilities with Nmap NSE Scripts (vuln and vulners)
+  "nmap.2.1": "56K4v7V1pho", // Nmap: Nmap and Firewalls: Filtered Ports Explained
+  "nmap.2.2": "rPjGxvykpYE", // Nmap: Zenmap Topology and Profiles: Map Your Network Visually
+  "nmap.2.3": "twHROr51_N4", // Nmap: Nmap for the Blue Team: Audit Your Own Network
+  "nmap.2.4": "a3O-3g3uVrw", // Nmap: Nmap in Penetration Testing: Workflow for Beginners
+  "nmap.2.5": "9oAqYOW48rw", // Nmap: Nmap Exam Questions: Security+ and CEH Practice
+  "nmap.2.6": "E5ni6zWDSkY", // Nmap: Nmap Lab: Audit Your Home Network Step by Step
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

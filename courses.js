@@ -323,11 +323,12 @@ const TOOLS = [
       { title: "Working with Databases", role: "Database Support", color: "#00758f", lessons: ["Designing a Database with Diagrams", "Users and Permissions", "Backup and Restore", "Finding Slow Queries"] }
     ]},
   { id: "nmap", name: "Nmap", group: "sectools", color: "#4b5563", tags: ["Scanning", "Security", "Free"],
-    desc: "The classic free network scanner. Find devices on a network, see which ports are open and which services run on them.",
-    note: "Only scan networks you own or have written permission to test. Nmap has no certification of its own; it is used in Security+, CySA+ and PenTest+.",
+    desc: "The classic free network scanner. Find devices on a network, see which ports are open and which services run on them. 20 lessons from your first scan to a full home network audit.",
+    note: "Only scan networks you own or have written permission to test. scanme.nmap.org is the practice host the Nmap project allows. Nmap has no certification of its own; it appears in Security+, CySA+, PenTest+ and CEH.",
     levels: [
-      { title: "Nmap Basics", role: "Getting started", color: "#9ca3af", lessons: ["What Is Nmap and Is It Legal?", "Installing Nmap and Zenmap", "Finding Devices on Your Network", "Scanning Open Ports"] },
-      { title: "Using Nmap for Security", role: "Security Analyst", color: "#4b5563", lessons: ["Finding Services and Versions", "Detecting the Operating System", "Nmap Scripts (NSE)", "Reading Results and Writing a Short Report"] }
+      { title: "Nmap Basics", role: "Getting started", color: "#9ca3af", lessons: ["What Is Nmap? Nmap Explained for Beginners", "How to Install Nmap and Zenmap on Windows and Linux", "Your First Nmap Scan: Step by Step for Beginners", "Nmap Port States Explained: Open, Closed and Filtered", "Zenmap Tutorial for Beginners: Nmap with a Graphical Interface", "Nmap Host Discovery: Find Live Hosts with a Ping Scan", "Nmap Targets and Ports: Choose What to Scan"] },
+      { title: "Deeper Scanning", role: "IT and Security", color: "#6b7280", lessons: ["Nmap Scan Types: SYN vs Connect vs UDP Scan", "Nmap Version Detection: Find Services and Versions with -sV", "Nmap OS Detection and the Aggressive Scan (-O and -A)", "Nmap Timing and Speed: T0 to T5 Templates Explained", "Save and Compare Nmap Scans: Output Formats and Ndiff", "Nmap Scripting Engine (NSE) for Beginners", "Find Vulnerabilities with Nmap NSE Scripts (vuln and vulners)"] },
+      { title: "Nmap for Security Work", role: "Security Analyst / Pentester", color: "#4b5563", lessons: ["Nmap and Firewalls: Filtered Ports Explained", "Zenmap Topology and Profiles: Map Your Network Visually", "Nmap for the Blue Team: Audit Your Own Network", "Nmap in Penetration Testing: Workflow for Beginners", "Nmap Exam Questions: Security+ and CEH Practice", "Nmap Lab: Audit Your Home Network Step by Step"] }
     ]},
   { id: "intune", name: "Microsoft Intune", group: "endpoint", color: "#0078d4", tags: ["Devices", "Cloud", "Security"],
     desc: "Microsoft's cloud tool to manage and secure company laptops and phones: apps, updates, policies and compliance.",
