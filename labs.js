@@ -276,13 +276,88 @@
     draw();
   }
 
+  /* ================= help desk: a pretend ticketing tool ("ServiceDesk") ================= */
+  function runDesk(lab, root) {
+    var DG = ["Service Desk", "Desktop Support", "Network Team", "Server Team", "Security Operations"];
+    var CATS = ["Account and password", "Computer performance", "Email and security", "Files and permissions", "Network and internet", "Phone and mobile", "Printing", "Software installation"];
+    var CODES = ["Solved (Permanently)", "Solved (Work Around)", "Solved Remotely", "Not Solved (Not Reproducible)"];
+    var S = lab.tickets.map(function (t) { return { t: t, me: false, cat: "", group: "Service Desk", log: [{ who: t.caller, kind: "Opened", text: "Incident opened by the caller through the self-service portal." }], did: {}, bad: 0, code: "", sol: -1, notes: "", draft: "", fin: null }; });
+    var view = "open", cur = -1, msg = "", max = S.length * 6, ended = false;
+    function total() { return S.reduce(function (a, s) { return a + (s.fin ? s.fin.score : 0); }, 0); }
+    function stateOf(s) { return s.fin ? (s.fin.how === "escalate" ? "Assigned: " + s.group : "Resolved") : s.me ? "In Progress" : "New"; }
+    function rows() { return S.filter(function (s) { return view === "all" || (view === "open" && !s.fin) || (view === "mine" && s.me && !s.fin) || (view === "done" && s.fin); }); }
+    function sel(name, opts, val, dis, blank) { return '<select data-f="' + name + '"' + (dis ? " disabled" : "") + '>' + (blank ? '<option value="">-- None --</option>' : "") + opts.map(function (o, i) { var v = name === "sol" ? i : o; return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select>'; }
+    function clock(s, i) { var m = s.t.hm + i * 3; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+    function list() {
+      var r = rows(), names = { open: "Open", mine: "Assigned to me", done: "Resolved or handed over", all: "All" };
+      return '<div class="sd-bar"><b>Incidents</b><span class="sd-crumb">' + names[view] + ' · ' + r.length + ' record' + (r.length === 1 ? "" : "s") + '</span></div>' +
+        '<table class="sd-table"><thead><tr><th>Number</th><th>Opened</th><th>Caller</th><th>Short description</th><th>Priority</th><th>State</th><th>Assignment group</th><th>Assigned to</th></tr></thead><tbody>' +
+        (r.length ? r.map(function (s) { var t = s.t; return '<tr data-open="' + S.indexOf(s) + '"><td><a>' + t.num + '</a></td><td>Today ' + clock(s, 0) + '</td><td>' + esc(t.caller) + '</td><td>' + esc(t.short) + '</td><td><span class="sd-pri p' + t.pri.charAt(0) + '">' + t.pri + '</span></td><td>' + esc(stateOf(s)) + '</td><td>' + esc(s.group) + '</td><td>' + (s.me && !(s.fin && s.fin.how === "escalate") ? "You" : '<i>(empty)</i>') + '</td></tr>'; }).join("") : '<tr><td colspan="8" class="sd-none">No records to display</td></tr>') +
+        '</tbody></table><p class="sd-help">Click a ticket number to open it. Take the ticket, investigate, then resolve it or hand it over to the right team.</p>';
+    }
+    function form() {
+      var s = S[cur], t = s.t, d = !!s.fin;
+      return '<div class="sd-bar"><button type="button" class="sd-back" data-act="back">‹ Incidents</button><b>Incident ' + t.num + '</b><span class="sd-crumb">' + esc(stateOf(s)) + '</span><span class="sd-btns">' +
+        (d ? "" : '<button type="button" data-act="me"' + (s.me ? " disabled" : "") + '>Assign to me</button><button type="button" data-act="update">Update</button><button type="button" class="pri" data-act="resolve">Resolve</button>') + '</span></div>' +
+        (msg ? '<div class="sd-msg">' + esc(msg) + '</div>' : "") + (d ? review(s) : "") +
+        '<div class="sd-form"><div><label>Number<input value="' + t.num + '" readonly></label><label>Caller<input value="' + esc(t.caller + " · " + t.dept) + '" readonly></label><label>Category' + sel("cat", CATS, s.cat, d, true) + '</label><label>Configuration item<input value="' + esc(t.ci) + '" readonly></label></div>' +
+        '<div><label>State<input value="' + esc(stateOf(s)) + '" readonly></label><label>Priority<input value="' + t.pri + '" readonly></label><label>Assignment group' + sel("group", DG, s.group, d) + '</label><label>Assigned to<input value="' + (s.me && !(s.fin && s.fin.how === "escalate") ? "You (Service Desk L1)" : "") + '" readonly placeholder="(empty)"></label></div>' +
+        '<label class="wide">Short description<input value="' + esc(t.short) + '" readonly></label><label class="wide">Description<textarea readonly rows="3">' + esc(t.desc) + '</textarea></label></div>' +
+        '<div class="sd-cols"><section class="sd-sec"><h4>Activity</h4>' + (d ? "" : '<textarea data-f="draft" rows="2" placeholder="Work notes (only IT can see them)">' + esc(s.draft) + '</textarea><button type="button" data-act="post">Post</button>') +
+        '<ul class="sd-stream">' + s.log.map(function (l, i) { return '<li class="' + (l.bad ? "bad" : "") + '"><b>' + esc(l.who) + '</b><span>' + esc(l.kind) + ' · Today ' + clock(s, i) + '</span><p>' + esc(l.text) + '</p></li>'; }).reverse().join("") + '</ul></section>' +
+        '<section class="sd-sec"><h4>Investigate</h4><p class="sd-help">Choose what to check or do. The result is written to the activity as a work note.</p>' + t.acts.map(function (a, i) { return '<button type="button" class="sd-act" data-do="' + i + '"' + (d || s.did[i] ? " disabled" : "") + '>' + esc(a.l) + '</button>'; }).join("") + '</section></div>' +
+        '<section class="sd-sec"><h4>Resolution information</h4><div class="sd-form"><div><label>Resolution code' + sel("code", CODES, s.code, d, true) + '</label></div><div><label>Resolved by<input value="' + (s.fin && s.fin.how === "resolve" ? "You" : "") + '" readonly></label></div><label class="wide">Solution applied' + sel("sol", t.sols, s.sol, d, true) + '</label><label class="wide">Resolution notes<textarea data-f="notes" rows="2"' + (d ? " readonly" : "") + ' placeholder="What you did, in your own words (optional in this lab)">' + esc(s.notes) + '</textarea></label></div></section>';
+    }
+    function review(s) {
+      var f = s.fin, t = s.t;
+      function li(ok, text) { return '<li class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "✗ ") + esc(text) + '</li>'; }
+      return '<div class="sd-review"><h4>Review · ' + f.score + ' / 6 points</h4><ul>' +
+        li(f.own, f.own ? "You took the ticket before working on it." : "Click Assign to me first, so the team can see who works on the ticket.") +
+        li(f.cat, f.cat ? "Right category: " + t.cat + "." : "The right category is " + t.cat + ".") +
+        li(f.need, (f.need ? "You did the key checks. " : "You missed a key check. ") + t.needWhy) +
+        li(f.clean, f.clean ? "No harmful actions." : "You took an action that made things worse or broke a rule. Read the red work notes.") +
+        li(f.out, (f.out ? "Right outcome (2 points). " : "Wrong outcome (0 of 2 points). ") + t.why) + '</ul></div>';
+    }
+    function finish(how) {
+      var s = S[cur], t = s.t, f = { how: how, own: s.me, cat: s.cat === t.cat, need: t.need.every(function (k) { return s.did[k]; }), clean: s.bad === 0 };
+      f.out = t.out === "resolve" ? how === "resolve" && s.sol === t.right : how === "escalate" && s.group === t.group;
+      f.score = f.own + f.cat + f.need + f.clean + (f.out ? 2 : 0);
+      s.log.push({ who: "You", kind: how === "resolve" ? "Resolved" : "Reassigned", text: how === "resolve" ? "Incident resolved. " + t.sols[s.sol] : "Incident handed over to " + s.group + "." });
+      s.me = s.me || how === "resolve"; s.fin = f; msg = "";
+      if (S.every(function (x) { return x.fin; })) { ended = true; record(lab, total(), max); }
+    }
+    function draw() {
+      var n = function (v) { var o = view; view = v; var c = rows().length; view = o; return c; };
+      root.innerHTML = '<div class="sd"><div class="sd-top"><b><i>◆</i> ServiceDesk</b><span class="sd-env">Training instance</span><input class="sd-search" placeholder="Search" disabled aria-label="Search"><span class="sd-user"><i>YU</i> You · Service Desk L1</span></div>' +
+        '<div class="sd-body"><nav class="sd-nav"><h5>Incidents</h5>' + [["open", "Open"], ["mine", "Assigned to me"], ["done", "Resolved"], ["all", "All"]].map(function (v) { return '<button type="button" data-view="' + v[0] + '" class="' + (view === v[0] && cur < 0 ? "on" : "") + '">' + v[1] + '<span>' + n(v[0]) + '</span></button>'; }).join("") +
+        '<h5>My score</h5><p class="sd-score">' + total() + ' / ' + max + '<small>Pass: ' + lab.pass + '</small></p></nav><div class="sd-main">' + (cur < 0 ? list() : form()) + '</div></div></div>' +
+        (ended ? endBox(lab, total(), max, total() >= lab.pass ? "You handled the whole queue and passed." : "You need " + lab.pass + " or more to pass. Open the tickets, read the reviews and try again.") : "");
+    }
+    root.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-view],[data-open],[data-act],[data-do]"); if (!el || el.disabled) return;
+      var s = S[cur];
+      if (el.dataset.view) { view = el.dataset.view; cur = -1; msg = ""; }
+      else if (el.dataset.open) { cur = +el.dataset.open; msg = ""; }
+      else if (el.dataset.do) { var a = s.t.acts[+el.dataset.do]; s.did[+el.dataset.do] = true; if (a.bad) s.bad++; s.log.push({ who: "You", kind: "Work notes", text: a.l + " → " + a.r, bad: a.bad }); msg = ""; }
+      else if (el.dataset.act === "back") { cur = -1; msg = ""; }
+      else if (el.dataset.act === "me") { s.me = true; s.log.push({ who: "You", kind: "Field changes", text: "Assigned to: You. State: In Progress." }); msg = ""; }
+      else if (el.dataset.act === "post") { if (s.draft.trim()) { s.log.push({ who: "You", kind: "Work notes", text: s.draft.trim() }); s.draft = ""; } }
+      else if (el.dataset.act === "update") { if (s.group !== "Service Desk") finish("escalate"); else msg = "Record saved. To hand the ticket to another team, change the Assignment group and click Update. To close it yourself, fill in the resolution and click Resolve."; }
+      else if (el.dataset.act === "resolve") { if (!s.code || s.sol < 0) msg = "The following mandatory fields are not filled in: " + [!s.code ? "Resolution code" : "", s.sol < 0 ? "Solution applied" : ""].filter(Boolean).join(", "); else finish("resolve"); }
+      draw(); if (el.dataset.act === "resolve" || el.dataset.act === "update") window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 90);
+    });
+    function field(e) { var f = e.target.dataset && e.target.dataset.f, s = S[cur]; if (!f || !s) return; s[f] = f === "sol" ? (e.target.value === "" ? -1 : +e.target.value) : e.target.value; }
+    root.addEventListener("change", field); root.addEventListener("input", field);
+    draw();
+  }
+
   function endBox(lab, score, max, msg) {
     var pass = score >= (lab.pass || max);
     return '<div class="lx-endbox ' + (pass ? "ok" : "no") + '"><h3>' + (pass ? "Lab complete" : "Not passed yet") + ' · ' + score + ' / ' + max + '</h3><p>' + esc(msg) + '</p><p><a class="btn" href="labs.html?lab=' + lab.id + '">Try again</a> <a class="btn lx-ghost" href="labs.html">All labs</a></p></div>';
   }
 
   /* ================= the labs ================= */
-  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a safe pretend terminal."], ["soc", "SOC analyst labs", "Read alerts and logs, then decide like an analyst."], ["desk", "Help desk labs", "Work a ticket queue like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
+  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a safe pretend terminal."], ["soc", "SOC analyst labs", "Read alerts and logs, then decide like an analyst."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
   var LABS = [
     { id: "linux-basics", group: "terminal", kind: "term", title: "Linux Command Line Basics", color: "#22c55e", time: "10 min", level: "Beginner",
       desc: "Move around folders, read files, copy, search and delete with real Linux commands.",
@@ -356,45 +431,45 @@
             { q: "What is the best next step?", o: ["Close it with a note, and suggest tuning the rule for this job and destination", "Block the backup provider on the firewall", "Disable the svc-backup account"], a: 0, e: "Blocking or disabling would break the company's backups. Document it and tune the rule." }
           ] }
       ] },
-    { id: "helpdesk-queue", group: "desk", kind: "cases", title: "Help Desk: Clear the Ticket Queue", color: "#a78bfa", time: "15 min", level: "Beginner", pass: 9, queue: "Ticket queue",
-      desc: "Six everyday tickets. Choose what to check first and how to fix each one the right way.",
-      cases: [
-        { title: "I cannot log in to my computer", sev: "Normal", sevColor: "#38bdf8",
-          meta: [["From", "Anna, Accounting"], ["Message", "My password is not accepted since this morning. I am sure it is right."], ["Details", "She came back from holiday today. The screen says the account is locked."]],
-          steps: [
-            { q: "What do you do first?", o: ["Reinstall Windows on her computer", "Confirm who she is, then check her account status in Active Directory", "Tell her your own password so she can work"], a: 1, e: "Always verify identity before you touch an account, then look at the facts: locked, expired or disabled." },
-            { q: "The account is locked after too many wrong tries. How do you solve it?", o: ["Unlock the account, and if she forgot the password, reset it with 'must change at next sign-in'", "Create a second account for her", "Turn off the lockout policy for the whole company"], a: 0, e: "Unlock or reset in the normal way. Never share passwords and never weaken a security policy for one ticket." }
-          ] },
-        { title: "No internet on my laptop", sev: "High", sevColor: "#f59e0b",
-          meta: [["From", "Bence, Sales"], ["Message", "Nothing opens, no websites, no email. My colleagues next to me are fine."], ["Details", "ipconfig shows the address 169.254.18.7"]],
-          steps: [
-            { q: "What does the address 169.254.x.x tell you?", o: ["The laptop has a virus", "The internet provider is down for everybody", "The laptop did not get an address from the DHCP server"], a: 2, e: "169.254.x.x is an automatic (APIPA) address. Windows uses it when no DHCP server answered." },
-            { q: "What do you try first?", o: ["Check the cable or Wi-Fi connection, then run ipconfig /release and ipconfig /renew", "Replace the laptop", "Restart the company's main router"], a: 0, e: "Only one laptop has the problem, so start there: the connection, then ask DHCP for a new address." }
-          ] },
-        { title: "The printer does not print", sev: "Normal", sevColor: "#38bdf8",
-          meta: [["From", "Csilla, Reception"], ["Message", "I sent a document three times and nothing comes out."], ["Details", "The printer is on and shows Ready. Other people cannot print to it either."]],
-          steps: [
-            { q: "What do you check first?", o: ["The print queue on the print server", "The colour of the paper", "Csilla's screen brightness"], a: 0, e: "The printer is ready but nobody can print, so look at the queue. One stuck job at the top blocks all the others." },
-            { q: "One job is stuck with an error at the top of the queue. What now?", o: ["Buy a new printer", "Delete the stuck job, and restart the Print Spooler service if the queue stays blocked", "Ask everyone to send their documents again and again"], a: 1, e: "Clearing the stuck job, and restarting the spooler when needed, lets the other jobs print." }
-          ] },
-        { title: "My computer is very slow", sev: "Low", sevColor: "#22c55e",
-          meta: [["From", "Dani, Marketing"], ["Message", "Everything takes forever since yesterday."], ["Details", "The PC has been on for 23 days. Disk C: has 1% free space."]],
-          steps: [
-            { q: "Where do you look first?", o: ["Order more memory at once", "Task Manager: CPU, memory and disk use, and what is using them", "The Recycle Bin of a different computer"], a: 1, e: "Measure before you change anything. Task Manager shows which resource is full and which program uses it." },
-            { q: "The disk is almost full and the PC has not restarted for weeks. What is the right fix?", o: ["Delete the Windows folder to free space", "Tell Dani to work slower", "Free disk space with Disk Cleanup, move or remove big files with Dani's agreement, then restart"], a: 2, e: "A full disk and a long uptime both slow Windows down. Clean up safely, with the user's agreement, and restart." }
-          ] },
-        { title: "Email asks me to confirm my password", sev: "High", sevColor: "#f59e0b",
-          meta: [["From", "Eszter, HR"], ["Message", "I got an email from 'IT Support' with a link to confirm my password today or my account closes. Is it real?"], ["Details", "The sender address ends in @it-supp0rt-mail.com. She has not clicked yet."]],
-          steps: [
-            { q: "What do you tell her?", o: ["Click the link and see what happens", "Do not click or reply. It is a phishing email, and IT never asks for a password by email", "Forward it to all colleagues as a warning"], a: 1, e: "A strange sender address, urgency and a password request are classic phishing signs. Forwarding it spreads the danger." },
-            { q: "What do you do with the email?", o: ["Report it to the security team with the original email, following the phishing process", "Delete the ticket, nothing happened", "Reply to the sender and ask them to stop"], a: 0, e: "Other people probably got the same email. The security team can block the sender and remove it for everyone." }
-          ] },
-        { title: "Access denied on a shared folder", sev: "Normal", sevColor: "#38bdf8",
-          meta: [["From", "Feri, new in Finance"], ["Message", "I need the Finance-Reports folder for my work but I get 'Access denied'."], ["Details", "Access to the folder is given through the group FIN-Reports-Read. The folder owner is the Finance manager."]],
-          steps: [
-            { q: "What do you do first?", o: ["Give Feri full control on the whole file server", "Share your own access with him", "Check which group gives access, and whether Feri is a member"], a: 2, e: "Find the real cause first. Here, access comes from a group and he is not in it yet." },
-            { q: "He is not in the group. How do you solve it correctly?", o: ["Get approval from the folder owner, then add him to FIN-Reports-Read and ask him to sign in again", "Add him to Domain Admins so he never has this problem again", "Copy all the files to his desktop"], a: 0, e: "Access needs the owner's approval and should be the minimum needed (least privilege). New group membership works after a new sign-in." }
-          ] }
+    { id: "helpdesk-queue", group: "desk", kind: "desk", title: "Help Desk: Work the Queue in a Ticketing Tool", color: "#a78bfa", time: "20 min", level: "Beginner", pass: 27,
+      desc: "A pretend ticketing tool with six incidents. Take each ticket, investigate, set the fields, then resolve it or hand it to the right team.",
+      tickets: [
+        { num: "INC0010231", caller: "Anna Kiss", dept: "Accounting", pri: "3 - Moderate", ci: "ACC-PC-022", hm: 485, short: "Cannot log in to my computer",
+          desc: "My password is not accepted since this morning. I am sure it is right. I came back from holiday today.",
+          cat: "Account and password", out: "resolve", need: [0, 1], needWhy: "Always confirm who the caller is, then check the account status before you change anything.",
+          acts: [{ l: "Verify the caller's identity", r: "Identity confirmed with her employee ID and her manager's name." }, { l: "Check her account in Active Directory", r: "Account status: LOCKED OUT. 6 wrong passwords today between 08:02 and 08:05. The password has not expired." }, { l: "Ask her to keep trying her password", r: "More wrong tries. The account stays locked and she is more frustrated.", bad: true }, { l: "Give her your own password so she can work", r: "Sharing passwords breaks the security policy. This was logged.", bad: true }],
+          sols: ["Created a second account for the user", "Unlocked the account. The user signed in with her own password", "Reinstalled Windows on the computer", "Turned off the account lockout policy for the company"], right: 1,
+          why: "The account was only locked after wrong tries. Unlock it (and reset the password only if she forgot it). Never weaken a policy for one ticket." },
+        { num: "INC0010232", caller: "Bence Varga", dept: "Sales", pri: "2 - High", ci: "SALES-LT-031", hm: 492, short: "No internet on my laptop",
+          desc: "Nothing opens, no websites and no email. I have a customer call in one hour.",
+          cat: "Network and internet", out: "resolve", need: [1], needWhy: "ipconfig shows the facts: 169.254.x.x means the laptop got no address from the DHCP server.",
+          acts: [{ l: "Ask if his colleagues have the same problem", r: "No. The colleagues next to him work normally. Only his laptop is affected." }, { l: "Run ipconfig on his laptop", r: "IPv4 address: 169.254.18.7. Default gateway: (empty). Wi-Fi is connected to the office network." }, { l: "Restart the main office router", r: "All 40 people in the office lost their connection for 5 minutes. His laptop still has no internet.", bad: true }],
+          sols: ["Ran ipconfig /release and ipconfig /renew. The laptop got 10.0.20.57 and the internet works", "Replaced the laptop with a new one", "Typed a random fixed IP address into the network settings", "Asked the internet provider to check the line"], right: 0,
+          why: "Only one laptop is affected and it has an automatic 169.254 address, so ask DHCP for a new address. No need to touch the router or call the provider." },
+        { num: "INC0010233", caller: "Csilla Nagy", dept: "Reception", pri: "3 - Moderate", ci: "PRN-RECEPTION-01", hm: 527, short: "The reception printer does not print",
+          desc: "I sent a document three times and nothing comes out. My colleagues say they cannot print to it either.",
+          cat: "Printing", out: "resolve", need: [1], needWhy: "The printer is ready but nobody can print, so the print queue is the place to look.",
+          acts: [{ l: "Check the printer's own status panel", r: "Status: Ready. Paper and toner are fine. No error on the display." }, { l: "Check the print queue on the print server", r: "1 job with status Error at the top (Csilla, 08:47). 14 jobs are waiting behind it." }, { l: "Ask everyone to send their documents again", r: "The queue now has 31 waiting jobs. Nothing prints.", bad: true }],
+          sols: ["Ordered a new printer", "Replaced the toner", "Deleted the stuck job and restarted the Print Spooler service. A test page printed", "Reinstalled Office on her computer"], right: 2,
+          why: "One stuck job at the top blocks every job behind it. Remove it, restart the spooler if needed, and test." },
+        { num: "INC0010234", caller: "Dani Molnar", dept: "Marketing", pri: "4 - Low", ci: "MKT-PC-007", hm: 551, short: "My computer is very slow",
+          desc: "Everything takes forever since yesterday. Opening a file takes minutes.",
+          cat: "Computer performance", out: "resolve", need: [0], needWhy: "Measure first. Task Manager shows which resource is full before you change anything.",
+          acts: [{ l: "Open Task Manager on his computer (remote session)", r: "CPU 12%. Memory 61%. Disk C: 100% busy, 2 GB free of 237 GB. Uptime: 23 days." }, { l: "Check what uses the disk space", r: "Downloads: 96 GB of old video exports. Recycle Bin: 31 GB." }, { l: "Delete the Windows folder to free space", r: "The computer no longer starts. It must be reinstalled and Dani cannot work today.", bad: true }],
+          sols: ["Ordered more memory for the computer", "Told the user to open fewer programs", "Reinstalled Windows without a backup", "Emptied the Recycle Bin, moved the old exports to the team share with the user's agreement, then restarted"], right: 3,
+          why: "The disk is full and the PC has not restarted for 23 days. Free space safely, with the user's agreement, and restart. Memory was not the problem." },
+        { num: "INC0010235", caller: "Eszter Toth", dept: "HR", pri: "2 - High", ci: "Email service", hm: 566, short: "Email asks me to confirm my password",
+          desc: "I got an email from 'IT Support' with a link to confirm my password today or my account will be closed. Is it real? I have not clicked.",
+          cat: "Email and security", out: "escalate", group: "Security Operations", need: [0], needWhy: "Look at the sender and the link without opening it. That is the evidence the security team needs.",
+          acts: [{ l: "Look at the sender address and where the link goes (without clicking)", r: "Sender: it-support@it-supp0rt-mail.com (outside the company). The link goes to it-supp0rt-mail.com/login, not to a company address." }, { l: "Ask if she or others clicked the link", r: "She did not click. She says two colleagues in HR got the same email." }, { l: "Click the link to see if it is dangerous", r: "You opened a fake sign-in page on your work computer. Never test suspicious links yourself.", bad: true }, { l: "Reply to the sender and ask them to stop", r: "You confirmed to the attacker that the address is active.", bad: true }],
+          sols: ["Told the user to delete the email", "Told the user to click the link and change her password", "Forwarded the email to all staff as a warning"], right: -1,
+          why: "This is phishing and more people received it. The service desk does not close it alone: set Assignment group to Security Operations and click Update, so they can block the sender and remove the email for everyone." },
+        { num: "INC0010236", caller: "Feri Balogh", dept: "Finance", pri: "3 - Moderate", ci: "FILESRV-01 \\ Finance-Reports", hm: 583, short: "Access denied on the Finance-Reports folder",
+          desc: "I am new in Finance. I need the Finance-Reports folder for my work but I get 'Access denied'.",
+          cat: "Files and permissions", out: "resolve", need: [0, 1], needWhy: "Find the real cause (group membership), and get the folder owner's approval before you give access.",
+          acts: [{ l: "Check his group membership", r: "Member of: Finance-Users. NOT a member of FIN-Reports-Read, the group that gives read access to the folder." }, { l: "Ask the folder owner (Finance manager) for approval", r: "Approved by Katalin Horvath, Finance manager: read access only." }, { l: "Give him Full Control on the whole file server", r: "He can now change and delete every department's files. This breaks least privilege.", bad: true }, { l: "Add him to Domain Admins", r: "He now has administrator rights on every system. This is a serious security incident.", bad: true }],
+          sols: ["Copied all the files to his desktop", "Added him to FIN-Reports-Read after the owner's approval. He signed in again and the folder opens", "Shared my own account with him", "Added him to the group that can change and delete the reports"], right: 1,
+          why: "Access comes from a group, needs the owner's approval, and should be the minimum needed. The new membership works after he signs in again." }
       ] },
     { id: "dnd-ports", group: "dnd", kind: "dnd", title: "Match the Ports to the Services", color: "#f59e0b", time: "5 min", level: "Beginner", cols: 4,
       desc: "Put each service on its well-known port number. A classic exam task.", how: "Put each service in the box of its default port.",
@@ -426,5 +501,5 @@
   }
   document.title = lab.title + " · Practice Lab · 10-Minute IT Roadmap";
   main.innerHTML = '<section class="lvhero cx-hero" style="--c:' + lab.color + '"><a class="back" href="labs.html">← All labs</a><br><span class="badge" style="--c:' + lab.color + '">' + lab.level + ' · ' + lab.time + '</span><h1>' + esc(lab.title) + '</h1><p class="lv-meta">' + esc(lab.desc) + '</p></section><div class="lx-lab" id="lx-lab" style="--vc:' + lab.color + '"></div>';
-  ({ term: runTerminal, cases: runCases, dnd: runDnd })[lab.kind](lab, $("lx-lab"));
+  ({ term: runTerminal, cases: runCases, dnd: runDnd, desk: runDesk })[lab.kind](lab, $("lx-lab"));
 })();
