@@ -291,11 +291,12 @@ const TOOLS = [
       { title: "Security & Malware Investigation", role: "SOC and Security", color: "#0b4f8a", lessons: [["sysinternals.2.1","Sysmon: Better Logs for Security"],["sysinternals.2.2","Sigcheck: Checking Files and Digital Signatures"],["sysinternals.2.3","AccessChk and AccessEnum: Checking Permissions"],["sysinternals.2.4","Finding Malware with Sysinternals"],["sysinternals.2.5","A Real Troubleshooting Workflow"]] }
     ]},
   { id: "docker", name: "Docker", group: "containers", color: "#1d63ed", tags: ["Containers", "DevOps", "Linux"],
-    desc: "Package an application with everything it needs and run it the same way on any computer or server.",
+    desc: "Package an application with everything it needs and run it the same way on any computer or server. 13 short lessons from your first container to Compose, debugging and security.",
     note: "Docker has no current entry certification. Practise on your own computer; Kubernetes (CKA) is the next step.",
     levels: [
-      { title: "Docker Basics", role: "Getting started", color: "#5b8cf5", lessons: ["What Is a Container?", "Installing Docker", "Running Your First Container", "Images, Containers and Docker Hub", "Basic Docker Commands"] },
-      { title: "Working with Docker", role: "Admin and DevOps", color: "#1d63ed", lessons: ["Writing a Dockerfile", "Volumes: Keeping Your Data", "Docker Networks and Ports", "Docker Compose: Many Containers Together", "Container Security Basics"] }
+      { title: "Docker Basics", role: "Beginner", color: "#7ba6f7", lessons: ["What Is Docker?", "Install Docker Desktop", "Your First Container: docker run", "Images, Containers and Docker Hub"] },
+      { title: "Building and Connecting", role: "Intermediate", color: "#4a83f2", lessons: ["Ports, Names and Environment Variables", "Write Your First Dockerfile", "Volumes: Keep Your Data", "Networks: Containers Talking to Each Other", "Docker Compose: a Whole App in One File"] },
+      { title: "Docker Like a Pro", role: "Advanced", color: "#1d63ed", lessons: ["Logs, exec and Debugging Containers", "Smaller, Faster Images", "Push Your Image to Docker Hub", "Security Basics and Cleaning Up"] }
     ]},
   { id: "composer", name: "Composer", group: "apitools", color: "#885630", tags: ["Free", "PHP", "Packages"],
     desc: "The package manager for PHP. Install ready-made libraries from Packagist, load them automatically, keep them updated and start new projects. 4 short lessons.",

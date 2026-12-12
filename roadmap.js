@@ -868,6 +868,19 @@ const VIDEOS = {
   "vscode.2.3": "wKlqMZXNefg", // VS Code: Remote Work, SSH, WSL and Dev Containers
   "vscode.2.4": "TCMBfD8FHLE", // VS Code: AI Help, Snippets and Tasks
   "vscode.2.5": "NEl0hBaM8oU", // VS Code: Final Project: Build and Publish a Small Website
+  "docker.0.1": "pkZ-9MZO3dw", // Docker: What Is Docker?
+  "docker.0.2": "S4NoiwzlPVI", // Docker: Install Docker Desktop
+  "docker.0.3": "5MgYapoN4Yg", // Docker: Your First Container: docker run
+  "docker.0.4": "0uG7sybldwo", // Docker: Images, Containers and Docker Hub
+  "docker.1.1": "z6N1R1rbMvI", // Docker: Ports, Names and Environment Variables
+  "docker.1.2": "tlxLmyAbwsk", // Docker: Write Your First Dockerfile
+  "docker.1.3": "blNc9iFqBqU", // Docker: Volumes: Keep Your Data
+  "docker.1.4": "H6BZElE263w", // Docker: Networks: Containers Talking to Each Other
+  "docker.1.5": "l5tquePNE4o", // Docker: Docker Compose: a Whole App in One File
+  "docker.2.1": "l4t5t3Fqyag", // Docker: Logs, exec and Debugging Containers
+  "docker.2.2": "0tdjAAD6hPQ", // Docker: Smaller, Faster Images
+  "docker.2.3": "GkUTXELuep0", // Docker: Push Your Image to Docker Hub
+  "docker.2.4": "eUJA-3Kb1tQ", // Docker: Security Basics and Cleaning Up
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
