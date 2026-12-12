@@ -1507,6 +1507,424 @@ const TECHPLUS_COURSE = {
   });
 })();
 
+/* ---- CompTIA Cloud+ (CV0-004) ---- */
+const CLOUDPLUS_COURSE = {
+ "id": "cloudplus",
+ "name": "CompTIA Cloud+ (CV0-004)",
+ "color": "#e8253f",
+ "desc": "The complete Cloud+ course: every exam objective in short videos, grouped by the six official exam domains, with a quiz on every lesson, a domain quiz after each domain, PBQ walkthroughs, practice exams and a full mock exam.",
+ "note": "Exam CV0-004 \u00b7 up to 90 questions (multiple choice and performance-based) \u00b7 90 minutes \u00b7 passing score 750 (on a 100\u2013900 scale). The percentage on each domain is its weight in the exam.",
+ "examNote": "4 PBQs + 2 practice exams + 20-question quiz + 90-question mock",
+ "domains": [
+  {
+   "code": "1.0",
+   "title": "Cloud Architecture",
+   "weight": "23%",
+   "color": "#38bdf8",
+   "desc": "Cloud and service models, shared responsibility, regions and zones, DR, networking, storage, cloud-native design, containers, Kubernetes, virtualization, costs, databases, compute and AI.",
+   "lessons": [
+    [
+     "cp.1.1",
+     "Welcome to CompTIA Cloud+ (CV0-004)",
+     "Urj-Ou1rEpQ"
+    ],
+    [
+     "cp.1.2",
+     "What Is Cloud Computing?",
+     "fn1e-89Vez4"
+    ],
+    [
+     "cp.1.3",
+     "Cloud Service Models",
+     "oC68D6cIUnM"
+    ],
+    [
+     "cp.1.4",
+     "The Shared Responsibility Model",
+     "oQAArGw7kv8"
+    ],
+    [
+     "cp.1.5",
+     "Regions, Availability Zones and Edge",
+     "nVIDWcIQGiw"
+    ],
+    [
+     "cp.1.6",
+     "Cloud Bursting, Multicloud and Tenancy",
+     "oXyAWGYzx_A"
+    ],
+    [
+     "cp.1.7",
+     "Disaster Recovery: RTO, RPO and Sites",
+     "Wt15_M_1I3k"
+    ],
+    [
+     "cp.1.8",
+     "Connecting to the Cloud: VPNs and Dedicated Links",
+     "DgDvAw0wVMA"
+    ],
+    [
+     "cp.1.9",
+     "Cloud Networks: VPCs, Subnets and Peering",
+     "OXKD9teF28E"
+    ],
+    [
+     "cp.1.10",
+     "Load Balancers, CDNs and Cloud Firewalls",
+     "CsrX_lDrpeg"
+    ],
+    [
+     "cp.1.11",
+     "VLAN, VXLAN, SDN, Routing and BGP",
+     "yO8nSnnRDcQ"
+    ],
+    [
+     "cp.1.12",
+     "Cloud Storage: Object, Block and File",
+     "dbct7pNdyXU"
+    ],
+    [
+     "cp.1.13",
+     "Storage Tiers, SSD vs HDD, Performance and Cost",
+     "orBcthUV_7Y"
+    ],
+    [
+     "cp.1.14",
+     "Cloud-Native Design: Microservices and Managed Services",
+     "qzTqljWEEcY"
+    ],
+    [
+     "cp.1.15",
+     "Containers in the Cloud",
+     "ADuVAkha9l0"
+    ],
+    [
+     "cp.1.16",
+     "Kubernetes and Container Orchestration",
+     "OBwzgnJYPAI"
+    ],
+    [
+     "cp.1.17",
+     "Virtualization: Clusters, Templates and Pass-through",
+     "ARy6jmuNUNQ"
+    ],
+    [
+     "cp.1.18",
+     "Cloud Costs: Billing Models, CapEx vs OpEx and TCO",
+     "ZFmSoqTJIOs"
+    ],
+    [
+     "cp.1.19",
+     "Metering, Tagging and Rightsizing",
+     "gU-KX46faLI"
+    ],
+    [
+     "cp.1.20",
+     "Cloud Databases: Relational, NoSQL, Managed or Self-run",
+     "AY8rE4EoZa4"
+    ],
+    [
+     "cp.1.21",
+     "Choosing Compute: VMs, Containers or Serverless",
+     "lhPTt6BSCtQ"
+    ],
+    [
+     "cp.1.22",
+     "AI, Generative AI and IoT in the Cloud",
+     "7LVUZhYjsDk"
+    ],
+    [
+     "cp.1.q",
+     "Cloud Architecture Quiz",
+     "weNraXYIyCY",
+     "10 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "2.0",
+   "title": "Deployment",
+   "weight": "19%",
+   "color": "#a78bfa",
+   "desc": "Deployment models and strategies, migration types and the seven R's, infrastructure as code, configuration as code and provisioning.",
+   "lessons": [
+    [
+     "cp.2.1",
+     "Deployment Models: Public, Private, Hybrid and Community",
+     "-aJLEHTirtQ"
+    ],
+    [
+     "cp.2.2",
+     "Deployment Strategies: Rolling, Blue-Green and Canary",
+     "jeOY-fZkM5w"
+    ],
+    [
+     "cp.2.3",
+     "Cloud Migration Types and Considerations",
+     "DM7jK2Cw9-E"
+    ],
+    [
+     "cp.2.4",
+     "Migration Strategies: The Seven R's",
+     "2mj8wambT5A"
+    ],
+    [
+     "cp.2.5",
+     "Infrastructure as Code with Terraform",
+     "Hn45sWmgcGM"
+    ],
+    [
+     "cp.2.6",
+     "Configuration as Code, JSON, YAML and Drift",
+     "WE4EykxRZeU"
+    ],
+    [
+     "cp.2.7",
+     "Provisioning Resources to Meet Requirements",
+     "8OYowZdVP6Y"
+    ],
+    [
+     "cp.2.q",
+     "Deployment Quiz",
+     "3RMiqVduimM",
+     "8 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "3.0",
+   "title": "Operations",
+   "weight": "17%",
+   "color": "#22c55e",
+   "desc": "Observability, alerting and incident response, scaling, backups, replication and recovery testing, and the resource life cycle.",
+   "lessons": [
+    [
+     "cp.3.1",
+     "Observability: Logs, Metrics and Traces",
+     "uNn7OvxTZgM"
+    ],
+    [
+     "cp.3.2",
+     "Alerting, Triage and Incident Response",
+     "439F5WAPACM"
+    ],
+    [
+     "cp.3.3",
+     "Scaling: Vertical, Horizontal and Triggers",
+     "mOG0O_O-5hA"
+    ],
+    [
+     "cp.3.4",
+     "Backups: Full, Incremental, Differential",
+     "VHdwx4mw4BQ"
+    ],
+    [
+     "cp.3.5",
+     "Replication and Recovery Testing",
+     "wW2mIBt6PYk"
+    ],
+    [
+     "cp.3.6",
+     "Life Cycle: Patching, Upgrades and Decommissioning",
+     "R6lXuUYWDWs"
+    ],
+    [
+     "cp.3.q",
+     "Operations Quiz",
+     "XKR06sAHv5o",
+     "8 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "4.0",
+   "title": "Security",
+   "weight": "19%",
+   "color": "#ef4444",
+   "desc": "Vulnerability management, compliance, authentication, authorization, Zero Trust and encryption, network and data controls, and cloud attacks.",
+   "lessons": [
+    [
+     "cp.4.1",
+     "Vulnerability Management: CVEs, Scanning and Remediation",
+     "2V_fZN-SUxE"
+    ],
+    [
+     "cp.4.2",
+     "Compliance: Data Sovereignty, SOC 2, PCI DSS and ISO 27001",
+     "CTCzC6duxJg"
+    ],
+    [
+     "cp.4.3",
+     "Authentication: MFA, SSO, Federation, SAML and OIDC",
+     "zI4uNVRAq_U"
+    ],
+    [
+     "cp.4.4",
+     "Authorization: Least Privilege, RBAC, Bastions and Audit Trails",
+     "EREj4xx8xQc"
+    ],
+    [
+     "cp.4.5",
+     "Cloud Security Best Practices: Zero Trust, Hardening, Encryption, Secrets",
+     "0ZLKUI2pLs4"
+    ],
+    [
+     "cp.4.6",
+     "Network and Data Security Controls",
+     "uHXjzb79lxU"
+    ],
+    [
+     "cp.4.7",
+     "Recognizing Cloud Attacks",
+     "Q0_Waaet5OI"
+    ],
+    [
+     "cp.4.q",
+     "Security Quiz",
+     "sxfx9sLkk6g",
+     "8 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "5.0",
+   "title": "DevOps Fundamentals",
+   "weight": "10%",
+   "color": "#f59e0b",
+   "desc": "Source control with Git, CI/CD pipelines, APIs and integration, and popular DevOps tools.",
+   "lessons": [
+    [
+     "cp.5.1",
+     "Source Control with Git",
+     "T2hNU-RrBI4"
+    ],
+    [
+     "cp.5.2",
+     "CI/CD Pipelines",
+     "z6uDEBRt-1s"
+    ],
+    [
+     "cp.5.3",
+     "APIs and Integration",
+     "tAmy97LqlyU"
+    ],
+    [
+     "cp.5.4",
+     "Popular DevOps Tools",
+     "ro4LlJbdi7k"
+    ],
+    [
+     "cp.5.q",
+     "DevOps Fundamentals Quiz",
+     "CnpQPMiH3wc",
+     "8 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "6.0",
+   "title": "Troubleshooting",
+   "weight": "12%",
+   "color": "#ec4899",
+   "desc": "Troubleshooting deployments, cloud networks and cloud security.",
+   "lessons": [
+    [
+     "cp.6.1",
+     "Troubleshooting Deployments",
+     "zigQ4RSnxlM"
+    ],
+    [
+     "cp.6.2",
+     "Troubleshooting Cloud Networks",
+     "tkGKIZj02n8"
+    ],
+    [
+     "cp.6.3",
+     "Troubleshooting Cloud Security",
+     "MS-wPFlu7N0"
+    ],
+    [
+     "cp.6.q",
+     "Troubleshooting Quiz",
+     "EXNV-WxsLm4",
+     "8 exam-style questions"
+    ]
+   ]
+  },
+  {
+   "code": "Exam",
+   "title": "Exam Assessment",
+   "weight": "",
+   "color": "#e8253f",
+   "desc": "Four performance-based walkthroughs, two practice exams, a 20-question practice quiz, a full 90-question mock exam and exam day tips.",
+   "exam": true,
+   "lessons": [
+    [
+     "cp.e.1",
+     "PBQ: Match Service Models",
+     "e69Lc_bLoes",
+     "performance-based walkthrough"
+    ],
+    [
+     "cp.e.2",
+     "PBQ: Fix the Route Tables",
+     "1EFgxddFeFA",
+     "performance-based walkthrough"
+    ],
+    [
+     "cp.e.3",
+     "PBQ: Choose the Deployment Strategy",
+     "jRMdh3pVd-E",
+     "performance-based walkthrough"
+    ],
+    [
+     "cp.e.4",
+     "PBQ: Investigate a Cloud Bill Spike",
+     "rvc5bkLG9G4",
+     "performance-based walkthrough"
+    ],
+    [
+     "cp.e.5",
+     "Practice Exam 1",
+     "2AeFGKp0UaE",
+     "video + 20 questions"
+    ],
+    [
+     "cp.e.6",
+     "Practice Exam 2",
+     "EngInn0FIHU",
+     "video + 20 questions"
+    ],
+    [
+     "cp.e.7",
+     "Practice Quiz: 20 Exam-Style Questions",
+     null,
+     "20 questions \u00b7 about 20 min"
+    ],
+    [
+     "cp.e.8",
+     "Full Mock Exam: 90 Questions in 90 Minutes",
+     null,
+     "90 questions \u00b7 90 min"
+    ],
+    [
+     "cp.e.9",
+     "Exam Day: Book, Prepare and Pass",
+     "h098432ACGM",
+     "video \u00b7 exam day tips"
+    ]
+   ]
+  }
+ ]
+};
+(function () {
+  CLOUDPLUS_COURSE.domains.forEach(function (d, i) {
+    d.lessons.forEach(function (r, j) { if (r[2]) VIDEOS[r[0]] = r[2]; LBL[r[0]] = d.exam ? "E." + (j + 1) : (i + 1) + "." + (j + 1); });
+    COURSE_LEVELS.push({ id: "cloudplus-" + (i + 1), name: d.exam ? "Cloud+" : "Cloud+ · Domain " + d.code, title: d.title, color: d.color, lessons: d.lessons.map(function (r) { return [r[0], r[1]]; }),
+      href: "comptia.html?d=" + (i + 1) + "#cloud", group: "cloudplus", crumbs: [["Certifications", "certs.html"], ["CompTIA Cloud+", "comptia.html#cloud"]] });
+  });
+})();
+
 /* ---- tool lessons shown as lessons inside the beginner levels (they also stay in the Tools section) ----
    Level 5:   Job-Search Platforms  (LinkedIn, Glassdoor, Indeed)
    Level 5.1: Ticketing Systems     (ServiceNow, Jira Service Management: their beginner lessons)

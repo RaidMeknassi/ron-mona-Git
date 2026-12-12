@@ -47,7 +47,7 @@ function renderNetplusCourse(main, course, hash) {
     a.innerHTML = '<span class="ico"></span><span class="lc-body"><b></b><small></small></span><span class="lc-tags"></span><span class="lc-check">✓</span>';
     var ic = a.querySelector(".ico"); ic.innerHTML = '<img src="assets/lesson-icons/' + r[0] + '.png" alt="" width="28" height="28" style="border-radius:8px;vertical-align:middle;">';
     ic.querySelector("img").onerror = function () { ic.textContent = LBL[r[0]]; ic.style.fontWeight = "800"; ic.style.fontSize = "12px"; };
-    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = /^np\.6\./.test(r[0]) ? (r[0] === "np.6.2" ? "90 questions · 90 min" : "20 questions · about 20 min") : (/^(ap|tp)\.e|\.q$/.test(r[0]) ? r[3] : "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min"));
+    a.querySelector("b").textContent = r[1]; a.querySelector("small").textContent = /^np\.6\./.test(r[0]) ? (r[0] === "np.6.2" ? "90 questions · 90 min" : "20 questions · about 20 min") : (/^(ap|tp|cp)\.e|\.q$/.test(r[0]) ? r[3] : "Lesson " + LBL[r[0]] + " · " + (r[3] || "5 min"));
     lessonTags(r[0]).forEach(function (t) { a.querySelector(".lc-tags").appendChild(el("span", "tg " + t[1], t[0])); });
     return a;
   }
