@@ -10,6 +10,7 @@
 - [Specializations](https://10minitroadmap.com/spec.html)
 - [Certification roadmaps](https://10minitroadmap.com/certs.html)
 - [Tools and courses](https://10minitroadmap.com/tools.html)
+- [Practice labs](https://10minitroadmap.com/labs.html): hands-on browser labs
 - [All lessons](https://10minitroadmap.com/learn/)
 
 ## Beginner · Module 1: Introduction to IT
