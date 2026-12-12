@@ -666,9 +666,9 @@ var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"], "adv-dev": ["vscode", "ansible", "docker"],
   "spec-analyst": ["sentinel", "splunk", "qradar"], "spec-pentester": ["burp"] };
 /* practice labs that fit a module: shown on the module page */
-var LEVEL_LABS = { "l2": [["linux-basics", "Linux Command Line Basics"]], "l3": [["dnd-osi", "Build the OSI Model"], ["dnd-ports", "Match the Ports to the Services"]],
-  "l5": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]], "l55": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]],
-  "im3": [["linux-basics", "Linux Command Line Basics"]], "im4": [["dnd-ports", "Match the Ports to the Services"], ["dnd-osi", "Build the OSI Model"]],
+var LEVEL_LABS = { "l2": [["cmd-basics", "Windows Command Prompt Basics"], ["linux-basics", "Linux Command Line Basics"]], "l4": [["phishing-inbox", "Phishing Inbox: Report or Keep?"]], "im2": [["ps-basics", "PowerShell Basics"], ["cmd-basics", "Windows Command Prompt Basics"]], "im5": [["ad-users", "Active Directory: Users and Groups"]], "l3": [["dnd-osi", "Build the OSI Model"], ["dnd-ports", "Match the Ports to the Services"]],
+  "l5": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]], "l55": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"], ["net-troubleshoot", "Network Troubleshooting: No Internet"]],
+  "im3": [["linux-basics", "Linux Command Line Basics"]], "im4": [["net-troubleshoot", "Network Troubleshooting: No Internet"], ["dnd-ports", "Match the Ports to the Services"], ["dnd-osi", "Build the OSI Model"]],
   "im9": [["soc-triage", "SOC Alert Triage in a SIEM"], ["nmap-scan", "Nmap: Scan a Small Network"]], "im11": [["dnd-cloud", "Sort the Cloud Service Models"]],
   "spec-analyst": [["soc-triage", "SOC Alert Triage in a SIEM"]] };
 function levelLabsBox(levelId) {
