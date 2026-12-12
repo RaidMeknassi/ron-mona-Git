@@ -189,6 +189,8 @@
       if (g.certs && g.certs.length && typeof COMPTIA_REC !== "undefined") COMPTIA_REC[key] = g.certs;
       var tb = (typeof levelToolsBox === "function") ? levelToolsBox(key) : null;
       if (tb) { col.appendChild(link()); var tt = el("div", "lang-sugg-t", "Recommended tools"); tb.insertBefore(tt, tb.firstChild); tb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); tb.classList.add("sp-extra"); col.appendChild(tb); }
+      var lb = (typeof levelLabsBox === "function") ? levelLabsBox(key) : null;
+      if (lb) { col.appendChild(link()); lb.insertBefore(el("div", "lang-sugg-t", "Practice labs"), lb.firstChild); lb.classList.add("sp-extra"); col.appendChild(lb); }
       var cr = (typeof comptiaRecNode === "function") ? comptiaRecNode(key) : null;
       if (cr) { col.appendChild(link()); cr.classList.add("sp-extra"); col.appendChild(cr); }
       col.appendChild(el("span", "sp-fill")); col.appendChild(el("span", "sp-bb")); col.appendChild(el("span", "sp-trunk"));

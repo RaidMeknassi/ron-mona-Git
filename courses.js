@@ -665,6 +665,23 @@ var LEVEL52 = (function () {
 var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "xampp", "postman", "composer", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
   "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"], "adv-dev": ["vscode", "ansible", "docker"],
   "spec-analyst": ["sentinel", "splunk", "qradar"], "spec-pentester": ["burp"] };
+/* practice labs that fit a module: shown on the module page */
+var LEVEL_LABS = { "l2": [["linux-basics", "Linux Command Line Basics"]], "l3": [["dnd-osi", "Build the OSI Model"], ["dnd-ports", "Match the Ports to the Services"]],
+  "l5": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]], "l55": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]],
+  "im3": [["linux-basics", "Linux Command Line Basics"]], "im4": [["dnd-ports", "Match the Ports to the Services"], ["dnd-osi", "Build the OSI Model"]],
+  "im9": [["soc-triage", "SOC Alert Triage in a SIEM"], ["nmap-scan", "Nmap: Scan a Small Network"]], "im11": [["dnd-cloud", "Sort the Cloud Service Models"]],
+  "spec-analyst": [["soc-triage", "SOC Alert Triage in a SIEM"]] };
+function levelLabsBox(levelId) {
+  var labs = LEVEL_LABS[levelId]; if (!labs) return null;
+  var box = document.createElement("div"); box.className = "node-tools"; box.innerHTML = '<div class="tools-group"><div class="tools-chips"></div></div>';
+  labs.forEach(function (l) {
+    var a = document.createElement("a"); a.className = "tool-chip lab-chip"; a.href = "labs.html?lab=" + l[0]; a.style.setProperty("--tc", "#a3e635");
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5.2 9a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg><span></span>'; a.querySelector("span").textContent = l[1];
+    a.addEventListener("click", function (e) { e.stopPropagation(); });
+    box.querySelector(".tools-chips").appendChild(a);
+  });
+  return box;
+}
 function levelToolsBox(levelId) {
   var ids = LEVEL_TOOLS[levelId]; if (!ids) return null;
   var box = document.createElement("div"); box.className = "node-tools";

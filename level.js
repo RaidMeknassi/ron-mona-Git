@@ -118,6 +118,8 @@
       list.parentNode.insertBefore(bn, list);
     }
 
+    var lbx = (typeof levelLabsBox === "function") ? levelLabsBox(lv.id) : null;   // practice labs that fit this module
+    if (lbx) { var lh = el("h3", "cert-rec-title", "\uD83E\uDDEA Practice labs for this module"); var lwrap = el("div", "lv-toolsbox"); lwrap.appendChild(lh); lwrap.appendChild(lbx); list.parentNode.insertBefore(lwrap, list.nextSibling); }
     var tbx = levelToolsBox(lv.id);
     if (tbx) { var th = el("h3", "cert-rec-title", (/^(im\d+|adv-)/.test(lv.id) ? "\uD83D\uDEE0 Recommended tools to learn" : "\uD83D\uDEE0 Tools for this level")); var wrap = el("div", "lv-toolsbox"); wrap.appendChild(th); wrap.appendChild(tbx); list.parentNode.insertBefore(wrap, list.nextSibling); }
     var cw = (typeof comptiaLevelBox === "function") ? comptiaLevelBox(lv.id) : null;   // CompTIA certificate(s) recommended for this level / module
