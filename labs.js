@@ -974,8 +974,242 @@
   function bashDid(st, c, name) { return c.ok && !!st.last && st.last.raw === c.raw && st.last.names.indexOf(name) >= 0; }
   function lxFiles(st) { var n = lxNode(st, st.cwd), ks = Object.keys(n).sort(function (a, b) { return (isDir(n[b]) - isDir(n[a])) || a.localeCompare(b); }); return { path: "/" + st.cwd.join("/"), items: (st.cwd.length ? [{ name: "..", dir: true }] : []).concat(ks.map(function (k) { return { name: k, dir: isDir(n[k]) }; })) }; }
 
+  /* ---- Linux users and permissions (on top of the Linux file system simulator) ---- */
+  function permInit() {
+    return { cwd: ["home", "student"], users: { root: ["root"], student: ["student", "sudo"], anna: ["anna", "sales"] }, groups: ["root", "student", "sudo", "sales", "it"],
+      meta: { "/home/student/scripts/backup.sh": ["644", "student", "student"], "/home/student/notes/passwords.txt": ["644", "student", "student"], "/srv/sales": ["755", "root", "root"], "/srv": ["755", "root", "root"], "/etc": ["755", "root", "root"], "/srv/sales/prices.txt": ["644", "root", "root"] },
+      fs: { home: { student: { scripts: { "backup.sh": "#!/bin/bash\necho \"Backup started\"\necho \"3 folders copied\"\necho \"Backup finished\"\n", "readme.txt": "Run the backup with ./backup.sh\n" }, notes: { "passwords.txt": "wifi: Office-2027!\nprinter admin: 4471\n", "todo.txt": "Give the sales team their shared folder\n" } } }, srv: { sales: { "prices.txt": "Laptop 900\nMonitor 180\n" } }, etc: { hostname: "lab-pc\n" }, tmp: {} } };
+  }
+  function pMeta(st, parts) { var k = "/" + parts.join("/"), n = lxNode(st, parts); return st.meta[k] || (st.meta[k] = [isDir(n) ? "755" : "644", parts[0] === "home" ? "student" : "root", parts[0] === "home" ? "student" : "root"]); }
+  function pStr(mode, dir) { return (dir ? "d" : "-") + mode.split("").map(function (d) { d = +d; return (d & 4 ? "r" : "-") + (d & 2 ? "w" : "-") + (d & 1 ? "x" : "-"); }).join(""); }
+  function permExec(st, c) {
+    function err(m) { return { out: m, ok: false }; }
+    function ok(m) { return { out: m || "" }; }
+    var name = c.name, a = c.args.slice(), root = false;
+    if (name === "sudo") { if (!a.length) return err("usage: sudo <command>"); root = true; name = a.shift(); }
+    var flags = a.filter(function (x) { return /^-\w/.test(x); }).join(""), rest = a.filter(function (x) { return !/^-\w/.test(x); });
+    function target(p) { var parts = lxPath(st, p), n = lxNode(st, parts); return n === undefined ? null : { parts: parts, node: n, m: pMeta(st, parts) }; }
+    function owns(t) { return root || t.m[1] === "student"; }
+    switch (name) {
+      case "help": { var h = linuxExec(st, { name: "help", args: [], raw: "help" }); h.out += "\n\nUsers and permissions:\n  ls -l                    show permissions, owner and group\n  chmod 755 <file>         set permissions with numbers  (r=4 w=2 x=1; owner, group, others)\n  chmod u+x <file>         or with letters: u g o a, + - =, r w x\n  ./script.sh              run a script (needs x)\n  id [user]                show a user's groups\n  sudo <command>           run a command as administrator (root)\n  sudo useradd <user>      create a user\n  sudo usermod -aG <group> <user>   add a user to a group\n  sudo chown owner:group <file>     change owner and group\n  cat /etc/passwd, cat /etc/group"; return h; }
+      case "ls": {
+        if (!/l/.test(flags)) break;
+        var t = target(rest[0] || "."); if (!t) return err("ls: cannot access '" + rest[0] + "': No such file or directory");
+        var list = isDir(t.node) && !/d/.test(flags) ? Object.keys(t.node).sort().map(function (k) { return [k, t.parts.concat(k)]; }) : [[rest[0] || ".", t.parts]];
+        return ok(list.map(function (x) { var n = lxNode(st, x[1]), m = pMeta(st, x[1]); return pStr(m[0], isDir(n)) + " 1 " + m[1].padEnd(8) + m[2].padEnd(8) + String(isDir(n) ? 4096 : n.length).padStart(5) + " " + x[0]; }).join("\n"));
+      }
+      case "chmod": {
+        if (rest.length < 2) return err("chmod: use  chmod 755 <file>  or  chmod u+x <file>");
+        var t2 = target(rest[1]); if (!t2) return err("chmod: cannot access '" + rest[1] + "': No such file or directory");
+        if (!owns(t2)) return err("chmod: changing permissions of '" + rest[1] + "': Operation not permitted (try sudo)");
+        var spec = (flags && !/^-R/.test(flags) ? flags : "") + rest[0];   // a spec like -w starts with a dash
+        spec = rest[0];
+        if (/^[0-7]{3}$/.test(spec)) { t2.m[0] = spec; return ok(); }
+        var d = t2.m[0].split("").map(Number), bad = false;
+        spec.split(",").forEach(function (s) { var m = s.match(/^([ugoa]*)([+\-=])([rwx]*)$/); if (!m) { bad = true; return; } var who = m[1] || "a", bits = (/r/.test(m[3]) ? 4 : 0) | (/w/.test(m[3]) ? 2 : 0) | (/x/.test(m[3]) ? 1 : 0); [["u", 0], ["g", 1], ["o", 2]].forEach(function (w) { if (who.indexOf(w[0]) < 0 && who.indexOf("a") < 0) return; d[w[1]] = m[2] === "+" ? d[w[1]] | bits : m[2] === "-" ? d[w[1]] & ~bits : bits; }); });
+        if (bad) return err("chmod: invalid mode: '" + spec + "'"); t2.m[0] = d.join(""); return ok();
+      }
+      case "chown": {
+        if (rest.length < 2) return err("chown: use  chown owner:group <file>");
+        var t3 = target(rest[1]); if (!t3) return err("chown: cannot access '" + rest[1] + "': No such file or directory");
+        if (!root) return err("chown: changing ownership of '" + rest[1] + "': Operation not permitted (try sudo)");
+        var og = rest[0].split(":"); if (og[0] && !st.users[og[0]]) return err("chown: invalid user: '" + og[0] + "'"); if (og[1] && st.groups.indexOf(og[1]) < 0) return err("chown: invalid group: '" + og[1] + "'");
+        if (og[0]) t3.m[1] = og[0]; if (og[1]) t3.m[2] = og[1]; return ok();
+      }
+      case "useradd": case "adduser": { if (!root) return err("useradd: Permission denied.\nuseradd: only an administrator can add users. Try: sudo useradd " + (rest[0] || "<user>")); if (!rest[0]) return err("useradd: give a user name"); if (st.users[rest[0]]) return err("useradd: user '" + rest[0] + "' already exists"); st.users[rest[0]] = [rest[0]]; st.groups.push(rest[0]); return ok(); }
+      case "groupadd": { if (!root) return err("groupadd: Permission denied. Try sudo."); if (!rest[0]) return err("groupadd: give a group name"); if (st.groups.indexOf(rest[0]) < 0) st.groups.push(rest[0]); return ok(); }
+      case "usermod": {
+        if (!root) return err("usermod: Permission denied. Try sudo.");
+        var gi = a.indexOf("-aG") >= 0 ? a.indexOf("-aG") : a.indexOf("-G"); if (gi < 0 || !a[gi + 1] || !a[gi + 2]) return err("usermod: use  usermod -aG <group> <user>");
+        if (st.groups.indexOf(a[gi + 1]) < 0) return err("usermod: group '" + a[gi + 1] + "' does not exist"); if (!st.users[a[gi + 2]]) return err("usermod: user '" + a[gi + 2] + "' does not exist");
+        if (st.users[a[gi + 2]].indexOf(a[gi + 1]) < 0) st.users[a[gi + 2]].push(a[gi + 1]); return ok();
+      }
+      case "id": case "groups": { var u = rest[0] || (root ? "root" : "student"); if (!st.users[u]) return err(name + ": '" + u + "': no such user"); return ok(name === "groups" ? u + " : " + st.users[u].join(" ") : "uid=" + (1000 + Object.keys(st.users).indexOf(u) - 1) + "(" + u + ") gid=" + (1000 + Object.keys(st.users).indexOf(u) - 1) + "(" + u + ") groups=" + st.users[u].join(",")); }
+      case "whoami": return ok(root ? "root" : "student");
+      case "cat": {
+        var p = "/" + lxPath(st, rest[0] || "").join("/");
+        if (p === "/etc/passwd") return ok(Object.keys(st.users).map(function (u, i) { return u + ":x:" + (u === "root" ? 0 : 999 + i) + ":" + (u === "root" ? 0 : 999 + i) + "::/" + (u === "root" ? "root" : "home/" + u) + ":/bin/bash"; }).join("\n"));
+        if (p === "/etc/group") return ok(st.groups.map(function (g) { return g + ":x:" + Object.keys(st.users).filter(function (u) { return u !== g && st.users[u].indexOf(g) >= 0; }).join(","); }).join("\n"));
+        break;
+      }
+    }
+    if (/^\.\//.test(name)) {
+      var s = target(name); if (!s || isDir(s.node)) return err("bash: " + name + ": No such file or directory");
+      if (!(+s.m[0].charAt(0) & 1) && !root) return err("bash: " + name + ": Permission denied");
+      st.ran = name; return ok(s.node.split("\n").filter(function (l) { return /^echo /.test(l); }).map(function (l) { return l.slice(5).replace(/^"|"$/g, ""); }).join("\n"));
+    }
+    return linuxExec(st, { name: name, args: a, raw: c.raw });
+  }
+
+  /* ---- Git simulator (working folder = the Linux file system simulator) ---- */
+  function gitInit() { return { cwd: ["home", "student"], fs: { home: { student: { website: { "index.html": "<h1>My Website</h1>\n<p>Welcome</p>\n", "style.css": "body { font-family: sans-serif; }\n" } } }, tmp: {} }, git: null }; }
+  function gitExec(st, c) {
+    function err(m) { return { out: m, ok: false }; }
+    function ok(m) { return { out: m || "" }; }
+    if (c.name === "help") { var h = linuxExec(st, c); h.out += "\n\nGit:\n  git init                   start a repository in this folder\n  git status                 what changed\n  git add <file>             stage a file      (git add .  stages everything)\n  git commit -m \"message\"    save the staged changes\n  git diff                   show changes that are not staged\n  git log --oneline          history\n  git branch                 list branches\n  git checkout -b <name>     create a branch and switch to it   (git switch -c)\n  git checkout <name>        switch branch                      (git switch)\n  git merge <name>           bring another branch into this one\nTo change a file:  echo \"text\" >> index.html"; return h; }
+    if (c.name !== "git") return linuxExec(st, c);
+    var a = c.args.slice(), sub = a.shift(), g = st.git, inRepo = st.cwd.join("/").indexOf("home/student/website") === 0;
+    st.gitSub = sub;
+    if (!sub) return err("usage: git <command>. Type help to see the commands.");
+    if (sub === "--version" || sub === "version") return ok("git version 2.45.1");
+    if (sub === "config") return ok();
+    if (sub === "init") { if (!inRepo) return err("In this lab the project is in the website folder. Go there first: cd website"); if (g) return ok("Reinitialized existing Git repository in /home/student/website/.git/"); st.git = { index: {}, commits: [], branches: { main: -1 }, head: "main" }; return ok("Initialized empty Git repository in /home/student/website/.git/"); }
+    if (!g || !inRepo) return err("fatal: not a git repository (or any of the parent directories): .git");
+    var work = {}, wd = lxNode(st, ["home", "student", "website"]); Object.keys(wd).forEach(function (k) { if (!isDir(wd[k])) work[k] = wd[k]; });
+    var tip = g.branches[g.head], headSnap = tip >= 0 ? g.commits[tip].snap : {};
+    function diffKeys(x, y) { var o = []; Object.keys(x).concat(Object.keys(y)).forEach(function (k) { if (o.indexOf(k) < 0 && x[k] !== y[k]) o.push(k); }); return o.sort(); }
+    var staged = diffKeys(headSnap, g.index), unstaged = diffKeys(g.index, work).filter(function (k) { return k in g.index; }), untracked = Object.keys(work).filter(function (k) { return !(k in g.index); }).sort();
+    function kind(x, y, k) { return !(k in x) ? "new file:   " : !(k in y) ? "deleted:    " : "modified:   "; }
+    switch (sub) {
+      case "status": {
+        var o = ["On branch " + g.head]; if (tip < 0) o.push("", "No commits yet");
+        if (staged.length) o.push("", "Changes to be committed:", staged.map(function (k) { return "        " + kind(headSnap, g.index, k) + k; }).join("\n"));
+        if (unstaged.length) o.push("", "Changes not staged for commit:", unstaged.map(function (k) { return "        " + kind(g.index, work, k) + k; }).join("\n"));
+        if (untracked.length) o.push("", "Untracked files:", untracked.map(function (k) { return "        " + k; }).join("\n"));
+        if (!staged.length && !unstaged.length && !untracked.length) o.push("nothing to commit, working tree clean");
+        return ok(o.join("\n"));
+      }
+      case "add": {
+        if (!a.length) return err("Nothing specified, nothing added. Try: git add .");
+        if (a[0] === "." || a[0] === "-A" || a[0] === "--all") { g.index = JSON.parse(JSON.stringify(work)); return ok(); }
+        for (var i = 0; i < a.length; i++) { if (a[i] in work) g.index[a[i]] = work[a[i]]; else if (a[i] in g.index) delete g.index[a[i]]; else return err("fatal: pathspec '" + a[i] + "' did not match any files"); }
+        return ok();
+      }
+      case "commit": {
+        var m = (c.raw.match(/-a?m\s+(?:"([^"]*)"|'([^']*)'|(\S+))/) || []), msg = m[1] || m[2] || m[3];
+        if (/\s-am?\b/.test(c.raw) && /-a/.test(c.raw.split("-m")[0])) Object.keys(g.index).forEach(function (k) { if (k in work) g.index[k] = work[k]; });
+        staged = diffKeys(headSnap, g.index);
+        if (!msg) return err("Aborting commit: give a message with  git commit -m \"your message\"");
+        if (!staged.length) return err("On branch " + g.head + "\nnothing to commit" + (unstaged.length || untracked.length ? " (use \"git add\" to stage your changes first)" : ", working tree clean"));
+        var id = (Math.random().toString(16) + "0000000").slice(2, 9); g.commits.push({ id: id, msg: msg, snap: JSON.parse(JSON.stringify(g.index)), parents: tip >= 0 ? [tip] : [], branch: g.head }); g.branches[g.head] = g.commits.length - 1;
+        return ok("[" + g.head + (tip < 0 ? " (root-commit)" : "") + " " + id + "] " + msg + "\n " + staged.length + " file" + (staged.length === 1 ? "" : "s") + " changed");
+      }
+      case "diff": {
+        if (!unstaged.length) return ok();
+        return ok(unstaged.map(function (k) { var x = (g.index[k] || "").split("\n"), y = (work[k] || "").split("\n"); return "diff --git a/" + k + " b/" + k + "\n" + x.filter(function (l) { return l && y.indexOf(l) < 0; }).map(function (l) { return "-" + l; }).concat(y.filter(function (l) { return l && x.indexOf(l) < 0; }).map(function (l) { return "+" + l; })).join("\n"); }).join("\n"));
+      }
+      case "log": {
+        if (tip < 0) return err("fatal: your current branch '" + g.head + "' does not have any commits yet");
+        var seen = [], walk = function (i) { if (i < 0 || seen.indexOf(i) >= 0) return; seen.push(i); g.commits[i].parents.forEach(walk); }; walk(tip); seen.sort(function (x, y) { return y - x; });
+        return ok(seen.map(function (i) { var cm = g.commits[i], refs = Object.keys(g.branches).filter(function (b) { return g.branches[b] === i; }).map(function (b) { return b === g.head ? "HEAD -> " + b : b; }).join(", "); return /oneline/.test(a.join(" ")) ? cm.id + (refs ? " (" + refs + ")" : "") + " " + cm.msg : "commit " + cm.id + (refs ? " (" + refs + ")" : "") + "\nAuthor: student <student@lab.local>\n\n    " + cm.msg + "\n"; }).join("\n"));
+      }
+      case "branch": {
+        if (!a.length) return ok(Object.keys(g.branches).sort().map(function (b) { return (b === g.head ? "* " : "  ") + b; }).join("\n"));
+        if (tip < 0) return err("fatal: not a valid object name: '" + g.head + "'. Make a first commit before you create a branch.");
+        if (a[0] in g.branches) return err("fatal: a branch named '" + a[0] + "' already exists"); g.branches[a[0]] = tip; return ok();
+      }
+      case "checkout": case "switch": {
+        var create = a[0] === "-b" || a[0] === "-c", nm = create ? a[1] : a[0]; if (!nm) return err("usage: git " + sub + " <branch>");
+        if (create) { if (tip < 0) return err("fatal: make a first commit before you create a branch"); if (nm in g.branches) return err("fatal: a branch named '" + nm + "' already exists"); g.branches[nm] = tip; g.head = nm; return ok("Switched to a new branch '" + nm + "'"); }
+        if (!(nm in g.branches)) return err("error: pathspec '" + nm + "' did not match any branch known to git");
+        if (staged.length || unstaged.length) return err("error: Your local changes would be overwritten by checkout. Commit them first.");
+        g.head = nm; var snap = g.commits[g.branches[nm]].snap; Object.keys(wd).forEach(function (k) { if (!isDir(wd[k]) && k in headSnap) delete wd[k]; }); Object.keys(snap).forEach(function (k) { wd[k] = snap[k]; }); g.index = JSON.parse(JSON.stringify(snap));
+        return ok("Switched to branch '" + nm + "'");
+      }
+      case "merge": {
+        var other = a[0]; if (!other || !(other in g.branches)) return err("merge: " + (other || "") + " - not something we can merge");
+        if (staged.length || unstaged.length) return err("error: Your local changes would be overwritten by merge. Commit them first.");
+        var oi = g.branches[other]; if (oi === tip) return ok("Already up to date.");
+        var anc = [], up = function (i) { if (i < 0 || anc.indexOf(i) >= 0) return; anc.push(i); g.commits[i].parents.forEach(up); }; up(oi);
+        var os = g.commits[oi].snap, ff = anc.indexOf(tip) >= 0, merged;
+        if (ff) { g.branches[g.head] = oi; merged = os; }
+        else { var base = {}; for (var bi = tip; bi >= 0; bi = g.commits[bi].parents[0] === undefined ? -1 : g.commits[bi].parents[0]) if (anc.indexOf(bi) >= 0) { base = g.commits[bi].snap; break; } merged = JSON.parse(JSON.stringify(headSnap)); diffKeys(base, os).forEach(function (k) { if (k in os) merged[k] = os[k]; else delete merged[k]; }); g.commits.push({ id: (Math.random().toString(16) + "0000000").slice(2, 9), msg: "Merge branch '" + other + "' into " + g.head, snap: merged, parents: [tip, oi], branch: g.head }); g.branches[g.head] = g.commits.length - 1; }
+        var ch = diffKeys(headSnap, merged); Object.keys(wd).forEach(function (k) { if (!isDir(wd[k]) && k in headSnap) delete wd[k]; }); Object.keys(merged).forEach(function (k) { wd[k] = merged[k]; }); g.index = JSON.parse(JSON.stringify(merged)); st.merged = true;
+        return ok((ff ? "Updating " + (tip >= 0 ? g.commits[tip].id : "") + ".." + g.commits[oi].id + "\nFast-forward\n" : "Merge made by the 'ort' strategy.\n") + ch.map(function (k) { return " " + k + " | changed"; }).join("\n"));
+      }
+      default: return err("git: '" + sub + "' is not a git command in this lab. Type help to see the commands.");
+    }
+  }
+
+  /* ---- Switch console simulator (a generic network operating system CLI) ---- */
+  var NOSW = ["enable", "disable", "configure", "terminal", "interface", "show", "running-config", "startup-config", "vlan", "name", "hostname", "ip", "address", "no", "shutdown", "exit", "end", "switchport", "mode", "access", "trunk", "description", "write", "memory", "copy", "brief", "interfaces", "status", "version", "do"];
+  function swInit() { var ifs = {}; [1, 2, 3, 4].forEach(function (i) { ifs["GigabitEthernet0/" + i] = { desc: "", mode: "access", vlan: 1, shut: false }; }); ifs.Vlan1 = { desc: "", ip: "", shut: true, svi: true }; return { host: "Switch", mode: "user", cur: "", vlans: { 1: "default" }, ifs: ifs, saved: false, shown: {} }; }
+  function swPrompt(st) { return st.host + ({ user: ">", priv: "#", conf: "(config)#", "if": "(config-if)#", vlan: "(config-vlan)#" })[st.mode]; }
+  function swExec(st, c) {
+    function err(m) { return { out: m || "% Invalid input detected. Type ? to see the commands for this mode.", ok: false }; }
+    function ok(m) { return { out: m || "" }; }
+    var raw = c.raw.trim(), t = raw.split(/\s+/).map(function (w, i) { var lw = w.toLowerCase(), hit = NOSW.filter(function (k) { return k.indexOf(lw) === 0; }); return NOSW.indexOf(lw) >= 0 ? lw : hit.length === 1 ? hit[0] : lw === "t" ? "terminal" : lw === "sh" ? "show" : lw === "en" ? "enable" : lw === "int" || lw === "in" ? "interface" : lw === "conf" || lw === "con" ? "configure" : lw === "run" ? "running-config" : lw === "start" ? "startup-config" : lw === "wr" ? "write" : lw === "sw" ? "switchport" : lw === "ex" ? "exit" : w; });
+    var cmd = t.join(" ");
+    if (raw === "?" || c.name === "help") return ok(({ user: "  enable            go to privileged mode\n  show version\n  exit", priv: "  configure terminal        go to configuration mode\n  show running-config       the whole configuration\n  show vlan brief           VLANs and their ports\n  show ip interface brief   interfaces and IP addresses\n  show interfaces status    ports, VLAN and state\n  write memory              save the configuration  (or: copy running-config startup-config)\n  disable, exit", conf: "  hostname <name>           name the switch\n  vlan <number>             create a VLAN and enter it\n  interface <name>          for example: interface gigabitethernet0/1  or  interface vlan 1\n  do show ...               run a show command from here\n  exit, end", "if": "  description <text>\n  switchport mode access | trunk\n  switchport access vlan <number>\n  ip address <address> <mask>      (only on interface vlan 1)\n  no shutdown / shutdown\n  exit, end", vlan: "  name <text>               name the VLAN\n  exit, end" })[st.mode] + "\nShort forms work too: en, conf t, int gi0/1, sh run, wr");
+    function show(what) {
+      st.shown[what] = true;
+      var gi = Object.keys(st.ifs).filter(function (k) { return !st.ifs[k].svi; });
+      if (/^vlan( brief)?$/.test(what)) return ok("VLAN Name                 Status    Ports\n---- -------------------- --------- ------------------------\n" + Object.keys(st.vlans).map(function (v) { return v.padEnd(5) + st.vlans[v].padEnd(21) + "active    " + gi.filter(function (k) { return st.ifs[k].mode === "access" && String(st.ifs[k].vlan) === v; }).map(function (k) { return k.replace("GigabitEthernet", "Gi"); }).join(", "); }).join("\n"));
+      if (/^ip interface brief$/.test(what)) return ok("Interface              IP-Address      Status\n" + Object.keys(st.ifs).map(function (k) { var f = st.ifs[k]; return k.padEnd(23) + (f.ip ? f.ip.split(" ")[0] : "unassigned").padEnd(16) + (f.shut ? "administratively down" : "up"); }).join("\n"));
+      if (/^interfaces status$/.test(what)) return ok("Port      Name               Status       Vlan\n" + gi.map(function (k) { var f = st.ifs[k]; return k.replace("GigabitEthernet", "Gi").padEnd(10) + f.desc.slice(0, 18).padEnd(19) + (f.shut ? "disabled" : "connected").padEnd(13) + (f.mode === "trunk" ? "trunk" : f.vlan); }).join("\n"));
+      if (/^running-config$/.test(what)) return ok("!\nhostname " + st.host + "\n!\n" + Object.keys(st.vlans).filter(function (v) { return v !== "1"; }).map(function (v) { return "vlan " + v + "\n name " + st.vlans[v] + "\n!"; }).join("\n") + (Object.keys(st.vlans).length > 1 ? "\n" : "") + Object.keys(st.ifs).map(function (k) { var f = st.ifs[k]; return "interface " + k + (f.desc ? "\n description " + f.desc : "") + (f.svi ? (f.ip ? "\n ip address " + f.ip : "\n no ip address") : f.mode === "trunk" ? "\n switchport mode trunk" : "\n switchport mode access\n switchport access vlan " + f.vlan) + (f.shut ? "\n shutdown" : "") + "\n!"; }).join("\n") + "\nend");
+      if (/^version$/.test(what)) return ok("Network OS Software, Version 15.2 (training)\n" + st.host + " uptime is 2 hours, 14 minutes\n4 Gigabit Ethernet interfaces");
+      return err("% Incomplete or unknown show command. Try: show vlan brief, show ip interface brief, show interfaces status, show running-config");
+    }
+    if (cmd === "end" && st.mode !== "user" && st.mode !== "priv") { st.mode = "priv"; return ok(); }
+    if (cmd === "exit") { st.mode = ({ user: "user", priv: "user", conf: "priv", "if": "conf", vlan: "conf" })[st.mode]; return ok(); }
+    var m;
+    if (st.mode === "user") { if (cmd === "enable") { st.mode = "priv"; return ok(); } if (cmd === "show version") return show("version"); return err(/^(configure|show|write|copy)/.test(cmd) ? "% This command needs privileged mode. Type: enable" : ""); }
+    if (st.mode === "priv") {
+      if (cmd === "configure terminal") { st.mode = "conf"; return ok("Enter configuration commands, one per line. End with end."); }
+      if (cmd === "configure") return err("% Incomplete command. Type: configure terminal");
+      if (cmd === "disable") { st.mode = "user"; return ok(); }
+      if (cmd === "write memory" || cmd === "write" || cmd === "copy running-config startup-config") { st.saved = true; return ok("Building configuration...\n[OK]"); }
+      if (t[0] === "show") return show(t.slice(1).join(" "));
+      return err(/^(hostname|vlan|interface)/.test(cmd) ? "% This command needs configuration mode. Type: configure terminal" : "");
+    }
+    st.saved = false;
+    if (t[0] === "do" && t[1] === "show") return show(t.slice(2).join(" "));
+    if (st.mode === "conf" || /^(interface|vlan \d+$|hostname)/.test(cmd)) {
+      if ((m = raw.match(/^\S+\s+(\S+)$/)) && t[0] === "hostname") { st.host = m[1]; st.mode = "conf"; return ok(); }
+      if ((m = cmd.match(/^vlan (\d+)$/))) { if (+m[1] < 1 || +m[1] > 4094) return err("% VLAN number must be between 1 and 4094"); if (!st.vlans[m[1]]) st.vlans[m[1]] = "VLAN" + String(m[1]).padStart(4, "0"); st.mode = "vlan"; st.cur = m[1]; return ok(); }
+      if (t[0] === "interface") {
+        var nm = t.slice(1).join("").toLowerCase(), key = (m = nm.match(/^g[a-z]*(\d)\/(\d)$/)) ? "GigabitEthernet" + m[1] + "/" + m[2] : (m = nm.match(/^vlan(\d+)$/)) ? "Vlan" + m[1] : "";
+        if (!key || (!st.ifs[key] && key.indexOf("Vlan") !== 0)) return err("% Invalid interface. This switch has gigabitethernet0/1 to 0/4 and interface vlan 1.");
+        if (!st.ifs[key]) st.ifs[key] = { desc: "", ip: "", shut: true, svi: true }; st.mode = "if"; st.cur = key; return ok();
+      }
+      if (st.mode === "conf") return err(t[0] === "show" ? "% In configuration mode put do in front: do " + cmd : "");
+    }
+    if (st.mode === "vlan") { if (t[0] === "name" && t[1]) { st.vlans[st.cur] = raw.split(/\s+/)[1]; return ok(); } return err(); }
+    var f = st.ifs[st.cur];
+    if (t[0] === "description") { f.desc = raw.replace(/^\S+\s*/, ""); return ok(); }
+    if (cmd === "no shutdown") { f.shut = false; return ok(); }
+    if (cmd === "shutdown") { f.shut = true; return ok(); }
+    if (f.svi) { if ((m = cmd.match(/^ip address (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)$/))) { f.ip = m[1] + " " + m[2]; return ok(); } if (/^ip address/.test(cmd)) return err("% Incomplete command. Use: ip address <address> <mask>"); return err(/^switchport/.test(cmd) ? "% switchport commands work on the Gigabit ports, not on interface vlan." : ""); }
+    if ((m = cmd.match(/^switchport mode (access|trunk)$/))) { f.mode = m[1]; return ok(); }
+    if ((m = cmd.match(/^switchport access vlan (\d+)$/))) { if (!st.vlans[m[1]]) { st.vlans[m[1]] = "VLAN" + String(m[1]).padStart(4, "0"); f.vlan = +m[1]; return ok("% Access VLAN does not exist. Creating vlan " + m[1]); } f.vlan = +m[1]; return ok(); }
+    if (/^ip address/.test(cmd)) return err("% On this switch the IP address goes on interface vlan 1, not on a port.");
+    return err(/^switchport/.test(cmd) ? "% Incomplete command. Use: switchport mode access, switchport mode trunk, or switchport access vlan <number>" : "");
+  }
+
+  /* ================= firewall: build a rule set and test the traffic ================= */
+  function runFw(lab, root) {
+    var Z = { any: "Any", internet: "Internet", lan: "Office LAN (192.168.1.0/24)", admin: "Admin PC (192.168.1.10)", guest: "Guest Wi-Fi (192.168.50.0/24)", web: "Web server (10.0.0.10)", db: "Database server (10.0.0.20)" };
+    var SVC = { any: "Any", http: "HTTP (80)", https: "HTTPS (443)", ssh: "SSH (22)", mysql: "MySQL (3306)", rdp: "RDP (3389)", dns: "DNS (53)" };
+    var R = [{ act: "allow", src: "any", dst: "any", svc: "any" }], msg = "", ended = false;
+    var T = [["internet", "web", "https", 1, "Customers open the website with HTTPS."], ["internet", "web", "http", 1, "Customers can also reach it with HTTP."], ["internet", "web", "ssh", 0, "Nobody on the internet may reach SSH on the web server."], ["admin", "web", "ssh", 1, "The Admin PC manages the web server with SSH."], ["internet", "db", "mysql", 0, "The database is never reachable from the internet."], ["web", "db", "mysql", 1, "The web server reads the database."], ["guest", "lan", "https", 0, "Guests must not reach the office LAN."], ["guest", "internet", "https", 1, "Guests can browse the internet."], ["lan", "internet", "https", 1, "Office staff can browse the internet."], ["internet", "admin", "rdp", 0, "Remote Desktop from the internet is blocked."]];
+    function hit(v, x) { return v === "any" || v === x || (v === "lan" && x === "admin"); }
+    function test(t) { for (var i = 0; i < R.length; i++) if (hit(R[i].src, t[0]) && hit(R[i].dst, t[1]) && (R[i].svc === "any" || R[i].svc === t[2])) return [R[i].act === "allow" ? 1 : 0, i + 1]; return [0, 0]; }
+    function sel(name, map) { return '<select name="' + name + '">' + Object.keys(map).map(function (k) { return '<option value="' + k + '">' + esc(map[k]) + '</option>'; }).join("") + '</select>'; }
+    function draw() {
+      var res = T.map(test), pass = res.filter(function (r, i) { return r[0] === T[i][3]; }).length, open = R.some(function (r) { return r.act === "allow" && r.src === "any" && r.dst === "any" && r.svc === "any"; });
+      record(lab, open ? Math.min(pass, T.length - 1) : pass, T.length); ended = pass === T.length && !open;
+      root.innerHTML = '<div class="fw"><div class="fw-top"><b><i>▣</i> EdgeWall</b><span>Firewall policy · training device</span><span class="fw-score">' + pass + ' / ' + T.length + ' tests pass</span></div><div class="fw-body"><div class="fw-main">' +
+        '<h5>Rules <small>The firewall reads the rules from the top. The first rule that matches decides.</small></h5>' + (msg ? '<p class="fw-msg">' + esc(msg) + '</p>' : "") +
+        '<table class="fw-table"><thead><tr><th>#</th><th>Action</th><th>Source</th><th>Destination</th><th>Service</th><th></th></tr></thead><tbody>' + R.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td><span class="fw-' + r.act + '">' + (r.act === "allow" ? "Allow" : "Deny") + '</span></td><td>' + esc(Z[r.src]) + '</td><td>' + esc(Z[r.dst]) + '</td><td>' + esc(SVC[r.svc]) + '</td><td class="fw-btns"><button type="button" data-up="' + i + '"' + (i ? "" : " disabled") + ' title="Move up">▲</button><button type="button" data-down="' + i + '"' + (i < R.length - 1 ? "" : " disabled") + ' title="Move down">▼</button><button type="button" data-del="' + i + '" title="Delete">✕</button></td></tr>'; }).join("") +
+        '<tr class="fw-last"><td>' + (R.length + 1) + '</td><td><span class="fw-deny">Deny</span></td><td>Any</td><td>Any</td><td>Any</td><td>built in: everything else is blocked</td></tr></tbody></table>' +
+        '<form class="fw-add"><b>Add a rule</b><select name="act"><option value="allow">Allow</option><option value="deny">Deny</option></select><label>from ' + sel("src", Z) + '</label><label>to ' + sel("dst", Z) + '</label><label>service ' + sel("svc", SVC) + '</label><button type="submit">Add rule</button></form>' +
+        (open ? '<p class="fw-warn">⚠ A rule allows Any to Any on Any service. That turns the firewall off. Delete it and allow only what is needed.</p>' : "") + '</div>' +
+        '<aside class="fw-side"><h5>Traffic tests</h5><ol>' + T.map(function (t, i) { var r = res[i], good = r[0] === t[3]; return '<li class="' + (good ? "ok" : "no") + '"><b>' + (good ? "✓" : "✗") + ' ' + esc(t[4]) + '</b><span>' + esc(Z[t[0]].split(" (")[0] + " → " + Z[t[1]].split(" (")[0] + ", " + SVC[t[2]]) + ' · should be ' + (t[3] ? "allowed" : "blocked") + ', is ' + (r[0] ? "allowed" : "blocked") + ' by ' + (r[1] ? "rule " + r[1] : "the built-in deny") + '</span></li>'; }).join("") + '</ol></aside></div></div>' +
+        (ended ? endBox(lab, T.length, T.length, "Every traffic test passes and nothing extra is open.") : "");
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-up],[data-down],[data-del]"); if (!b || b.disabled) return; msg = "";
+      var i = +(b.dataset.up || b.dataset.down || b.dataset.del);
+      if (b.dataset.del !== undefined) R.splice(i, 1); else { var j = b.dataset.up !== undefined ? i - 1 : i + 1, x = R[i]; R[i] = R[j]; R[j] = x; }
+      draw();
+    });
+    root.addEventListener("submit", function (e) { e.preventDefault(); var f = e.target.elements; if (R.length >= 14) { msg = "This lab allows 14 rules at most. Delete one first."; draw(); return; } R.push({ act: f.act.value, src: f.src.value, dst: f.dst.value, svc: f.svc.value }); msg = ""; draw(); });
+    draw();
+  }
+
   /* ================= the labs ================= */
-  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a terminal on a pretend desktop."], ["soc", "Security labs", "Triage incidents in a pretend SIEM and spot phishing in a pretend mailbox."], ["admin", "Admin tool labs", "Do everyday admin jobs in pretend tools: a directory console, Windows tools and a database client."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
+  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a terminal on a pretend desktop."], ["soc", "Security labs", "Triage incidents in a pretend SIEM, spot phishing in a pretend mailbox and build firewall rules."], ["admin", "Admin tool labs", "Do everyday admin jobs in pretend tools: a directory console, Windows tools and a database client."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
   var LABS = [
     { id: "linux-basics", group: "terminal", kind: "term", title: "Linux Command Line Basics", color: "#22c55e", time: "10 min", level: "Beginner",
       desc: "Move around folders, read files, copy, search and delete with real Linux commands.",
@@ -1082,6 +1316,55 @@
         { t: "Stop the web container.", hint: "docker stop web", check: function (st) { return st.removed.web || st.cs.some(function (x) { return x.name === "web" && !x.up; }); } },
         { t: "Remove the web container.", hint: "docker rm web", check: function (st) { return !!st.removed.web; } }
       ] },
+    { id: "linux-perms", group: "terminal", kind: "term", title: "Linux Users and Permissions", color: "#84cc16", time: "15 min", level: "Intermediate",
+      desc: "Read ls -l, fix permissions with chmod, run a script, create a user, and share a folder with a group using sudo and chown.",
+      banner: "Welcome to the permissions lab. This is a pretend computer, so you cannot break anything.\nType help and press Enter to see the commands.",
+      theme: "ubu", host: "lab-pc", init: permInit, exec: permExec, files: lxFiles, prompt: function (st) { return "student@lab-pc:" + lxShow(st.cwd) + "$"; },
+      tasks: [
+        { t: "Go into the scripts folder and list the files with their permissions.", hint: "cd scripts   then   ls -l", check: function (st, c) { return /^(sudo\s+)?ls\b.*-\w*l/.test(c.raw) && c.ok && st.cwd.join("/") === "home/student/scripts"; } },
+        { t: "backup.sh cannot run because it has no x (execute) permission. Add it.", hint: "chmod +x backup.sh", check: function (st) { return !!(+pMeta(st, ["home", "student", "scripts", "backup.sh"])[0].charAt(0) & 1); } },
+        { t: "Run the script.", hint: "./backup.sh", check: function (st) { return /backup\.sh$/.test(st.ran || ""); } },
+        { t: "The file ~/notes/passwords.txt can be read by everyone. Make it readable and writable by you only.", hint: "chmod 600 ~/notes/passwords.txt", check: function (st) { return pMeta(st, ["home", "student", "notes", "passwords.txt"])[0] === "600"; } },
+        { t: "Create a new user named lili. Only an administrator can do this.", hint: "sudo useradd lili", check: function (st) { return !!st.users.lili; } },
+        { t: "Add lili to the group sales.", hint: "sudo usermod -aG sales lili", check: function (st) { return !!st.users.lili && st.users.lili.indexOf("sales") >= 0; } },
+        { t: "The folder /srv/sales belongs to root. Give it to the group sales.", hint: "sudo chown root:sales /srv/sales", check: function (st) { return pMeta(st, ["srv", "sales"])[2] === "sales"; } },
+        { t: "Let the group write in /srv/sales.", hint: "sudo chmod 775 /srv/sales", check: function (st) { var m = pMeta(st, ["srv", "sales"]); return m[2] === "sales" && !!(+m[0].charAt(1) & 2); } }
+      ] },
+    { id: "git-basics", group: "terminal", kind: "term", title: "Git Basics: Commit, Branch and Merge", color: "#f05133", time: "15 min", level: "Intermediate",
+      desc: "Start a repository, stage and commit changes, read the history, create a branch and merge it back.",
+      banner: "Welcome to the Git lab. This is a pretend computer, so you cannot break anything.\nThe project is in the folder website. Type help and press Enter to see the commands.",
+      theme: "kali", host: "dev-pc", init: gitInit, exec: gitExec, files: lxFiles, prompt: function (st) { return "student@dev-pc:" + lxShow(st.cwd) + (st.git && st.cwd.join("/").indexOf("home/student/website") === 0 ? " (" + st.git.head + ")" : "") + "$"; },
+      tasks: [
+        { t: "Go into the website folder and start a Git repository.", hint: "cd website   then   git init", check: function (st) { return !!st.git; } },
+        { t: "See the state of the files.", hint: "git status", check: function (st, c) { return c.name === "git" && st.gitSub === "status" && c.ok; } },
+        { t: "Stage all the files.", hint: "git add .", check: function (st) { return !!st.git && Object.keys(st.git.index).length >= 2; } },
+        { t: "Save them in a first commit with a message.", hint: "git commit -m \"First commit\"", check: function (st) { return !!st.git && st.git.commits.length >= 1; } },
+        { t: "Change a file: add a line to index.html.", hint: "echo \"<p>Contact us</p>\" >> index.html", check: function (st) { var g = st.git; return !!g && g.commits.length >= 1 && at(st, "home/student/website/index.html") !== g.commits[0].snap["index.html"]; } },
+        { t: "See exactly what changed.", hint: "git diff", check: function (st, c) { return c.name === "git" && st.gitSub === "diff" && c.ok; } },
+        { t: "Stage the change and make a second commit.", hint: "git add .   then   git commit -m \"Add contact line\"", check: function (st) { return !!st.git && st.git.commits.length >= 2; } },
+        { t: "Create a branch named feature and switch to it.", hint: "git checkout -b feature", check: function (st) { return !!st.git && "feature" in st.git.branches; } },
+        { t: "On the feature branch, create the file about.html and commit it.", hint: "echo \"About us\" > about.html   then   git add .   then   git commit -m \"Add about page\"", check: function (st) { var g = st.git; return !!g && g.branches.feature >= 0 && "about.html" in g.commits[g.branches.feature].snap; } },
+        { t: "Switch back to main and merge the feature branch into it.", hint: "git checkout main   then   git merge feature", check: function (st) { var g = st.git; return !!g && g.branches.main >= 0 && "about.html" in g.commits[g.branches.main].snap; } },
+        { t: "Read the history in short form.", hint: "git log --oneline", check: function (st, c) { return c.name === "git" && st.gitSub === "log" && c.ok && st.git.commits.length >= 3; } }
+      ] },
+    { id: "switch-cli", group: "terminal", kind: "term", title: "Switch Console: Hostname, VLANs and Ports", color: "#14b8a6", time: "15 min", level: "Intermediate",
+      desc: "Configure a switch from its console: modes, hostname, VLANs, access and trunk ports, a management IP, then save.",
+      banner: "Network OS console. This is a pretend switch, so you cannot break anything.\nType ? and press Enter to see the commands for the mode you are in. Read topology.txt first.",
+      theme: "kali", host: "console", wtitle: "Console: switch", note: ["topology.txt", "SWITCH PORTS\n------------\nGi0/1  Sales PC      -> VLAN 10\nGi0/2  IT PC         -> VLAN 20\nGi0/3  not used\nGi0/4  uplink to the router (trunk)\n\nVLAN 10 = SALES\nVLAN 20 = IT\n\nManagement: interface vlan 1\n192.168.1.2  255.255.255.0\n\nModes:  >  user\n        #  privileged\n(config)#  configuration"],
+      init: swInit, exec: swExec, prompt: swPrompt,
+      tasks: [
+        { t: "Go to privileged mode. The prompt changes from > to #.", hint: "enable", check: function (st) { return st.mode !== "user"; } },
+        { t: "Go to configuration mode.", hint: "configure terminal", check: function (st) { return st.mode !== "user" && st.mode !== "priv"; } },
+        { t: "Name the switch SW1.", hint: "hostname SW1", check: function (st) { return st.host === "SW1"; } },
+        { t: "Create VLAN 10 and name it SALES.", hint: "vlan 10   then   name SALES", check: function (st) { return /^sales$/i.test(st.vlans[10] || ""); } },
+        { t: "Create VLAN 20 and name it IT.", hint: "vlan 20   then   name IT", check: function (st) { return /^it$/i.test(st.vlans[20] || ""); } },
+        { t: "Make port Gi0/1 an access port in VLAN 10.", hint: "interface gigabitethernet0/1   then   switchport mode access   then   switchport access vlan 10", check: function (st) { var f = st.ifs["GigabitEthernet0/1"]; return f.mode === "access" && f.vlan === 10; } },
+        { t: "Make port Gi0/2 an access port in VLAN 20.", hint: "interface gigabitethernet0/2   then   switchport mode access   then   switchport access vlan 20", check: function (st) { var f = st.ifs["GigabitEthernet0/2"]; return f.mode === "access" && f.vlan === 20; } },
+        { t: "Make the uplink port Gi0/4 a trunk.", hint: "interface gigabitethernet0/4   then   switchport mode trunk", check: function (st) { return st.ifs["GigabitEthernet0/4"].mode === "trunk"; } },
+        { t: "Give interface vlan 1 the address 192.168.1.2 255.255.255.0 and turn it on.", hint: "interface vlan 1   then   ip address 192.168.1.2 255.255.255.0   then   no shutdown", check: function (st) { var f = st.ifs.Vlan1; return f.ip === "192.168.1.2 255.255.255.0" && !f.shut; } },
+        { t: "Check your VLANs and their ports.", hint: "end   then   show vlan brief", check: function (st) { return (st.shown["vlan brief"] || st.shown.vlan) && !!st.vlans[10]; } },
+        { t: "Save the configuration so it survives a restart.", hint: "end   then   write memory", check: function (st) { return st.saved && !!st.vlans[10] && !!st.vlans[20]; } }
+      ] },
     { id: "soc-triage", group: "soc", kind: "siem", title: "SOC Alert Triage in a SIEM: Your First Shift", color: "#ef4444", time: "20 min", level: "Intermediate", pass: 27,
       desc: "A pretend SIEM with six incidents. Take each one, read the evidence, look up the entities, then classify it and choose the response.",
       incidents: [
@@ -1150,6 +1433,8 @@
           body: ["Anna Kiss shared a file with you.", "Salaries_2027.xlsx", "[[Open document|https://clouddrive.example.login-verify.test/open?doc=salaries]]", "This link expires in 1 hour."],
           why: ["The sender domain is misspelt: cloudrive, not clouddrive.", "Read the link from the right: the real site is login-verify.test. \"clouddrive.example\" in front is only a decoration.", "Curiosity bait (salaries) and a short deadline to stop you from thinking."] }
       ] },
+    { id: "firewall-rules", group: "soc", kind: "fw", title: "Firewall Rules: Allow Only What Is Needed", color: "#fb7185", time: "15 min", level: "Intermediate",
+      desc: "A pretend firewall that allows everything. Build an ordered rule set until all ten traffic tests pass." },
     { id: "ad-users", group: "admin", kind: "ad", title: "Active Directory: Users and Groups", color: "#818cf8", time: "15 min", level: "Intermediate",
       desc: "A pretend Directory Users and Computers console. Create a user, unlock an account, reset a password, disable a leaver and give group access." },
     { id: "sql-queries", group: "admin", kind: "sql", title: "SQL Queries: Ask the Database", color: "#22d3ee", time: "15 min", level: "Intermediate",
@@ -1236,5 +1521,5 @@
   }
   document.title = lab.title + " · Practice Lab · 10-Minute IT Roadmap";
   main.innerHTML = '<section class="lvhero cx-hero" style="--c:' + lab.color + '"><a class="back" href="labs.html">← All labs</a><br><span class="badge" style="--c:' + lab.color + '">' + lab.level + ' · ' + lab.time + '</span><h1>' + esc(lab.title) + '</h1><p class="lv-meta">' + esc(lab.desc) + '</p></section><div class="lx-lab" id="lx-lab" style="--vc:' + lab.color + '"></div>';
-  ({ term: runTerminal, siem: runSiem, dnd: runDnd, desk: runDesk, ad: runAd, mail: runMail, sql: runSql, wt: runWinTools })[lab.kind](lab, $("lx-lab"));
+  ({ term: runTerminal, siem: runSiem, dnd: runDnd, desk: runDesk, ad: runAd, mail: runMail, sql: runSql, wt: runWinTools, fw: runFw })[lab.kind](lab, $("lx-lab"));
 })();
