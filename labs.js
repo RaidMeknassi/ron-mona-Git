@@ -18,8 +18,29 @@
   function tokens(s) { return (s.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(function (t) { return /^(".*"|'.*')$/.test(t) ? t.slice(1, -1) : t; }); }
   function runTerminal(lab, root) {
     var st = lab.init(), done = lab.tasks.map(function () { return false; }), hist = [], hi = 0, finished = false;
-    root.innerHTML = '<div class="lx-split"><div class="lx-side"><h3>Tasks</h3><ol class="lx-tasks" id="lx-tasks"></ol><p class="lx-tip">Type <b>help</b> to see the commands you can use. Stuck? Click <b>Hint</b> on a task.</p></div>' +
-      '<div class="lx-term" id="lx-term"><div class="lx-out" id="lx-out"></div><div class="lx-line"><span class="lx-ps" id="lx-ps"></span><input id="lx-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input"></div></div></div><div id="lx-end"></div>';
+    function win(id, title, body, cls) { return '<div class="dk-win ' + (cls || "") + '" data-w="' + id + '"><div class="dk-title"><span class="dk-dots"><i data-x="close" title="Close"></i><i data-x="max" title="Maximise"></i></span><b' + (id === "term" ? ' id="dk-tt"' : "") + '>' + title + '</b></div>' + body + '</div>'; }
+    var ICON = {"term": "<svg viewBox=\"0 0 24 24\"><rect x=\"2.5\" y=\"4\" width=\"19\" height=\"16\" rx=\"2.5\"/><path d=\"m7 10 3 2.5L7 15M12.5 15H17\"/></svg>", "tasks": "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"2\"/><path d=\"m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17\"/></svg>", "files": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "note": "<svg viewBox=\"0 0 24 24\"><path d=\"M6 3.5h9l4 4V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 20z\"/><path d=\"M9 12h7M9 15.5h7\"/></svg>"}, side = lab.files ? "files" : "note";
+    root.innerHTML = '<div class="dk dk-' + lab.theme + '"><div class="dk-topbar"><span>Activities</span><b id="dk-clock"></b><span>' + esc(lab.host) + '</span></div><div class="dk-area">' +
+      '<div class="dk-dock">' + ["term", "tasks", side].map(function (k) { return '<button type="button" class="on" data-win="' + k + '" title="' + ({ term: "Terminal", tasks: "Lab tasks", files: "Files", note: "Notes" })[k] + '">' + ICON[k] + '</button>'; }).join("") + '</div>' +
+      '<div class="dk-desk" id="dk-desk">' + win("term", "Terminal", '<div class="lx-term" id="lx-term"><div class="lx-out" id="lx-out"></div><div class="lx-line"><span class="lx-ps" id="lx-ps"></span><input id="lx-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input"></div></div>', "dk-term") +
+      '<div class="dk-col">' + win("tasks", "Lab tasks", '<div class="dk-pad"><ol class="lx-tasks" id="lx-tasks"></ol><p class="lx-tip">Type <b>help</b> to see the commands. Stuck? Click <b>Hint</b>.</p></div>') +
+      (lab.files ? win("files", "Files", '<div class="dk-path" id="dk-path"></div><div class="dk-files" id="dk-files"></div>') : win("note", esc(lab.note[0]), '<pre class="dk-note">' + esc(lab.note[1]) + '</pre>')) + '</div></div></div></div><div id="lx-end"></div>';
+    var desk = $("dk-desk");
+    function tick() { var d = new Date(); $("dk-clock").textContent = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + "  " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+    tick(); setInterval(tick, 20000);
+    function shown(k, on) { var w = desk.querySelector('[data-w="' + k + '"]'); w.hidden = !on; root.querySelector('[data-win="' + k + '"]').classList.toggle("on", on); if (!on && k === "term") desk.classList.remove("max"); var col = desk.querySelector(".dk-col"); col.hidden = [].every.call(col.children, function (c) { return c.hidden; }); }
+    root.querySelector(".dk").addEventListener("click", function (e) {
+      var d = e.target.closest("[data-win]"), x = e.target.closest("[data-x]");
+      if (d) { var k = d.dataset.win; shown(k, desk.querySelector('[data-w="' + k + '"]').hidden); if (k === "term") inp.focus(); }
+      else if (x) { var w = x.closest(".dk-win").dataset.w; if (x.dataset.x === "close") shown(w, false); else if (w === "term") { desk.classList.toggle("max"); inp.focus(); } }
+      var f = e.target.closest("[data-name]"); if (f) { inp.value += (inp.value && !/\s$/.test(inp.value) ? " " : "") + f.dataset.name; inp.focus(); }
+    });
+    function files() {
+      $("dk-tt").textContent = lab.prompt(st).replace(/\$$/, "").replace(":", ": ");
+      if (!lab.files) return; var v = lab.files(st);
+      $("dk-path").textContent = v.path;
+      $("dk-files").innerHTML = v.items.length ? v.items.map(function (it) { return '<button type="button" class="' + (it.dir ? "d" : "f") + '" data-name="' + esc(it.name) + '" title="Click to put the name in the terminal"><i></i>' + esc(it.name) + '</button>'; }).join("") : '<p>This folder is empty.</p>';
+    }
     var out = $("lx-out"), inp = $("lx-in"), term = $("lx-term");
     function tasks() {
       $("lx-tasks").innerHTML = lab.tasks.map(function (t, i) {
@@ -43,12 +64,12 @@
       if (n === lab.tasks.length && !finished) { finished = true; $("lx-end").innerHTML = endBox(lab, n, n, "You finished every task in this lab."); }
     }
     inp.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { var v = inp.value; inp.value = ""; run(v.trim()); ps(); term.scrollTop = term.scrollHeight; }
+      if (e.key === "Enter") { var v = inp.value; inp.value = ""; run(v.trim()); ps(); files(); term.scrollTop = term.scrollHeight; }
       else if (e.key === "ArrowUp") { if (hi > 0) { hi--; inp.value = hist[hi]; } e.preventDefault(); }
       else if (e.key === "ArrowDown") { if (hi < hist.length) { hi++; inp.value = hist[hi] || ""; } e.preventDefault(); }
     });
     term.addEventListener("click", function () { if (!String(window.getSelection())) inp.focus(); });
-    print(lab.banner, "lx-dim"); tasks(); ps(); inp.focus();
+    print(lab.banner, "lx-dim"); tasks(); ps(); files(); inp.focus();
   }
 
   /* ---- Linux file system simulator ---- */
@@ -206,38 +227,60 @@
   }
   function nm(c, st, fn) { return c.name === "nmap" && c.ok && st.last && fn(st.last); }
 
-  /* ================= decision engine (SOC alerts, help desk tickets) ================= */
-  function runCases(lab, root) {
-    var i = 0, score = 0, max = lab.cases.reduce(function (s, c) { return s + c.steps.length; }, 0), state = lab.cases.map(function () { return ""; });
-    function show() {
-      var c = lab.cases[i];
-      root.innerHTML = '<div class="lx-split"><div class="lx-side"><h3>' + esc(lab.queue) + '</h3><ol class="lx-queue">' + lab.cases.map(function (x, j) { return '<li class="' + (j === i ? "cur " : "") + state[j] + '">' + esc(x.title) + '</li>'; }).join("") + '</ol><p class="lx-tip">Score: <b id="lx-score">' + score + ' / ' + max + '</b></p></div>' +
-        '<div class="lx-case"><div class="lx-case-head"><span class="lx-sev" style="--sv:' + (c.sevColor || "#f59e0b") + '">' + esc(c.sev || "") + '</span><h3>' + esc(c.title) + '</h3></div>' +
-        '<dl class="lx-meta">' + c.meta.map(function (m) { return "<dt>" + esc(m[0]) + "</dt><dd>" + esc(m[1]) + "</dd>"; }).join("") + '</dl>' +
-        (c.body ? '<pre class="lx-log">' + esc(c.body.join("\n")) + '</pre>' : "") +
-        c.steps.map(function (s, si) { return '<fieldset class="lx-step" data-s="' + si + '"><legend>' + esc(s.q) + '</legend>' + s.o.map(function (o, oi) { return '<label><input type="radio" name="s' + si + '" value="' + oi + '"><span>' + esc(o) + '</span></label>'; }).join("") + '<p class="lx-exp" hidden></p></fieldset>'; }).join("") +
-        '<p class="lx-warn" id="lx-warn" hidden>Answer every question first.</p><button type="button" class="btn" id="lx-go">Submit</button></div></div>';
-      $("lx-go").onclick = submit;
+  /* ================= SOC: a pretend SIEM incidents page ("Guardian SIEM") ================= */
+  function runSiem(lab, root) {
+    var CLS = ["True Positive - Suspicious activity", "Benign Positive - Suspicious but expected", "False Positive - Incorrect alert logic", "False Positive - Inaccurate data", "Undetermined"];
+    var S = lab.incidents.map(function (c, i) { return { c: c, id: 2041 + i, owner: false, seen: {}, tab: "ev", cls: -1, resp: -1, note: "", fin: null }; });
+    var cur = -1, msg = "", ended = false, max = S.length * 6;
+    function total() { return S.reduce(function (a, s) { return a + (s.fin ? s.fin.score : 0); }, 0); }
+    function status(s) { return s.fin ? (s.cls === 0 ? "Escalated" : "Closed") : s.owner ? "Active" : "New"; }
+    function sel(name, opts, val, dis) { return '<select data-f="' + name + '"' + (dis ? " disabled" : "") + '><option value="-1">Select...</option>' + opts.map(function (o, i) { return '<option value="' + i + '"' + (i === val ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select>'; }
+    function count(fn) { return S.filter(fn).length; }
+    function list() {
+      return '<div class="sv-head"><h3>Incidents</h3><span>Workspace: soc-lab-ws · Last 24 hours</span></div>' +
+        '<div class="sv-tiles"><div><b>' + count(function (s) { return !s.fin; }) + '</b>Open incidents</div><div><b>' + count(function (s) { return status(s) === "New"; }) + '</b>New</div><div><b>' + count(function (s) { return status(s) === "Active"; }) + '</b>Active</div><div><b>' + count(function (s) { return !!s.fin; }) + '</b>Closed or escalated</div><div class="sv-score"><b>' + total() + ' / ' + max + '</b>My score · pass ' + lab.pass + '</div></div>' +
+        '<table class="sv-table"><thead><tr><th>Severity</th><th>ID</th><th>Title</th><th>Alerts</th><th>Created</th><th>Owner</th><th>Status</th></tr></thead><tbody>' +
+        S.map(function (s, i) { var c = s.c; return '<tr data-open="' + i + '" class="' + (i === cur ? "cur" : "") + '"><td><span class="sv-sev s' + c.sev.charAt(0) + '">' + c.sev + '</span></td><td>' + s.id + '</td><td>' + esc(c.title) + '</td><td>' + c.alerts + '</td><td>' + c.time + '</td><td>' + (s.owner ? "You" : "Unassigned") + '</td><td><span class="sv-st st' + status(s).charAt(0) + '">' + status(s) + '</span></td></tr>'; }).join("") + '</tbody></table>' +
+        (cur < 0 ? '<p class="sv-help">Select an incident to open it. Take ownership, read the evidence, look up the entities, then classify it and choose the response.</p>' : "");
     }
-    function submit() {
-      var c = lab.cases[i], sets = [].slice.call(root.querySelectorAll(".lx-step")), picks = sets.map(function (fs) { var r = fs.querySelector("input:checked"); return r ? +r.value : -1; });
-      if (picks.indexOf(-1) >= 0) { $("lx-warn").hidden = false; return; }
-      $("lx-warn").hidden = true; var good = 0;
-      sets.forEach(function (fs, si) {
-        var s = c.steps[si], right = picks[si] === s.a; if (right) good++;
-        [].forEach.call(fs.querySelectorAll("label"), function (l, oi) { l.querySelector("input").disabled = true; if (oi === s.a) l.classList.add("ok"); else if (oi === picks[si]) l.classList.add("no"); });
-        var e = fs.querySelector(".lx-exp"); e.hidden = false; e.textContent = (right ? "Correct. " : "Not quite. ") + s.e;
-      });
-      score += good; state[i] = good === c.steps.length ? "ok" : "no";
-      $("lx-score").textContent = score + " / " + max;
-      var b = $("lx-go"), last = i === lab.cases.length - 1; b.textContent = last ? "See my result" : "Next";
-      b.onclick = function () {
-        if (!last) { i++; show(); window.scrollTo(0, root.getBoundingClientRect().top + window.scrollY - 20); return; }
-        record(lab, score, max);
-        root.innerHTML = endBox(lab, score, max, score >= lab.pass ? "You passed this lab." : "You need " + lab.pass + " or more to pass. Read the explanations and try again.");
-      };
+    function pane() {
+      var s = S[cur], c = s.c, d = !!s.fin;
+      function li(ok, text) { return '<li class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "✗ ") + esc(text) + '</li>'; }
+      return '<aside class="sv-pane"><button type="button" class="sv-x" data-act="close" aria-label="Close">×</button><div class="sv-ptitle s' + c.sev.charAt(0) + '"><h4>' + esc(c.title) + '</h4><span>Incident ID ' + s.id + '</span></div>' +
+        (d ? '<div class="sv-review"><h5>Review · ' + s.fin.score + ' / 6 points</h5><ul>' + li(s.fin.own, s.fin.own ? "You took ownership of the incident." : "Click Assign to me first, so the team knows who is working on it.") + li(s.fin.ev, (s.fin.ev ? "You looked up the key entity. " : "You did not look up the key entity. ") + c.evWhy) + li(s.fin.cls, (s.fin.cls ? "Right classification (2 points). " : "Wrong classification (0 of 2 points). ") + c.clsWhy + " Best choice: " + CLS[c.best] + ".") + li(s.fin.resp, (s.fin.resp ? "Right response (2 points). " : "Wrong response (0 of 2 points). ") + c.respWhy) + '</ul></div>' : "") +
+        '<div class="sv-kv"><div><span>Owner</span>' + (s.owner ? "<b>You</b>" : d ? "Unassigned" : '<button type="button" data-act="own">Assign to me</button>') + '</div><div><span>Status</span><b>' + status(s) + '</b></div><div><span>Severity</span><b>' + c.sev + '</b></div></div>' +
+        '<p class="sv-desc">' + esc(c.desc) + '</p><div class="sv-tags"><span>Rule: ' + esc(c.rule) + '</span>' + c.tactics.map(function (t) { return '<span class="t">' + esc(t) + '</span>'; }).join("") + '</div>' +
+        '<div class="sv-tabs"><button type="button" data-tab="ev" class="' + (s.tab === "ev" ? "on" : "") + '">Evidence</button><button type="button" data-tab="en" class="' + (s.tab === "en" ? "on" : "") + '">Entities (' + c.ents.length + ')</button></div>' +
+        (s.tab === "ev" ? '<pre class="sv-log">' + esc(c.logs.join("\n")) + '</pre>' :
+          '<div class="sv-ents">' + c.ents.map(function (e, i) { return '<button type="button" data-ent="' + i + '" class="' + (s.seen[i] ? "open" : "") + '"><i>' + esc(e.t) + '</i><b>' + esc(e.n) + '</b>' + (s.seen[i] ? '<p>' + esc(e.d) + '</p>' : '<small>Click to look up</small>') + '</button>'; }).join("") + '</div>') +
+        '<div class="sv-dec"><h5>Triage decision</h5>' + (msg ? '<p class="sv-msg">' + esc(msg) + '</p>' : "") + '<label>Classification' + sel("cls", CLS, s.cls, d) + '</label><label>Response' + sel("resp", c.resps, s.resp, d) + '</label><label>Comment<textarea data-f="note" rows="2"' + (d ? " readonly" : "") + ' placeholder="Why you decided this (optional in this lab)">' + esc(s.note) + '</textarea></label>' + (d ? "" : '<button type="button" class="pri" data-act="submit">Apply decision</button>') + '</div></aside>';
     }
-    show();
+    function draw() {
+      var top = root.querySelector(".sv-pane"), sc = top ? top.scrollTop : 0;
+      root.innerHTML = '<div class="sv"><div class="sv-top"><b><i>◈</i> Guardian SIEM</b><span class="sv-env">Training workspace</span><input placeholder="Search resources and logs" disabled aria-label="Search"><span class="sv-user"><i>YU</i> You · SOC Analyst L1</span></div>' +
+        '<div class="sv-body"><nav class="sv-nav"><h5>General</h5><button type="button" class="on">Incidents</button><h5>How to work</h5><ol><li>Open an incident</li><li>Assign it to you</li><li>Read the evidence</li><li>Look up the entities</li><li>Classify and respond</li></ol></nav>' +
+        '<div class="sv-main' + (cur >= 0 ? " split" : "") + '"><div class="sv-list">' + list() + '</div>' + (cur >= 0 ? pane() : "") + '</div></div></div>' +
+        (ended ? endBox(lab, total(), max, total() >= lab.pass ? "You triaged the whole queue and passed." : "You need " + lab.pass + " or more to pass. Open the incidents, read the reviews and try again.") : "");
+      var p = root.querySelector(".sv-pane"); if (p) p.scrollTop = sc;
+    }
+    root.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-open],[data-act],[data-tab],[data-ent]"); if (!el) return;
+      var s = S[cur], keep = true;
+      if (el.dataset.open) { cur = +el.dataset.open; msg = ""; keep = false; }
+      else if (el.dataset.tab) s.tab = el.dataset.tab;
+      else if (el.dataset.ent) s.seen[+el.dataset.ent] = true;
+      else if (el.dataset.act === "close") { cur = -1; msg = ""; }
+      else if (el.dataset.act === "own") s.owner = true;
+      else if (el.dataset.act === "submit") {
+        if (s.cls < 0 || s.resp < 0) msg = "Choose a classification and a response first.";
+        else { var c = s.c, f = { own: s.owner, ev: !!s.seen[c.key], cls: c.mal ? s.cls === 0 : s.cls >= 1 && s.cls <= 3, resp: s.resp === c.right }; f.score = f.own + f.ev + (f.cls ? 2 : 0) + (f.resp ? 2 : 0); s.fin = f; msg = ""; keep = false;
+          if (S.every(function (x) { return x.fin; })) { ended = true; record(lab, total(), max); } }
+      }
+      draw(); if (!keep) { var p = root.querySelector(".sv-pane"); if (p) p.scrollTop = 0; }
+    });
+    function field(e) { var f = e.target.dataset && e.target.dataset.f, s = S[cur]; if (!f || !s) return; s[f] = f === "note" ? e.target.value : +e.target.value; }
+    root.addEventListener("change", field); root.addEventListener("input", field);
+    draw();
   }
 
   /* ================= drag and drop engine ================= */
@@ -357,12 +400,13 @@
   }
 
   /* ================= the labs ================= */
-  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a safe pretend terminal."], ["soc", "SOC analyst labs", "Read alerts and logs, then decide like an analyst."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
+  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a terminal on a pretend desktop."], ["soc", "SOC analyst labs", "Triage incidents in a pretend SIEM, like a SOC analyst."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
   var LABS = [
     { id: "linux-basics", group: "terminal", kind: "term", title: "Linux Command Line Basics", color: "#22c55e", time: "10 min", level: "Beginner",
       desc: "Move around folders, read files, copy, search and delete with real Linux commands.",
       banner: "Welcome to the Linux lab. This is a pretend computer, so you cannot break anything.\nType help and press Enter to see the commands.",
-      init: linuxInit, exec: linuxExec, prompt: function (st) { return "student@lab-pc:" + lxShow(st.cwd) + "$"; },
+      theme: "ubu", host: "lab-pc", init: linuxInit, exec: linuxExec,
+      files: function (st) { var n = lxNode(st, st.cwd), ks = Object.keys(n).sort(function (a, b) { return (isDir(n[b]) - isDir(n[a])) || a.localeCompare(b); }); return { path: "/" + st.cwd.join("/"), items: (st.cwd.length ? [{ name: "..", dir: true }] : []).concat(ks.map(function (k) { return { name: k, dir: isDir(n[k]) }; })) }; }, prompt: function (st) { return "student@lab-pc:" + lxShow(st.cwd) + "$"; },
       tasks: [
         { t: "Show which folder you are in.", hint: "pwd", check: function (st, c) { return c.name === "pwd"; } },
         { t: "List the files and folders in your home folder.", hint: "ls", check: function (st, c) { return c.name === "ls" && c.ok; } },
@@ -376,7 +420,7 @@
     { id: "nmap-scan", group: "terminal", kind: "term", title: "Nmap: Scan a Small Network", color: "#38bdf8", time: "10 min", level: "Intermediate",
       desc: "Find live hosts, open ports, service versions and operating systems on a pretend network.",
       banner: "Welcome to the Nmap lab. The network 192.168.56.0/24 is a pretend network made for this lab.\nIn real life, only scan networks you own or have written permission to test.\nType help and press Enter to see the commands.",
-      init: function () { return {}; }, exec: nmapExec, prompt: function () { return "analyst@kali:~$"; },
+      theme: "kali", host: "kali", note: ["scope.txt", "AUTHORISED SCOPE\n----------------\nNetwork : 192.168.56.0/24\nOwner   : Lab company (pretend)\nAllowed : host discovery, port scans,\n          version and OS detection\n\nRule: only scan what is in scope.\nIn real life you need written\npermission before any scan."], init: function () { return {}; }, exec: nmapExec, prompt: function () { return "analyst@kali:~$"; },
       tasks: [
         { t: "Find the live hosts on 192.168.56.0/24 with a ping scan (no port scan).", hint: "nmap -sn 192.168.56.0/24", check: function (st, c) { return nm(c, st, function (l) { return l.f.sn && l.whole; }); } },
         { t: "Scan the web server 192.168.56.10 for open ports.", hint: "nmap 192.168.56.10", check: function (st, c) { return nm(c, st, function (l) { return !l.f.sn && l.ip === "192.168.56.10"; }); } },
@@ -385,51 +429,45 @@
         { t: "Find which host runs MySQL: scan port 3306 on the whole network.", hint: "nmap -p 3306 192.168.56.0/24", check: function (st, c) { return nm(c, st, function (l) { return !l.f.sn && l.has(3306) && l.whole; }); } },
         { t: "Detect the operating system of 192.168.56.20.", hint: "nmap -O 192.168.56.20", check: function (st, c) { return nm(c, st, function (l) { return l.f.O && !l.f.sn && l.ip === "192.168.56.20"; }); } }
       ] },
-    { id: "soc-triage", group: "soc", kind: "cases", title: "SOC Alert Triage: Your First Shift", color: "#ef4444", time: "15 min", level: "Intermediate", pass: 9, queue: "Alert queue",
-      desc: "Six alerts are waiting. Read the evidence, decide true or false positive, and pick the right next step.",
-      cases: [
-        { title: "Many failed logins, then a success", sev: "High", sevColor: "#ef4444",
-          meta: [["Rule", "Brute force followed by successful sign-in"], ["User", "m.kovacs (Finance)"], ["Source IP", "185.220.101.47 (not a company address, known anonymising network)"], ["Time", "03:12 to 03:19, outside working hours"]],
-          body: ["03:12:04 sign-in FAILED  user=m.kovacs  ip=185.220.101.47  reason=bad password", "03:12:09 sign-in FAILED  user=m.kovacs  ip=185.220.101.47  reason=bad password", "... 41 more failed sign-ins in 7 minutes ...", "03:19:31 sign-in SUCCESS user=m.kovacs  ip=185.220.101.47  mfa=not required (legacy protocol)", "03:21:02 mailbox rule created: forward all mail to external address"],
-          steps: [
-            { q: "What is your verdict?", o: ["False positive", "True positive"], a: 1, e: "Dozens of failures, then a success from an anonymising network at night, then a mail forwarding rule. This is an account takeover." },
-            { q: "What is the best next step?", o: ["Send the user an email to ask if it was them and wait for a reply", "Disable the account or reset the password, revoke its sessions and escalate as an incident", "Close the alert because the password was correct in the end"], a: 1, e: "Contain first: stop the attacker's access and sessions, then escalate. An email to a taken-over mailbox goes to the attacker too." }
-          ] },
-        { title: "Internal port scan detected", sev: "Medium", sevColor: "#f59e0b",
-          meta: [["Rule", "Host scanned more than 500 ports on many servers"], ["Source", "10.0.5.20 (asset name: vuln-scanner-01, owner: Security team)"], ["Time", "Sunday 01:00, the weekly scan window in the change calendar"]],
-          body: ["01:00:03 10.0.5.20 -> 10.0.10.0/24  SYN scan  ports 1-1024", "01:14:40 10.0.5.20 -> 10.0.11.0/24  SYN scan  ports 1-1024", "Asset inventory: 10.0.5.20 = approved vulnerability scanner", "Change calendar: weekly vulnerability scan, Sunday 01:00-04:00"],
-          steps: [
-            { q: "What is your verdict?", o: ["True positive", "False positive"], a: 1, e: "The source is the approved vulnerability scanner, running in its planned window. The activity is expected." },
-            { q: "What is the best next step?", o: ["Close it as expected activity, write why, and suggest a rule exception for the scanner", "Isolate the scanner from the network", "Reset the passwords of all servers that were scanned"], a: 0, e: "Document the reason and tune the rule so the analyst team does not lose time on it every week." }
-          ] },
-        { title: "Word started PowerShell with a hidden command", sev: "Critical", sevColor: "#dc2626",
-          meta: [["Rule", "Office application spawned a script interpreter"], ["Host", "HR-LT-014"], ["User", "a.nagy (HR)"], ["Parent process", "WINWORD.EXE opened Invoice_2231.docm from an email"]],
-          body: ["09:41:12 process start  WINWORD.EXE  file=Invoice_2231.docm", "09:41:20 process start  powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand SQBFAFgA...", "09:41:23 network  powershell.exe -> 91.214.124.9:443  (domain registered 2 days ago)", "09:41:30 file write  C:\\Users\\a.nagy\\AppData\\Roaming\\upd.exe"],
-          steps: [
-            { q: "What is your verdict?", o: ["True positive", "False positive"], a: 0, e: "A document with macros started hidden, encoded PowerShell that downloaded a file from a brand new domain. This is a malware infection." },
-            { q: "What is the best next step?", o: ["Ask the user to restart the laptop", "Delete the email and close the alert", "Isolate the laptop from the network and escalate to incident response"], a: 2, e: "Isolation stops the malware from spreading or talking to the attacker, and keeps the evidence for the investigation." }
-          ] },
-        { title: "Impossible travel sign-in", sev: "Medium", sevColor: "#f59e0b",
-          meta: [["Rule", "Sign-ins from two countries within 20 minutes"], ["User", "p.toth (Sales)"], ["Sign-in 1", "Budapest, Hungary, office network, MFA passed"], ["Sign-in 2", "Frankfurt, Germany, IP 203.0.113.50"]],
-          body: ["14:02:10 sign-in SUCCESS user=p.toth ip=office network  city=Budapest  device=SALES-LT-031 (managed)", "14:19:44 sign-in SUCCESS user=p.toth ip=203.0.113.50   city=Frankfurt device=SALES-LT-031 (managed)", "Network inventory: 203.0.113.50 = company VPN exit address (Frankfurt)", "14:19:40 VPN connected  user=p.toth  device=SALES-LT-031"],
-          steps: [
-            { q: "What is your verdict?", o: ["True positive", "False positive"], a: 1, e: "Same managed laptop both times, and the second address is the company VPN exit. The user connected to the VPN; nobody travelled." },
-            { q: "What is the best next step?", o: ["Disable the user account at once", "Close it with a note, and suggest adding the VPN address to the trusted locations", "Wipe the laptop"], a: 1, e: "A clear note helps the next analyst, and trusting the VPN address stops this false alert from coming back." }
-          ] },
-        { title: "Users report a suspicious email", sev: "High", sevColor: "#ef4444",
-          meta: [["Rule", "User-reported phishing"], ["Sender", "it-support@c0mpany-helpdesk.com (look-alike domain)"], ["Subject", "Your password expires today, confirm now"], ["Delivered to", "38 mailboxes"]],
-          body: ["Link in the email: https://c0mpany-helpdesk.com/login  (fake sign-in page)", "Proxy log: 3 users opened the link", "Proxy log: 1 user (d.szabo) sent a form (POST) to the fake page", "Email was reported by 5 users"],
-          steps: [
-            { q: "What is your verdict?", o: ["True positive", "False positive"], a: 0, e: "A look-alike domain, a fake sign-in page and urgent wording. This is a real phishing campaign, and one user probably typed a password." },
-            { q: "What is the best next step?", o: ["Thank the reporters and close the alert", "Wait to see if the accounts show strange activity", "Block the domain, remove the email from all mailboxes, and reset the password of the user who sent the form"], a: 2, e: "Stop more clicks, take the email away from the other 33 mailboxes, and treat the password that was typed as stolen." }
-          ] },
-        { title: "Large upload to the internet at night", sev: "Medium", sevColor: "#f59e0b",
-          meta: [["Rule", "Unusual volume of outbound data"], ["Source", "BACKUP-SRV-01"], ["Account", "svc-backup (service account)"], ["Destination", "backup.vendor-cloud.example (the company's contracted backup provider)"]],
-          body: ["02:00:00 job start  nightly-offsite-backup  account=svc-backup", "02:00:05 BACKUP-SRV-01 -> backup.vendor-cloud.example:443  TLS", "03:47:12 job end  transferred=212 GB  status=success", "Last 30 nights: same job, same destination, 190 to 220 GB each night"],
-          steps: [
-            { q: "What is your verdict?", o: ["True positive", "False positive"], a: 1, e: "It is the nightly backup job, to the contracted provider, with the usual size. This is normal business activity." },
-            { q: "What is the best next step?", o: ["Close it with a note, and suggest tuning the rule for this job and destination", "Block the backup provider on the firewall", "Disable the svc-backup account"], a: 0, e: "Blocking or disabling would break the company's backups. Document it and tune the rule." }
-          ] }
+    { id: "soc-triage", group: "soc", kind: "siem", title: "SOC Alert Triage in a SIEM: Your First Shift", color: "#ef4444", time: "20 min", level: "Intermediate", pass: 27,
+      desc: "A pretend SIEM with six incidents. Take each one, read the evidence, look up the entities, then classify it and choose the response.",
+      incidents: [
+        { title: "Multiple failed sign-ins followed by a success", sev: "High", alerts: 2, time: "Today 03:21", rule: "Brute force followed by successful sign-in", tactics: ["Credential Access", "Initial Access", "Collection"],
+          desc: "Account m.kovacs had many failed sign-ins and then a successful sign-in from the same address, outside working hours. A mailbox rule was created right after.",
+          logs: ["03:12:04 SigninLogs  FAILED   user=m.kovacs ip=185.220.101.47 reason=bad password", "03:12:09 SigninLogs  FAILED   user=m.kovacs ip=185.220.101.47 reason=bad password", "...         41 more failed sign-ins in 7 minutes", "03:19:31 SigninLogs  SUCCESS  user=m.kovacs ip=185.220.101.47 mfa=not required (legacy protocol)", "03:21:02 OfficeActivity New-InboxRule user=m.kovacs action=forward all mail to an external address"],
+          ents: [{ t: "Account", n: "m.kovacs", d: "Finance department. Usual sign-ins: Budapest office, working hours. No travel booked." }, { t: "IP address", n: "185.220.101.47", d: "Threat intelligence: known anonymising network exit node. Never used by this company before." }, { t: "Mailbox rule", n: "Forward all mail", d: "Created at 03:21 by this session. Sends every incoming email to an address outside the company." }],
+          key: 1, mal: true, best: 0, evWhy: "The IP lookup shows an anonymising network that the company never uses.", clsWhy: "Dozens of failures, then a success from an anonymising network at night, then a mail forwarding rule: an account takeover.",
+          resps: ["Email the user to ask if it was them, and wait for the answer", "Disable the account or reset the password, revoke its sessions, remove the mailbox rule and escalate", "Close the incident because the password was correct in the end"], right: 1, respWhy: "Contain first: cut the attacker's access, then escalate. An email to a taken-over mailbox also reaches the attacker." },
+        { title: "Port scan from an internal host", sev: "Medium", alerts: 3, time: "Today 01:15", rule: "Host scanned many ports on many servers", tactics: ["Discovery"],
+          desc: "Host 10.0.5.20 sent connection attempts to more than 500 ports on servers in two subnets.",
+          logs: ["01:00:03 Firewall  10.0.5.20 -> 10.0.10.0/24  SYN  ports 1-1024", "01:14:40 Firewall  10.0.5.20 -> 10.0.11.0/24  SYN  ports 1-1024", "01:29:12 Firewall  10.0.5.20 -> 10.0.12.0/24  SYN  ports 1-1024"],
+          ents: [{ t: "Host", n: "10.0.5.20", d: "Asset inventory: vuln-scanner-01. Owner: Security team. Role: approved vulnerability scanner. Change calendar: weekly scan every Sunday 01:00 to 04:00." }, { t: "Subnets", n: "10.0.10.0/24, 10.0.11.0/24, 10.0.12.0/24", d: "Server networks. All three are in the scope of the weekly vulnerability scan." }],
+          key: 0, mal: false, best: 1, evWhy: "The host lookup shows it is the approved vulnerability scanner, inside its planned window.", clsWhy: "The scan is real, but it is the approved scanner doing its weekly job. Expected activity.",
+          resps: ["Close it with a note, and suggest a rule exception for the scanner", "Isolate the scanner from the network", "Reset the passwords of every server that was scanned"], right: 0, respWhy: "Document the reason and tune the rule, so the team does not lose time on it every week." },
+        { title: "Office application started a script interpreter", sev: "High", alerts: 4, time: "Today 09:42", rule: "Office application spawned PowerShell", tactics: ["Execution", "Command and Control"],
+          desc: "On HR-LT-014, Word opened a document from an email and started PowerShell with a hidden, encoded command. PowerShell then connected to the internet and wrote a file.",
+          logs: ["09:41:12 DeviceProcessEvents  WINWORD.EXE  file=Invoice_2231.docm (from email)", "09:41:20 DeviceProcessEvents  powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand SQBFAFgA...", "09:41:23 DeviceNetworkEvents  powershell.exe -> 91.214.124.9:443", "09:41:30 DeviceFileEvents     created C:\\Users\\a.nagy\\AppData\\Roaming\\upd.exe"],
+          ents: [{ t: "Host", n: "HR-LT-014", d: "Laptop of a.nagy, HR. Managed device, online now." }, { t: "File", n: "Invoice_2231.docm", d: "Word document with macros. Received by email at 09:38 from an outside sender. Never seen in the company before." }, { t: "IP address", n: "91.214.124.9", d: "Threat intelligence: its domain was registered 2 days ago and is linked to malware downloads." }, { t: "Account", n: "a.nagy", d: "HR department. Normal user, no admin rights." }],
+          key: 2, mal: true, best: 0, evWhy: "The IP lookup links the destination to a brand new domain used for malware downloads.", clsWhy: "A macro document started hidden PowerShell that downloaded a file from a malware address: an infection.",
+          resps: ["Ask the user to restart the laptop", "Delete the email and close the incident", "Isolate the laptop from the network and escalate to incident response"], right: 2, respWhy: "Isolation stops the malware from spreading or calling the attacker, and keeps the evidence." },
+        { title: "Sign-ins from two countries in a short time", sev: "Medium", alerts: 1, time: "Today 14:20", rule: "Impossible travel", tactics: ["Initial Access"],
+          desc: "Account p.toth signed in from Hungary and then from Germany 17 minutes later.",
+          logs: ["14:02:10 SigninLogs  SUCCESS  user=p.toth ip=office network  city=Budapest  device=SALES-LT-031", "14:19:40 VPN         CONNECT  user=p.toth device=SALES-LT-031", "14:19:44 SigninLogs  SUCCESS  user=p.toth ip=203.0.113.50   city=Frankfurt device=SALES-LT-031"],
+          ents: [{ t: "Account", n: "p.toth", d: "Sales department. MFA passed on both sign-ins." }, { t: "IP address", n: "203.0.113.50", d: "Network inventory: company VPN exit address in Frankfurt." }, { t: "Device", n: "SALES-LT-031", d: "Managed and compliant company laptop, assigned to p.toth. Used for both sign-ins." }],
+          key: 1, mal: false, best: 3, evWhy: "The IP lookup shows the second address is the company's own VPN exit.", clsWhy: "Same managed laptop both times, and the 'German' address is the company VPN. Nobody travelled.",
+          resps: ["Disable the user account at once", "Close it with a note, and suggest adding the VPN address to the trusted locations", "Wipe the laptop"], right: 1, respWhy: "A clear note helps the next analyst, and trusting the VPN address stops this alert from coming back." },
+        { title: "User-reported phishing email", sev: "High", alerts: 5, time: "Today 10:06", rule: "Email reported by users as phishing", tactics: ["Initial Access", "Credential Access"],
+          desc: "Five users reported the email 'Your password expires today, confirm now'. It was delivered to 38 mailboxes.",
+          logs: ["09:48:00 EmailEvents  sender=it-support@c0mpany-helpdesk.com  delivered=38 mailboxes", "09:51:17 UrlClickEvents  3 users opened https://c0mpany-helpdesk.com/login", "09:52:40 ProxyLogs    POST https://c0mpany-helpdesk.com/login  user=d.szabo", "10:05:31 EmailEvents  reported as phishing by 5 users"],
+          ents: [{ t: "Domain", n: "c0mpany-helpdesk.com", d: "Registered yesterday. Look-alike of the real help desk address (a zero replaces the letter o). Hosts a copy of the company sign-in page." }, { t: "Account", n: "d.szabo", d: "Sent a form to the fake page at 09:52. The password was probably typed." }, { t: "Mailboxes", n: "38 recipients", d: "33 users have not opened the email yet. It is still in their inboxes." }],
+          key: 0, mal: true, best: 0, evWhy: "The domain lookup shows a look-alike address, registered yesterday, with a fake sign-in page.", clsWhy: "A look-alike domain, a fake sign-in page and urgent wording: a real phishing campaign, and one user gave a password.",
+          resps: ["Thank the reporters and close the incident", "Wait and watch the accounts for strange activity", "Block the domain, remove the email from all mailboxes, and reset the password of the user who sent the form"], right: 2, respWhy: "Stop more clicks, take the email away from the other mailboxes, and treat the typed password as stolen." },
+        { title: "Unusual volume of outbound data", sev: "Medium", alerts: 1, time: "Today 03:48", rule: "Large upload to an external destination", tactics: ["Exfiltration"],
+          desc: "BACKUP-SRV-01 sent 212 GB to an external destination during the night.",
+          logs: ["02:00:00 Scheduler  job start  nightly-offsite-backup  account=svc-backup", "02:00:05 Firewall   BACKUP-SRV-01 -> backup.vendor-cloud.example:443  TLS", "03:47:12 Scheduler  job end    transferred=212 GB  status=success"],
+          ents: [{ t: "Host", n: "BACKUP-SRV-01", d: "Backup server. Runs the job nightly-offsite-backup every night at 02:00." }, { t: "Account", n: "svc-backup", d: "Service account. Used only by the backup job. No interactive sign-ins." }, { t: "Destination", n: "backup.vendor-cloud.example", d: "The company's contracted backup provider, on the approved destinations list. Last 30 nights: same job, 190 to 220 GB each night." }],
+          key: 2, mal: false, best: 1, evWhy: "The destination lookup shows the contracted backup provider and the same volume every night.", clsWhy: "It is the nightly backup, to the contracted provider, with the usual size. Normal business activity.",
+          resps: ["Close it with a note, and suggest tuning the rule for this job and destination", "Block the backup provider on the firewall", "Disable the svc-backup account"], right: 0, respWhy: "Blocking or disabling would break the company's backups. Document it and tune the rule." }
       ] },
     { id: "helpdesk-queue", group: "desk", kind: "desk", title: "Help Desk: Work the Queue in a Ticketing Tool", color: "#a78bfa", time: "20 min", level: "Beginner", pass: 27,
       desc: "A pretend ticketing tool with six incidents. Take each ticket, investigate, set the fields, then resolve it or hand it to the right team.",
@@ -501,5 +539,5 @@
   }
   document.title = lab.title + " · Practice Lab · 10-Minute IT Roadmap";
   main.innerHTML = '<section class="lvhero cx-hero" style="--c:' + lab.color + '"><a class="back" href="labs.html">← All labs</a><br><span class="badge" style="--c:' + lab.color + '">' + lab.level + ' · ' + lab.time + '</span><h1>' + esc(lab.title) + '</h1><p class="lv-meta">' + esc(lab.desc) + '</p></section><div class="lx-lab" id="lx-lab" style="--vc:' + lab.color + '"></div>';
-  ({ term: runTerminal, cases: runCases, dnd: runDnd, desk: runDesk })[lab.kind](lab, $("lx-lab"));
+  ({ term: runTerminal, siem: runSiem, dnd: runDnd, desk: runDesk })[lab.kind](lab, $("lx-lab"));
 })();
