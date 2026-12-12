@@ -82,7 +82,7 @@
   }
   function lxPath(st, p) {
     var parts = p.charAt(0) === "/" ? [] : st.cwd.slice();
-    if (p === "~" || p.indexOf("~/") === 0) { parts = HOME.slice(); p = p.slice(1); }
+    if (p === "~" || p.indexOf("~/") === 0) { parts = (st.home || HOME).slice(); p = p.slice(1); }
     p.split("/").forEach(function (s) { if (!s || s === ".") return; if (s === "..") parts.pop(); else parts.push(s); });
     return parts;
   }
@@ -101,7 +101,7 @@
     switch (c.name) {
       case "help": return ok("Commands in this lab:\n  pwd            show the folder you are in\n  ls [-l] [-a]   list files and folders\n  cd <folder>    change folder  (cd ..  goes up, cd  goes home)\n  cat <file>     show a file\n  mkdir <name>   make a folder\n  touch <name>   make an empty file\n  cp <a> <b>     copy a file   (cp -r for a folder)\n  mv <a> <b>     move or rename\n  rm <file>      delete a file (rm -r for a folder)\n  grep <word> <file>   show the lines that contain a word\n  echo <text>    print text    (echo hi > file.txt writes a file)\n  whoami, hostname, date, history, clear");
       case "pwd": return ok("/" + st.cwd.join("/"));
-      case "whoami": return ok("student");
+      case "whoami": return ok(st.user || "student");
       case "hostname": return ok("lab-pc");
       case "date": return ok(new Date().toString());
       case "history": return ok("Use the Up arrow key to bring back earlier commands.");
@@ -114,7 +114,7 @@
         return ok(names.map(function (k) { return k + (k === "." || k === ".." || isDir(n[k]) ? "/" : ""); }).join("   "));
       }
       case "cd": {
-        var cp = rest.length ? lxPath(st, rest[0]) : HOME.slice(), cn = lxNode(st, cp);
+        var cp = rest.length ? lxPath(st, rest[0]) : (st.home || HOME).slice(), cn = lxNode(st, cp);
         if (cn === undefined) return err("cd: " + rest[0] + ": No such file or directory");
         if (!isDir(cn)) return err("cd: " + rest[0] + ": Not a directory");
         st.cwd = cp; return ok();
@@ -693,8 +693,289 @@
 
   function psDid(st, c, name) { return c.ok && !!st.lastPs && st.lastPs.raw === c.raw && st.lastPs.name === name; }
 
+  /* ---- Bash with pipes: text tools for log work (uses the Linux file system simulator) ---- */
+  function txtFilter(name, a, text) {
+    var flags = a.filter(function (x) { return /^-[a-zA-Z]/.test(x); }).join(""), rest = a.filter(function (x) { return !/^-[a-zA-Z]/.test(x); });
+    var lines = text === "" ? [] : text.replace(/\n$/, "").split("\n"), num = (a.join(" ").match(/-n\s*(\d+)/) || a.join(" ").match(/-(\d+)/) || [])[1];
+    function ok(l) { return { out: l.join("\n") }; }
+    switch (name) {
+      case "grep": {
+        if (!rest.length) return { out: "grep: use  grep <word> <file>", ok: false };
+        var ci = /i/.test(flags), w = ci ? rest[0].toLowerCase() : rest[0], hit = lines.filter(function (l) { return ((ci ? l.toLowerCase() : l).indexOf(w) >= 0) !== /v/.test(flags); });
+        return /c/.test(flags) ? { out: String(hit.length) } : ok(hit);
+      }
+      case "wc": return { out: /l/.test(flags) ? String(lines.length) : lines.length + " " + text.split(/\s+/).filter(Boolean).length + " " + text.length };
+      case "sort": { var s = lines.slice().sort(/n/.test(flags) ? function (x, y) { return parseFloat(x) - parseFloat(y); } : undefined); if (/r/.test(flags)) s.reverse(); return ok(s); }
+      case "uniq": { var o = [], c = []; lines.forEach(function (l) { if (o.length && o[o.length - 1] === l) c[c.length - 1]++; else { o.push(l); c.push(1); } }); return ok(/c/.test(flags) ? o.map(function (l, i) { return String(c[i]).padStart(7) + " " + l; }) : o); }
+      case "head": return ok(lines.slice(0, +(num || 10)));
+      case "tail": return ok(lines.slice(-(+(num || 10))));
+      case "awk": {
+        var prog = rest.filter(function (x) { return /print/.test(x); })[0], sep = (a.join(" ").match(/-F\s*(\S)/) || [])[1];
+        if (!prog) return { out: "awk: in this lab use  awk '{print $1}'  (the number is the column)", ok: false };
+        var cols = (prog.match(/\$\d+/g) || ["$0"]).map(function (x) { return +x.slice(1); });
+        return ok(lines.map(function (l) { var f = sep ? l.split(sep) : l.trim().split(/\s+/); return cols.map(function (n) { return n === 0 ? l : f[n - 1] || ""; }).join(" "); }));
+      }
+      case "cut": {
+        var del = "\t", fn = 1; a.forEach(function (x, i) { if (x === "-d") del = a[i + 1] || " "; else if (/^-d./.test(x)) del = x.slice(2); else if (x === "-f") fn = +a[i + 1] || 1; else if (/^-f\d/.test(x)) fn = +x.slice(2); });
+        return ok(lines.map(function (l) { return l.split(del)[fn - 1] || ""; }));
+      }
+    }
+    return null;
+  }
+  var TXT = { grep: 1, wc: 1, sort: 1, uniq: 1, head: 1, tail: 1, awk: 1, cut: 1 };
+  function bashExec(st, c) {
+    var segs = [], cur = "", q = "", raw = c.raw, redir = null;
+    for (var i = 0; i < raw.length; i++) { var ch = raw.charAt(i); if (q) { if (ch === q) q = ""; cur += ch; } else if (ch === '"' || ch === "'") { q = ch; cur += ch; } else if (ch === "|") { segs.push(cur); cur = ""; } else cur += ch; }
+    segs.push(cur);
+    var m = segs[segs.length - 1].match(/^(.*?)\s*(>>?)\s*(\S+)\s*$/); if (m && tokens(m[1])[0] !== "echo") { segs[segs.length - 1] = m[1]; redir = [m[2], m[3]]; }
+    var out = "", names = [];
+    for (var k = 0; k < segs.length; k++) {
+      var t = tokens(segs[k]); if (!t.length) return { out: "bash: syntax error near unexpected token `|'", ok: false };
+      var name = t[0], a = t.slice(1), r; names.push(name);
+      if (k === 0) {
+        if (TXT[name]) {   // first command reads a file
+          var nf = a.filter(function (x) { return !/^-[a-zA-Z]/.test(x); }), f = name === "grep" || name === "awk" ? nf[1] : nf[nf.length - 1];
+          if (name === "awk" && !/print/.test(nf[0] || "")) f = undefined;
+          if (!f) return { out: name + ": give a file name, or put it after a pipe", ok: false };
+          var node = lxNode(st, lxPath(st, f));
+          if (node === undefined) return { out: name + ": " + f + ": No such file or directory", ok: false };
+          if (isDir(node)) return { out: name + ": " + f + ": Is a directory", ok: false };
+          a.splice(a.lastIndexOf(f), 1); r = txtFilter(name, a, node);
+        } else r = linuxExec(st, { name: name, args: a, raw: segs[k] });
+      } else { r = TXT[name] ? txtFilter(name, a, out) : { out: name + ": this command cannot be used after a pipe in this lab", ok: false }; }
+      if (!r || r.ok === false) return r || { out: name + ": command not found", ok: false };
+      out = r.out || "";
+    }
+    st.last = { names: names, out: out, raw: raw };
+    if (redir) {
+      var rp = lxPath(st, redir[1]), par = lxNode(st, rp.slice(0, -1)), rn = rp[rp.length - 1];
+      if (!isDir(par) || !rn || isDir(par[rn])) return { out: "bash: " + redir[1] + ": cannot write this file", ok: false };
+      par[rn] = (redir[0] === ">>" && typeof par[rn] === "string" ? par[rn] : "") + out + "\n"; return { out: "" };
+    }
+    return { out: out };
+  }
+  function logInit() {
+    var L = [], sec = 0, pid = 2200;
+    function t() { sec += 7; var s = 3 * 3600 + 12 * 60 + sec; return "Dec 12 " + [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function (x) { return String(x).padStart(2, "0"); }).join(":"); }
+    function fail(u, ip) { L.push(t() + " web01 sshd[" + (++pid) + "]: Failed password for " + u + " from " + ip + " port " + (40000 + pid) + " ssh2"); }
+    L.push("Dec 12 02:58:10 web01 sshd[2188]: Accepted password for anna from 192.168.1.50 port 50112 ssh2", "Dec 12 02:58:10 web01 sshd[2188]: pam_unix(sshd:session): session opened for user anna");
+    fail("anna", "192.168.1.50"); fail("anna", "192.168.1.50");
+    for (var i = 0; i < 12; i++) fail("root", "203.0.113.77");
+    fail("root", "198.51.100.23");
+    for (i = 0; i < 6; i++) fail("admin", "203.0.113.77");
+    fail("root", "198.51.100.23"); fail("root", "198.51.100.23");
+    for (i = 0; i < 5; i++) fail("deploy", "203.0.113.77");
+    L.push(t() + " web01 sshd[" + (++pid) + "]: Accepted password for deploy from 203.0.113.77 port 51877 ssh2", t() + " web01 sshd[" + pid + "]: pam_unix(sshd:session): session opened for user deploy",
+      t() + " web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow", t() + " web01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash support2",
+      t() + " web01 sshd[" + (++pid) + "]: Accepted password for anna from 192.168.1.50 port 50314 ssh2");
+    return { home: ["home", "analyst"], user: "analyst", cwd: ["home", "analyst"], fs: { home: { analyst: { "readme.txt": "Server: web01\nThe SSH log is /var/log/auth.log\n" } }, "var": { log: { "auth.log": L.join("\n") + "\n", "syslog": "Dec 12 03:00:01 web01 CRON[2190]: (root) CMD (backup.sh)\nDec 12 03:20:44 web01 systemd[1]: Started Daily apt download activities.\n" } }, etc: { hostname: "web01\n" }, tmp: {} } };
+  }
+
+  /* ---- Docker simulator: pretend images and containers ---- */
+  var HUB = { "hello-world": ["d2c94e258dcb", "13.3kB"], nginx: ["a8758716bb6a", "188MB"], redis: ["7614ae9453d1", "117MB"], mysql: ["3218b38490ce", "578MB"], alpine: ["05455a08881e", "7.38MB"], ubuntu: ["ca2b0f26964c", "77.9MB"], httpd: ["dabbfbe0c57b", "148MB"] };
+  function dockerExec(st, c) {
+    function err(m) { return { out: m, ok: false }; }
+    function ok(m) { return { out: m || "" }; }
+    var a = c.args.slice(), sub = a.shift();
+    function cont(n) { return st.cs.filter(function (x) { return x.name === n || x.id.indexOf(n) === 0; })[0]; }
+    function img(n) { n = String(n).split(":")[0]; return st.imgs.filter(function (x) { return x === n; })[0]; }
+    function pull(n) { var tag = n.split(":")[1] || "latest", base = n.split(":")[0]; if (!HUB[base]) return null; var had = img(base); if (!had) st.imgs.push(base); return had ? tag + ": Pulling from library/" + base + "\nStatus: Image is up to date for " + base + ":" + tag : tag + ": Pulling from library/" + base + "\n" + HUB[base][0].slice(0, 6) + "a1: Pull complete\nDigest: sha256:" + HUB[base][0] + "9f1c0e\nStatus: Downloaded newer image for " + base + ":" + tag; }
+    function table(rows, all) { return "CONTAINER ID   IMAGE         STATUS                     PORTS                  NAMES\n" + rows.filter(function (x) { return all || x.up; }).map(function (x) { return x.id.padEnd(15) + x.image.padEnd(14) + (x.up ? "Up 2 minutes" : "Exited (0) 1 minute ago").padEnd(27) + (x.up && x.port ? "0.0.0.0:" + x.port[0] + "->" + x.port[1] + "/tcp" : "").padEnd(23) + x.name; }).join("\n"); }
+    if (c.name === "help") return ok("Commands in this lab:\n  docker --version                 check that Docker is installed\n  docker pull <image>              download an image (nginx, redis, mysql, alpine, ubuntu, httpd, hello-world)\n  docker images                    list the images on this computer\n  docker run <image>               create and start a container\n      -d            run in the background\n      --name web    give it a name\n      -p 8080:80    map a port: computer port, then container port\n  docker ps        running containers     (docker ps -a  shows stopped ones too)\n  docker logs <name>               show what the container printed\n  docker stop <name>, docker start <name>, docker rm <name>, docker rmi <image>\n  curl localhost:8080              open a web address from the terminal\n  clear");
+    if (c.name === "curl") {
+      var port = +((a.join(" ") + " " + (sub || "")).match(/(?:localhost|127\.0\.0\.1):(\d+)/) || [])[1] || 80, srv = st.cs.filter(function (x) { return x.up && x.port && x.port[0] === port; })[0];
+      st.curlOk = !!srv; if (!srv) return err("curl: (7) Failed to connect to localhost port " + port + ": Connection refused");
+      srv.log.push('172.17.0.1 - - "GET / HTTP/1.1" 200 615 "-" "curl/8.5.0"');
+      return ok(srv.image === "nginx" ? "<!DOCTYPE html>\n<html>\n<head><title>Welcome to nginx!</title></head>\n<body><h1>Welcome to nginx!</h1>\n<p>If you see this page, the nginx web server is working.</p></body>\n</html>" : "<html><body><h1>It works!</h1></body></html>");
+    }
+    if (c.name !== "docker") return err(c.name + ": command not found. Type help to see the commands.");
+    st.lastSub = sub;
+    switch (sub) {
+      case "--version": case "version": case "-v": return ok("Docker version 27.3.1, build ce12230");
+      case "pull": { if (!a[0]) return err("\"docker pull\" requires 1 argument: an image name."); var p = pull(a[0]); return p ? ok(p) : err("Error response from daemon: pull access denied for " + a[0] + ", repository does not exist"); }
+      case "images": case "image": return ok("REPOSITORY    TAG       IMAGE ID       SIZE\n" + st.imgs.map(function (n) { return n.padEnd(14) + "latest".padEnd(10) + HUB[n][0].padEnd(15) + HUB[n][1]; }).join("\n"));
+      case "run": {
+        var o = { d: false, name: "", port: null }, image = "";
+        for (var i = 0; i < a.length; i++) {
+          var x = a[i];
+          if (x === "-d" || x === "--detach") o.d = true; else if (x === "--name") o.name = a[++i]; else if (/^--name=/.test(x)) o.name = x.slice(7);
+          else if (x === "-p" || x === "--publish") { var pm = String(a[++i] || "").match(/^(\d+):(\d+)$/); if (!pm) return err("docker: invalid port mapping. Use -p 8080:80 (computer port, then container port)."); o.port = [+pm[1], +pm[2]]; }
+          else if (x === "-e" || x === "--env") i++; else if (/^-/.test(x)) { if (/^-[a-z]*d[a-z]*$/.test(x)) o.d = true; } else { image = x; break; }
+        }
+        if (!image) return err("\"docker run\" requires at least 1 argument: an image name.");
+        var base = image.split(":")[0], pre = ""; if (!HUB[base]) return err("Unable to find image '" + image + "' locally\ndocker: Error response from daemon: pull access denied for " + base + ", repository does not exist.");
+        if (!img(base)) pre = "Unable to find image '" + base + ":latest' locally\n" + pull(base) + "\n";
+        if (o.name && cont(o.name)) return err("docker: Error response from daemon: Conflict. The container name \"/" + o.name + "\" is already in use. Remove it first with docker rm " + o.name + ".");
+        if (o.port && st.cs.some(function (y) { return y.up && y.port && y.port[0] === o.port[0]; })) return err("docker: Error response from daemon: Bind for 0.0.0.0:" + o.port[0] + " failed: port is already allocated.");
+        var id = (Math.random().toString(16) + "000000000000").slice(2, 14), server = /nginx|httpd|redis|mysql/.test(base);
+        var ct = { id: id, image: base, name: o.name || ["happy_turing", "brave_curie", "calm_hopper", "eager_lovelace"][st.cs.length % 4] + (st.cs.length > 3 ? st.cs.length : ""), up: server, port: o.port, log: server ? ["/docker-entrypoint.sh: Configuration complete; ready for start up", "start worker processes"] : [] };
+        st.cs.push(ct);
+        if (base === "hello-world") { ct.log = ["Hello from Docker!"]; return ok(pre + "\nHello from Docker!\nThis message shows that your installation appears to be working correctly."); }
+        if (!server) return ok(pre.replace(/\n$/, ""));
+        if (!o.d) { ct.up = false; return ok(pre + ct.log.join("\n") + "\n^C  (the container held the terminal, so the lab stopped it. Use -d to run it in the background.)"); }
+        return ok(pre + id + "a3f09c41d7e2b85c6f10");
+      }
+      case "ps": return ok(table(st.cs, /-a|--all/.test(a.join(" "))));
+      case "logs": { var l = cont(a[a.length - 1] || ""); if (!l) return err("Error response from daemon: No such container: " + (a[0] || "")); return ok(l.log.join("\n")); }
+      case "stop": case "start": case "restart": { var s = cont(a[0] || ""); if (!s) return err("Error response from daemon: No such container: " + (a[0] || "")); if (sub !== "stop" && !/nginx|httpd|redis|mysql/.test(s.image)) return ok(s.name); s.up = sub !== "stop"; return ok(s.name); }
+      case "rm": {
+        var force = a.indexOf("-f") >= 0, n = a.filter(function (x) { return !/^-/.test(x); })[0], r = cont(n || ""); if (!r) return err("Error response from daemon: No such container: " + (n || ""));
+        if (r.up && !force) return err("Error response from daemon: cannot remove container \"/" + r.name + "\": container is running: stop the container before removing or force remove");
+        st.cs.splice(st.cs.indexOf(r), 1); st.removed[r.name] = true; return ok(r.name);
+      }
+      case "rmi": { var im = img(a[0] || ""); if (!im) return err("Error response from daemon: No such image: " + (a[0] || "")); if (st.cs.some(function (y) { return y.image === im; })) return err("Error response from daemon: conflict: unable to remove repository reference \"" + im + "\" (must force) - a container is using its referenced image"); st.imgs.splice(st.imgs.indexOf(im), 1); return ok("Untagged: " + im + ":latest\nDeleted: sha256:" + HUB[im][0]); }
+      case "exec": return ok("(Opening a shell inside a container is not part of this lab. Use docker logs to look inside.)");
+      default: return err("docker: '" + (sub || "") + "' is not a docker command in this lab. Type help to see the commands.");
+    }
+  }
+
+  /* ================= database: a pretend SQL client with a tiny SELECT engine ================= */
+  var SQLDB = {
+    departments: { cols: ["id", "name", "floor"], rows: [[1, "IT", 3], [2, "Sales", 1], [3, "Finance", 2], [4, "HR", 2]] },
+    employees: { cols: ["id", "name", "dept_id", "role", "salary", "city"], rows: [[1, "Anna Kiss", 3, "Accountant", 3900, "Budapest"], [2, "Bence Varga", 2, "Sales Rep", 3400, "Budapest"], [3, "Csilla Nagy", 4, "Receptionist", 2800, "Debrecen"], [4, "Dani Molnar", 2, "Marketing Lead", 4600, "Szeged"], [5, "Eszter Toth", 4, "HR Manager", 5100, "Budapest"], [6, "Feri Balogh", 3, "Analyst", 4200, "Debrecen"], [7, "Mate Lakatos", 1, "System Admin", 4800, "Budapest"], [8, "Zsofia Nemeth", 2, "Sales Rep", 3300, "Szeged"], [9, "Gabor Papp", 1, "Help Desk", 3000, "Budapest"], [10, "Lili Farkas", 2, "Sales Rep", 3100, "Debrecen"]] },
+    tickets: { cols: ["id", "employee_id", "category", "priority", "status"], rows: [[101, 1, "Account", "Medium", "Closed"], [102, 2, "Network", "High", "Open"], [103, 3, "Printer", "Medium", "Closed"], [104, 4, "Hardware", "Low", "Open"], [105, 5, "Email", "High", "Open"], [106, 6, "Access", "Medium", "Open"], [107, 2, "Network", "High", "Closed"], [108, 8, "Account", "Low", "Closed"], [109, 10, "Hardware", "High", "Open"], [110, 3, "Printer", "Low", "Open"], [111, 9, "Network", "Medium", "Closed"], [112, 1, "Email", "Low", "Open"]] }
+  };
+  function sqlRun(q) {
+    q = q.replace(/--.*$/gm, " ").replace(/\s+/g, " ").trim().replace(/;$/, "").trim();
+    if (!q) throw "Type a query first.";
+    if (!/^select\b/i.test(q)) throw /^(insert|update|delete|drop|alter|create|truncate)\b/i.test(q) ? "This lab database is read-only. Only SELECT queries work here." : "Syntax error near \"" + q.split(" ")[0] + "\". A query starts with SELECT.";
+    var KW = "(?!where\\b|join\\b|inner\\b|left\\b|group\\b|order\\b|limit\\b|on\\b)";
+    var m = q.match(new RegExp("^select\\s+(distinct\\s+)?(.+?)\\s+from\\s+(\\w+)(?:\\s+(?:as\\s+)?" + KW + "(\\w+))?((?:\\s+(?:inner\\s+|left\\s+)?join\\s+\\w+(?:\\s+(?:as\\s+)?" + KW + "\\w+)?\\s+on\\s+[\\w.]+\\s*=\\s*[\\w.]+)*)(?:\\s+where\\s+(.+?))?(?:\\s+group\\s+by\\s+([\\w.]+))?(?:\\s+order\\s+by\\s+(.+?)(?:\\s+(asc|desc))?)?(?:\\s+limit\\s+(\\d+))?$", "i"));
+    if (!m) throw "Syntax error. The order is: SELECT columns FROM table [JOIN ... ON ...] [WHERE ...] [GROUP BY ...] [ORDER BY ...] [LIMIT n]";
+    function tbl(n) { var t = SQLDB[n.toLowerCase()]; if (!t) throw "no such table: " + n; return t; }
+    var AL = {}, TB = [];
+    function load(n, alias) { var t = tbl(n); AL[n.toLowerCase()] = n.toLowerCase(); if (alias) AL[alias.toLowerCase()] = n.toLowerCase(); TB.push(n.toLowerCase()); return t.rows.map(function (r) { var o = { __c: [] }; t.cols.forEach(function (c, i) { o[n.toLowerCase() + "." + c] = r[i]; if (alias) o[alias.toLowerCase() + "." + c] = r[i]; o.__c.push([n.toLowerCase() + "." + c, c]); }); return o; }); }
+    function get(row, col) {
+      col = col.toLowerCase(); if (col in row) return row[col];
+      if (col.indexOf(".") < 0) { var k = row.__c.filter(function (x) { return x[1] === col; }); if (k.length === 1) return row[k[0][0]]; if (k.length > 1) throw "ambiguous column name: " + col + ". Write table.column"; }
+      throw "no such column: " + col;
+    }
+    var rows = load(m[3], m[4]);
+    (m[5] || "").replace(/join\s+(\w+)(?:\s+(?:as\s+)?(\w+))?\s+on\s+([\w.]+)\s*=\s*([\w.]+)/gi, function (_, t2, al, a, b) {
+      var r2 = load(t2, al), out = [];
+      rows.forEach(function (r) { r2.forEach(function (s) { var j = { __c: r.__c.concat(s.__c) }; for (var k in r) if (k !== "__c") j[k] = r[k]; for (k in s) if (k !== "__c") j[k] = s[k]; if (String(get(j, a)) === String(get(j, b))) out.push(j); }); });
+      rows = out; return "";
+    });
+    function val(s) { s = s.trim(); if (/^'.*'$/.test(s) || /^".*"$/.test(s)) return s.slice(1, -1); if (/^-?\d+(\.\d+)?$/.test(s)) return +s; throw "Put text values in single quotes, like 'Budapest'. Problem near: " + s; }
+    function cond(row, c) {
+      var x;
+      if ((x = c.match(/^([\w.]+)\s+is\s+(not\s+)?null$/i))) return (get(row, x[1]) == null) !== !!x[2];
+      if ((x = c.match(/^([\w.]+)\s+(not\s+)?in\s*\((.+)\)$/i))) return (x[3].split(",").map(val).map(String).indexOf(String(get(row, x[1]))) >= 0) !== !!x[2];
+      if ((x = c.match(/^([\w.]+)\s+(not\s+)?like\s+(.+)$/i))) return new RegExp("^" + String(val(x[3])).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$", "i").test(String(get(row, x[1]))) !== !!x[2];
+      if ((x = c.match(/^([\w.]+)\s*(>=|<=|<>|!=|=|>|<)\s*(.+)$/))) { var l = get(row, x[1]), r = val(x[3]); if (typeof l === "string" || typeof r === "string") { l = String(l).toLowerCase(); r = String(r).toLowerCase(); } return x[2] === "=" ? l === r : x[2] === ">" ? l > r : x[2] === "<" ? l < r : x[2] === ">=" ? l >= r : x[2] === "<=" ? l <= r : l !== r; }
+      throw "Cannot understand the condition: " + c;
+    }
+    if (m[6]) rows = rows.filter(function (r) { return m[6].split(/\s+or\s+/i).some(function (o) { return o.split(/\s+and\s+/i).every(function (c) { return cond(r, c.trim()); }); }); });
+    var items = [], depth = 0, cur = ""; m[2].split("").forEach(function (ch) { if (ch === "(") depth++; if (ch === ")") depth--; if (ch === "," && !depth) { items.push(cur); cur = ""; } else cur += ch; }); items.push(cur);
+    items = items.map(function (it) { it = it.trim(); var as = it.match(/^(.+?)\s+as\s+(\w+)$/i), e = as ? as[1].trim() : it, ag = e.match(/^(count|sum|avg|min|max)\s*\(\s*(\*|[\w.]+)\s*\)$/i); return { e: e, label: as ? as[2] : e.replace(/^\w+\./, ""), ag: ag ? [ag[1].toLowerCase(), ag[2]] : null }; });
+    var agg = items.some(function (i) { return i.ag; }) || m[7], cols = [], out = [];
+    function ordKey() { var k = m[8].trim(); return k; }
+    if (m[8] && !agg) { var d = /desc/i.test(m[9] || "") ? -1 : 1, ok = ordKey(), al = items.filter(function (i) { return i.label.toLowerCase() === ok.toLowerCase(); })[0]; if (al) ok = al.e; rows.sort(function (a, b) { var x = get(a, ok), y = get(b, ok); return (x > y ? 1 : x < y ? -1 : 0) * d; }); }
+    if (agg) {
+      var groups = {}, order = []; rows.forEach(function (r) { var k = m[7] ? String(get(r, m[7])) : "*"; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(r); });
+      if (!m[7] && !rows.length) { groups["*"] = []; order.push("*"); }
+      cols = items.map(function (i) { return i.label; });
+      out = order.map(function (k) { var g = groups[k]; return items.map(function (i) {
+        if (!i.ag) { if (i.e === "*") throw "With GROUP BY or COUNT, name the columns instead of *"; return g.length ? get(g[0], i.e) : null; }
+        var vals = i.ag[1] === "*" ? g.map(function () { return 1; }) : g.map(function (r) { return get(r, i.ag[1]); }).filter(function (v) { return v != null; });
+        return i.ag[0] === "count" ? vals.length : i.ag[0] === "sum" ? vals.reduce(function (a, b) { return a + b; }, 0) : i.ag[0] === "avg" ? (vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length * 100) / 100 : null) : i.ag[0] === "min" ? Math.min.apply(null, vals) : Math.max.apply(null, vals); }); });
+      if (m[8]) { var oi = cols.map(function (c) { return c.toLowerCase(); }).indexOf(ordKey().toLowerCase()); if (oi < 0) oi = items.map(function (i) { return i.e.toLowerCase().replace(/\s+/g, ""); }).indexOf(ordKey().toLowerCase().replace(/\s+/g, "")); if (oi < 0) throw "ORDER BY: use a column from the SELECT list: " + ordKey(); var dd = /desc/i.test(m[9] || "") ? -1 : 1; out.sort(function (a, b) { return (a[oi] > b[oi] ? 1 : a[oi] < b[oi] ? -1 : 0) * dd; }); }
+    } else {
+      var plan = [], allc = rows[0] ? rows[0].__c : TB.reduce(function (acc, n) { return acc.concat(SQLDB[n].cols.map(function (c) { return [n + "." + c, c]; })); }, []);
+      items.forEach(function (i) {
+        var st = i.e.match(/^(?:(\w+)\.)?\*$/);
+        if (st) { var tn = st[1] ? AL[st[1].toLowerCase()] : null; if (st[1] && !tn) throw "no such table: " + st[1]; allc.forEach(function (c) { if (!tn || c[0].split(".")[0] === tn) { plan.push(c[0]); cols.push(c[1]); } }); }
+        else { plan.push(i.e); cols.push(i.label); if (rows[0]) get(rows[0], i.e); else { var cn = i.e.toLowerCase().replace(/^\w+\./, ""); if (!allc.some(function (c) { return c[1] === cn; })) throw "no such column: " + i.e; } }
+      });
+      out = rows.map(function (r) { return plan.map(function (p) { return get(r, p); }); });
+    }
+    if (m[1]) { var seen = {}; out = out.filter(function (r) { var k = JSON.stringify(r); if (seen[k]) return false; seen[k] = 1; return true; }); }
+    if (m[10]) out = out.slice(0, +m[10]);
+    return { cols: cols, rows: out, where: !!m[6], order: !!m[8] };
+  }
+  function runSql(lab, root) {
+    var done = lab.tasks.map(function () { return false; }), res = null, error = "", text = "SELECT * FROM employees;", hints = {}, ended = false;
+    function draw() {
+      var n = done.filter(Boolean).length;
+      root.innerHTML = '<div class="sq"><div class="sq-top"><b><i>▤</i> QueryDesk</b><span>Connected: company_db (read-only training database)</span></div><div class="sq-body">' +
+        '<nav class="sq-nav"><h5>Tables</h5>' + Object.keys(SQLDB).map(function (t) { return '<details open><summary>' + t + ' <small>' + SQLDB[t].rows.length + ' rows</small></summary><ul>' + SQLDB[t].cols.map(function (c) { return '<li>' + c + '</li>'; }).join("") + '</ul></details>'; }).join("") + '</nav>' +
+        '<div class="sq-main"><textarea id="sq-in" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query">' + esc(text) + '</textarea><div class="sq-bar"><button type="button" class="pri" data-act="run">▶ Run</button><span>or press Ctrl + Enter</span></div>' +
+        '<div class="sq-res">' + (error ? '<p class="sq-err">ERROR: ' + esc(error) + '</p>' : res ? '<p class="sq-info">' + res.rows.length + ' row' + (res.rows.length === 1 ? "" : "s") + ' returned</p><div class="sq-scroll"><table><thead><tr>' + res.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + res.rows.map(function (r) { return '<tr>' + r.map(function (v) { return '<td' + (typeof v === "number" ? ' class="n"' : "") + '>' + esc(v == null ? "NULL" : v) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' : '<p class="sq-info">Write a query and click Run. The result appears here.</p>') + '</div></div>' +
+        '<aside class="sq-side"><h5>Tasks · ' + n + ' / ' + lab.tasks.length + '</h5><ol>' + lab.tasks.map(function (t, i) { return '<li class="' + (done[i] ? "ok" : "") + '"><span>' + esc(t.t) + '</span>' + (done[i] ? "" : hints[i] ? '<code>' + esc(t.hint) + '</code>' : ' <button type="button" data-hint="' + i + '">Hint</button>') + '</li>'; }).join("") + '</ol></aside></div></div>' +
+        (ended ? endBox(lab, n, n, "You wrote every query in this lab.") : "");
+    }
+    function run() {
+      text = $("sq-in").value; error = ""; res = null;
+      try { res = sqlRun(text); lab.tasks.forEach(function (t, i) { if (!done[i]) { try { if (t.check(res)) done[i] = true; } catch (e) {} } }); } catch (e) { error = typeof e === "string" ? e : "Syntax error. Check the query."; }
+      var n = done.filter(Boolean).length; record(lab, n, lab.tasks.length); if (n === lab.tasks.length) ended = true;
+      draw(); $("sq-in").focus();
+    }
+    root.addEventListener("click", function (e) { var h = e.target.closest("[data-hint]"); if (h) { text = $("sq-in").value; hints[+h.dataset.hint] = true; draw(); return; } if (e.target.closest('[data-act="run"]')) run(); });
+    root.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.id === "sq-in") { e.preventDefault(); run(); } });
+    draw();
+  }
+  function sqlRef(q) { return sqlRun(q).rows; }
+  function sameSet(a, b) { function k(r) { return r.map(function (x) { return JSON.stringify(x.slice().sort()); }).sort().join("|"); } return k(a) === k(b); }
+  function hasAll(rows, ref) { return rows.length === ref.length && ref.every(function (r) { return rows.some(function (x) { return r.every(function (v) { return x.indexOf(v) >= 0; }); }); }); }
+
+  /* ================= Windows tools: Task Manager, Services and Event Viewer on a pretend desktop ================= */
+  function runWinTools(lab, root) {
+    var app = "tm", tab = "proc", sortBy = "", P = [["Windows Explorer", "Running", 1.2, 96, 1], ["System", "Running", 0.4, 12, 1], ["Antimalware Service", "Running", 2.1, 210, 1], ["Chrome", "Running", 6.3, 890, 0], ["Outlook", "Running", 1.8, 340, 0], ["Teams", "Running", 3.2, 520, 0], ["Report Builder", "Not responding", 71.5, 2940, 0], ["Excel", "Running", 0.9, 260, 0], ["Print Queue Monitor", "Running", 0.1, 18, 0]];
+    var SU = [["Teams", "Enabled", "Medium"], ["OneDrive Sync", "Enabled", "Low"], ["Game Launcher", "Enabled", "High"], ["PDF Reader Updater", "Enabled", "Low"], ["Antivirus Tray", "Enabled", "Medium"]];
+    var SV = [["DHCP Client", "Gets an IP address for this computer", 1, "Automatic"], ["DNS Client", "Caches DNS names", 1, "Automatic"], ["Print Spooler", "Sends print jobs to the printer", 0, "Manual"], ["Remote Desktop Services", "Lets users connect remotely", 0, "Manual"], ["Windows Time", "Keeps the clock in sync", 1, "Automatic"], ["Windows Update", "Downloads and installs updates", 1, "Manual"]];
+    var EV = { System: [["Information", "08:01:12", "Kernel-General", 12, "The operating system started."], ["Information", "08:01:40", "Service Control Manager", 7036, "The DHCP Client service entered the running state."], ["Warning", "08:14:03", "Disk", 153, "The IO operation at logical block address 0x3a2f was retried."], ["Error", "08:47:19", "Service Control Manager", 7031, "The Print Spooler service terminated unexpectedly. It has done this 3 time(s). No corrective action will be taken."], ["Information", "08:50:02", "Time-Service", 35, "The time service is now synchronizing the system time."], ["Warning", "09:02:44", "DNS Client Events", 1014, "Name resolution for the name update.vendor.example timed out."]],
+      Application: [["Information", "08:02:10", "Outlook", 32, "Outlook started successfully."], ["Error", "08:46:58", "Application Error", 1000, "Faulting application name: spoolsv.exe, faulting module name: PrinterDriverX.dll. The printer driver crashed."], ["Error", "09:10:21", "Application Hang", 1002, "The program ReportBuilder.exe stopped interacting with Windows and was closed."], ["Information", "09:12:00", "MsiInstaller", 1033, "Product: PDF Reader. Installation completed successfully."]],
+      Security: [["Audit Success", "08:01:55", "Security-Auditing", 4624, "An account was successfully logged on. Account Name: student. Logon Type: 2 (at the keyboard)."], ["Audit Failure", "08:31:07", "Security-Auditing", 4625, "An account failed to log on. Account Name: administrator. Source Network Address: 192.168.1.88. Failure Reason: Unknown user name or bad password."], ["Audit Failure", "08:31:09", "Security-Auditing", 4625, "An account failed to log on. Account Name: administrator. Source Network Address: 192.168.1.88. Failure Reason: Unknown user name or bad password."], ["Audit Failure", "08:31:12", "Security-Auditing", 4625, "An account failed to log on. Account Name: administrator. Source Network Address: 192.168.1.88. Failure Reason: Unknown user name or bad password."], ["Audit Success", "08:40:30", "Security-Auditing", 4634, "An account was logged off. Account Name: student."], ["Audit Success", "08:52:16", "Security-Auditing", 4624, "An account was successfully logged on. Account Name: student. Logon Type: 2 (at the keyboard)."]] };
+    var selP = -1, selS = -1, selSU = -1, log = "System", selE = -1, lvl = "", msg = "", F = {}, ended = false;
+    var TASKS = [["Task Manager: sort the processes by CPU to find what makes the PC slow.", "Open Task Manager and click the CPU column header."], ["End the program that is not responding.", "Select Report Builder and click End task."], ["Startup apps: disable the app with High startup impact.", "Task Manager, Startup apps tab: select Game Launcher and click Disable."], ["Services: printing does not work. Start the Print Spooler service.", "Open Services, select Print Spooler and click Start."], ["Make the Print Spooler start by itself after a restart.", "With Print Spooler selected, set Startup type to Automatic."], ["Event Viewer: in the System log, find the Error that shows why printing stopped.", "Open Event Viewer, System log, and click the Error with Event ID 7031."], ["In the Security log, find a failed logon (Event ID 4625) and read which account was attacked.", "Open Event Viewer, Security log, and click an Audit Failure event."]];
+    function checks() { return [!!F.sorted, !P.some(function (p) { return p[0] === "Report Builder"; }), SU[2][1] === "Disabled", SV[2][2] === 1, SV[2][3] === "Automatic", !!F.e7031, !!F.e4625]; }
+    function draw() {
+      var d = checks(), n = d.filter(Boolean).length, body = "";
+      record(lab, n, TASKS.length); if (n === TASKS.length) ended = true;
+      if (app === "tm") {
+        var rows = P.map(function (p, i) { return [p, i]; }); if (sortBy) rows.sort(function (a, b) { return b[0][sortBy === "cpu" ? 2 : 3] - a[0][sortBy === "cpu" ? 2 : 3]; });
+        var cpu = Math.min(100, Math.round(P.reduce(function (s, p) { return s + p[2]; }, 0))), mem = Math.round(P.reduce(function (s, p) { return s + p[3]; }, 0) / 8192 * 100 + 28);
+        body = '<div class="wt-tabs"><button type="button" data-tab="proc" class="' + (tab === "proc" ? "on" : "") + '">Processes</button><button type="button" data-tab="su" class="' + (tab === "su" ? "on" : "") + '">Startup apps</button><span>CPU ' + cpu + '% · Memory ' + mem + '%</span></div>' +
+          (tab === "proc" ? '<div class="wt-scroll"><table class="wt-table"><thead><tr><th>Name</th><th>Status</th><th data-sort="cpu" class="s">CPU ' + (sortBy === "cpu" ? "▼" : "") + '</th><th data-sort="mem" class="s">Memory ' + (sortBy === "mem" ? "▼" : "") + '</th></tr></thead><tbody>' + rows.map(function (r) { var p = r[0]; return '<tr data-p="' + r[1] + '" class="' + (selP === r[1] ? "cur" : "") + '"><td>' + p[0] + '</td><td class="' + (p[1] !== "Running" ? "bad" : "") + '">' + (p[1] === "Running" ? "" : p[1]) + '</td><td class="n' + (p[2] > 50 ? " hot" : "") + '">' + p[2].toFixed(1) + '%</td><td class="n' + (p[3] > 2000 ? " hot" : "") + '">' + p[3] + ' MB</td></tr>'; }).join("") + '</tbody></table></div><div class="wt-foot"><button type="button" data-act="end"' + (selP < 0 ? " disabled" : "") + '>End task</button></div>' :
+            '<div class="wt-scroll"><table class="wt-table"><thead><tr><th>Name</th><th>Status</th><th>Startup impact</th></tr></thead><tbody>' + SU.map(function (s, i) { return '<tr data-su="' + i + '" class="' + (selSU === i ? "cur" : "") + '"><td>' + s[0] + '</td><td>' + s[1] + '</td><td class="' + (s[2] === "High" ? "bad" : "") + '">' + s[2] + '</td></tr>'; }).join("") + '</tbody></table></div><div class="wt-foot"><button type="button" data-act="su"' + (selSU < 0 ? " disabled" : "") + '>' + (selSU >= 0 && SU[selSU][1] === "Disabled" ? "Enable" : "Disable") + '</button></div>');
+      } else if (app === "sv") {
+        var s = SV[selS];
+        body = '<div class="wt-scroll"><table class="wt-table"><thead><tr><th>Name</th><th>Description</th><th>Status</th><th>Startup type</th></tr></thead><tbody>' + SV.map(function (x, i) { return '<tr data-s="' + i + '" class="' + (selS === i ? "cur" : "") + '"><td>' + x[0] + '</td><td>' + x[1] + '</td><td>' + (x[2] ? "Running" : "") + '</td><td>' + x[3] + '</td></tr>'; }).join("") + '</tbody></table></div>' +
+          '<div class="wt-foot">' + (s ? '<b>' + s[0] + '</b><button type="button" data-act="svstart"' + (s[2] ? " disabled" : "") + '>Start</button><button type="button" data-act="svstop"' + (s[2] ? "" : " disabled") + '>Stop</button><button type="button" data-act="svre"' + (s[2] ? "" : " disabled") + '>Restart</button><label>Startup type <select data-f="stype">' + ["Automatic", "Manual", "Disabled"].map(function (o) { return '<option' + (o === s[3] ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select></label>' : '<span>Select a service to manage it.</span>') + '</div>';
+      } else {
+        var evs = EV[log].map(function (e, i) { return [e, i]; }).filter(function (x) { return !lvl || x[0][0] === lvl; }), e = selE >= 0 ? EV[log][selE] : null;
+        body = '<div class="wt-ev"><div class="wt-logs"><b>Windows Logs</b>' + Object.keys(EV).map(function (k) { return '<button type="button" data-log="' + k + '" class="' + (log === k ? "on" : "") + '">' + k + '</button>'; }).join("") + '</div><div class="wt-evmain"><div class="wt-tabs"><label>Filter by level <select data-f="lvl"><option value="">All levels</option>' + (log === "Security" ? ["Audit Success", "Audit Failure"] : ["Information", "Warning", "Error"]).map(function (o) { return '<option' + (o === lvl ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select></label><span>' + evs.length + ' events</span></div>' +
+          '<div class="wt-scroll"><table class="wt-table"><thead><tr><th>Level</th><th>Time</th><th>Source</th><th>Event ID</th></tr></thead><tbody>' + evs.map(function (x) { var v = x[0]; return '<tr data-e="' + x[1] + '" class="' + (selE === x[1] ? "cur" : "") + '"><td class="lv' + v[0].charAt(v[0].length - 1) + '"><i></i>' + v[0] + '</td><td>Today ' + v[1] + '</td><td>' + v[2] + '</td><td class="n">' + v[3] + '</td></tr>'; }).join("") + '</tbody></table></div>' +
+          '<div class="wt-detail">' + (e ? '<b>Event ' + e[3] + ', ' + e[2] + '</b><p>' + esc(e[4]) + '</p>' : '<span>Select an event to read its details.</span>') + '</div></div></div>';
+      }
+      var names = { tm: "Task Manager", sv: "Services", ev: "Event Viewer" };
+      root.innerHTML = '<div class="dk dk-w11 wt"><div class="dk-area"><div class="dk-dock">' + Object.keys(names).map(function (k) { return '<button type="button" data-app="' + k + '" class="wt-app ' + (app === k ? "on" : "") + '">' + names[k] + '</button>'; }).join("") + '<span class="dk-dclock">SALES-LT-031</span></div>' +
+        '<div class="dk-desk"><div class="dk-win wt-win"><div class="dk-title"><b>' + names[app] + '</b></div>' + (msg ? '<div class="wt-msg">' + esc(msg) + '</div>' : "") + body + '</div>' +
+        '<div class="dk-col"><div class="dk-win"><div class="dk-title"><b>Lab tasks · ' + n + ' / ' + TASKS.length + '</b></div><div class="dk-pad"><p class="lx-tip" style="margin:0 0 8px">Ticket: "My PC is very slow and I cannot print."</p><ol class="lx-tasks">' + TASKS.map(function (t, i) { return '<li class="' + (d[i] ? "ok" : "") + '"><span>' + esc(t[0]) + '</span>' + (d[i] ? "" : F["h" + i] ? '<code class="lx-hint-text">' + esc(t[1]) + '</code>' : ' <button type="button" class="lx-hint" data-hint="' + i + '">Hint</button>') + '</li>'; }).join("") + '</ol></div></div></div></div></div></div>' +
+        (ended ? endBox(lab, n, n, "The PC is fast again and printing works.") : "");
+    }
+    root.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-app],[data-tab],[data-sort],[data-p],[data-su],[data-s],[data-log],[data-e],[data-act],[data-hint]"); if (!el || el.disabled) return; var ds = el.dataset; msg = "";
+      if (ds.app) app = ds.app; else if (ds.tab) tab = ds.tab; else if (ds.hint) F["h" + ds.hint] = true;
+      else if (ds.sort) { sortBy = ds.sort; if (ds.sort === "cpu") F.sorted = true; }
+      else if (ds.p) selP = +ds.p; else if (ds.su) selSU = +ds.su; else if (ds.s) selS = +ds.s;
+      else if (ds.log) { log = ds.log; selE = -1; lvl = ""; }
+      else if (ds.e) { selE = +ds.e; var ev = EV[log][selE]; if (log === "System" && ev[3] === 7031) F.e7031 = true; if (log === "Security" && ev[3] === 4625) F.e4625 = true; }
+      else if (ds.act === "end") { var p = P[selP]; if (p[4]) msg = "\"" + p[0] + "\" is a Windows system process. Ending it can crash the PC or remove protection. Windows restarted it."; else { P.splice(selP, 1); msg = p[0] + " was ended."; } selP = -1; }
+      else if (ds.act === "su") SU[selSU][1] = SU[selSU][1] === "Disabled" ? "Enabled" : "Disabled";
+      else if (ds.act === "svstart" || ds.act === "svre") { if (SV[selS][3] === "Disabled") msg = "Windows could not start the " + SV[selS][0] + " service. Error 1058: the service is disabled. Change the startup type first."; else { SV[selS][2] = 1; msg = "The " + SV[selS][0] + " service is running."; } }
+      else if (ds.act === "svstop") { SV[selS][2] = 0; msg = "The " + SV[selS][0] + " service was stopped."; }
+      draw();
+    });
+    root.addEventListener("change", function (e) { var f = e.target.dataset && e.target.dataset.f; if (f === "stype") SV[selS][3] = e.target.value; else if (f === "lvl") { lvl = e.target.value; selE = -1; } else return; draw(); });
+    draw();
+  }
+
+  function bashDid(st, c, name) { return c.ok && !!st.last && st.last.raw === c.raw && st.last.names.indexOf(name) >= 0; }
+  function lxFiles(st) { var n = lxNode(st, st.cwd), ks = Object.keys(n).sort(function (a, b) { return (isDir(n[b]) - isDir(n[a])) || a.localeCompare(b); }); return { path: "/" + st.cwd.join("/"), items: (st.cwd.length ? [{ name: "..", dir: true }] : []).concat(ks.map(function (k) { return { name: k, dir: isDir(n[k]) }; })) }; }
+
   /* ================= the labs ================= */
-  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a terminal on a pretend desktop."], ["soc", "Security labs", "Triage incidents in a pretend SIEM and spot phishing in a pretend mailbox."], ["admin", "Admin console labs", "Do everyday admin jobs in a pretend admin console."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
+  var GROUPS = [["terminal", "Terminal labs", "Type real commands in a terminal on a pretend desktop."], ["soc", "Security labs", "Triage incidents in a pretend SIEM and spot phishing in a pretend mailbox."], ["admin", "Admin tool labs", "Do everyday admin jobs in pretend tools: a directory console, Windows tools and a database client."], ["desk", "Help desk labs", "Work a ticket queue in a pretend ticketing tool, like a support technician."], ["dnd", "Drag-and-drop labs", "Exam-style matching tasks, like performance-based questions."]];
   var LABS = [
     { id: "linux-basics", group: "terminal", kind: "term", title: "Linux Command Line Basics", color: "#22c55e", time: "10 min", level: "Beginner",
       desc: "Move around folders, read files, copy, search and delete with real Linux commands.",
@@ -769,6 +1050,38 @@
         { t: "The DNS server 10.9.9.9 was typed by hand and is wrong. Set DNS back to automatic.", hint: "netsh interface ip set dns \"Ethernet\" dhcp", check: function (st) { return dnsOk(st); } },
         { t: "Prove the fix: ping example.com again.", hint: "ping example.com", check: function (st, c) { return c.name.toLowerCase() === "ping" && c.ok && st.lastPing.name; } }
       ] },
+    { id: "bash-logs", group: "terminal", kind: "term", title: "Bash Log Hunting: Find the Attacker", color: "#f97316", time: "15 min", level: "Intermediate",
+      desc: "Use grep, awk, sort and uniq with pipes to find a brute-force attack in an SSH log, and save the evidence.",
+      banner: "Welcome to web01. This is a pretend server, so you cannot break anything.\nThe SSH log is /var/log/auth.log. Type help and press Enter to see the commands.",
+      theme: "ubu", host: "web01", init: logInit, exec: function (st, c) { var r = bashExec(st, c); if (c.name === "help" && r.out) r.out += "\n\nText tools (join them with a pipe | ):\n  grep <word> <file>     lines that contain a word   (-i ignore case, -c count, -v the other lines)\n  tail -n 5 <file>       the last 5 lines            (head for the first)\n  wc -l                  count lines\n  awk '{print $11}'      print column 11 of each line\n  sort                   sort lines                  (-n numbers, -r reverse)\n  uniq -c                count repeated lines (sort first)\n  command > file         save the output in a file"; return r; },
+      files: lxFiles, prompt: function (st) { var s = "/" + st.cwd.join("/"); return "analyst@web01:" + (s.indexOf("/home/analyst") === 0 ? "~" + s.slice(13) : s) + "$"; },
+      tasks: [
+        { t: "Go to the log folder /var/log.", hint: "cd /var/log", check: function (st) { return st.cwd.join("/") === "var/log"; } },
+        { t: "Show the last 5 lines of auth.log.", hint: "tail -n 5 auth.log", check: function (st, c) { return bashDid(st, c, "tail"); } },
+        { t: "Count the failed logins: find the lines with \"Failed password\" and count them.", hint: "grep \"Failed password\" auth.log | wc -l", check: function (st, c) { return bashDid(st, c, "grep") && st.last.out.trim() === "28"; } },
+        { t: "Find which IP address failed the most. The IP is column 11.", hint: "grep \"Failed password\" auth.log | awk '{print $11}' | sort | uniq -c | sort -nr", check: function (st, c) { return bashDid(st, c, "uniq") && /23 203\.0\.113\.77/.test(st.last.out); } },
+        { t: "See which user names were attacked. The user name is column 9.", hint: "grep \"Failed password\" auth.log | awk '{print $9}' | sort | uniq -c | sort -nr", check: function (st, c) { return bashDid(st, c, "uniq") && /root/.test(st.last.out) && /admin/.test(st.last.out); } },
+        { t: "Did the attacker get in? Find the successful logins (\"Accepted\").", hint: "grep Accepted auth.log", check: function (st, c) { return bashDid(st, c, "grep") && /Accepted password for deploy from 203\.0\.113\.77/.test(st.last.out); } },
+        { t: "See what the stolen account did with sudo.", hint: "grep sudo auth.log", check: function (st, c) { return bashDid(st, c, "grep") && /useradd/.test(st.last.out); } },
+        { t: "Save every line about the attacker's IP 203.0.113.77 in the file evidence.txt in your home folder.", hint: "grep 203.0.113.77 auth.log > ~/evidence.txt", check: function (st) { var f = at(st, "home/analyst/evidence.txt"); return typeof f === "string" && /203\.0\.113\.77/.test(f); } }
+      ] },
+    { id: "docker-basics", group: "terminal", kind: "term", title: "Docker Basics: Run a Web Server", color: "#1d63ed", time: "10 min", level: "Intermediate",
+      desc: "Pull an image, run a web server in a container, map a port, test it, read its logs, then stop and remove it.",
+      banner: "Welcome to the Docker lab. The images and containers here are pretend, so nothing is downloaded.\nType help and press Enter to see the commands.",
+      theme: "kali", host: "docker-host", note: ["cheatsheet.txt", "IMAGE      a template (read-only)\nCONTAINER  a running copy of an image\n\ndocker run -d --name web -p 8080:80 nginx\n   -d        in the background\n   --name    a name you choose\n   -p A:B    port A on this computer\n             goes to port B inside\n\nA container must be stopped\nbefore it can be removed."],
+      init: function () { return { imgs: [], cs: [], removed: {} }; }, exec: dockerExec, prompt: function () { return "student@docker-host:~$"; },
+      tasks: [
+        { t: "Check that Docker is installed.", hint: "docker --version", check: function (st, c) { return c.name === "docker" && /version|-v/.test(st.lastSub || ""); } },
+        { t: "Run the test container hello-world.", hint: "docker run hello-world", check: function (st) { return st.cs.some(function (x) { return x.image === "hello-world"; }) || st.removed.hello; } },
+        { t: "Download the nginx web server image.", hint: "docker pull nginx", check: function (st) { return st.imgs.indexOf("nginx") >= 0; } },
+        { t: "List the images on this computer.", hint: "docker images", check: function (st, c) { return c.name === "docker" && /^images?$/.test(st.lastSub || ""); } },
+        { t: "Start nginx in the background, named web, with port 8080 on this computer going to port 80 in the container.", hint: "docker run -d --name web -p 8080:80 nginx", check: function (st) { return st.cs.some(function (x) { return x.name === "web" && x.up && x.image === "nginx" && x.port && x.port[0] === 8080 && x.port[1] === 80; }); } },
+        { t: "List the running containers.", hint: "docker ps", check: function (st, c) { return c.name === "docker" && st.lastSub === "ps"; } },
+        { t: "Test the web server from the terminal.", hint: "curl localhost:8080", check: function (st, c) { return c.name === "curl" && c.ok; } },
+        { t: "Read the logs of the web container.", hint: "docker logs web", check: function (st, c) { return c.name === "docker" && st.lastSub === "logs" && c.ok; } },
+        { t: "Stop the web container.", hint: "docker stop web", check: function (st) { return st.removed.web || st.cs.some(function (x) { return x.name === "web" && !x.up; }); } },
+        { t: "Remove the web container.", hint: "docker rm web", check: function (st) { return !!st.removed.web; } }
+      ] },
     { id: "soc-triage", group: "soc", kind: "siem", title: "SOC Alert Triage in a SIEM: Your First Shift", color: "#ef4444", time: "20 min", level: "Intermediate", pass: 27,
       desc: "A pretend SIEM with six incidents. Take each one, read the evidence, look up the entities, then classify it and choose the response.",
       incidents: [
@@ -839,6 +1152,20 @@
       ] },
     { id: "ad-users", group: "admin", kind: "ad", title: "Active Directory: Users and Groups", color: "#818cf8", time: "15 min", level: "Intermediate",
       desc: "A pretend Directory Users and Computers console. Create a user, unlock an account, reset a password, disable a leaver and give group access." },
+    { id: "sql-queries", group: "admin", kind: "sql", title: "SQL Queries: Ask the Database", color: "#22d3ee", time: "15 min", level: "Intermediate",
+      desc: "A pretend database client with three tables. Write real SELECT queries: filter, sort, count, group and join.",
+      tasks: [
+        { t: "Show all the employees with all their columns.", hint: "SELECT * FROM employees;", check: function (r) { return r.rows.length === 10 && r.cols.indexOf("salary") >= 0 && r.cols.indexOf("role") >= 0 && r.cols.length >= 6; } },
+        { t: "Show only the name and the role of every employee.", hint: "SELECT name, role FROM employees;", check: function (r) { return r.cols.length === 2 && hasAll(r.rows, sqlRef("select name, role from employees")); } },
+        { t: "Show the employees who work in Budapest.", hint: "SELECT * FROM employees WHERE city = 'Budapest';", check: function (r) { return r.where && hasAll(r.rows, sqlRef("select name from employees where city = 'Budapest'")); } },
+        { t: "Show the name and salary of employees who earn more than 4000, highest salary first.", hint: "SELECT name, salary FROM employees WHERE salary > 4000 ORDER BY salary DESC;", check: function (r) { var ref = sqlRef("select name from employees where salary > 4000 order by salary desc"); return r.order && r.rows.length === ref.length && ref.every(function (x, i) { return r.rows[i].indexOf(x[0]) >= 0; }); } },
+        { t: "Count how many tickets are open.", hint: "SELECT COUNT(*) FROM tickets WHERE status = 'Open';", check: function (r) { return r.rows.length === 1 && r.cols.length === 1 && r.rows[0][0] === 7; } },
+        { t: "Count the tickets in each category.", hint: "SELECT category, COUNT(*) FROM tickets GROUP BY category;", check: function (r) { return hasAll(r.rows, sqlRef("select category, count(*) from tickets group by category")); } },
+        { t: "Show each employee's name next to the name of their department. You need a JOIN.", hint: "SELECT e.name, d.name FROM employees e JOIN departments d ON e.dept_id = d.id;", check: function (r) { return hasAll(r.rows, sqlRef("select e.name, d.name from employees e join departments d on e.dept_id = d.id")); } },
+        { t: "Show the open tickets with High priority, with the name of the employee and the category.", hint: "SELECT e.name, t.category FROM tickets t JOIN employees e ON t.employee_id = e.id WHERE t.status = 'Open' AND t.priority = 'High';", check: function (r) { return hasAll(r.rows, sqlRef("select e.name, t.category from tickets t join employees e on t.employee_id = e.id where t.status = 'Open' and t.priority = 'High'")); } }
+      ] },
+    { id: "windows-tools", group: "admin", kind: "wt", title: "Windows Tools: Task Manager, Services and Event Viewer", color: "#60a5fa", time: "10 min", level: "Beginner",
+      desc: "A slow PC that cannot print. Use pretend Task Manager, Services and Event Viewer to find the causes and fix them." },
     { id: "helpdesk-queue", group: "desk", kind: "desk", title: "Help Desk: Work the Queue in a Ticketing Tool", color: "#a78bfa", time: "20 min", level: "Beginner", pass: 27,
       desc: "A pretend ticketing tool with six incidents. Take each ticket, investigate, set the fields, then resolve it or hand it to the right team.",
       tickets: [
@@ -909,5 +1236,5 @@
   }
   document.title = lab.title + " · Practice Lab · 10-Minute IT Roadmap";
   main.innerHTML = '<section class="lvhero cx-hero" style="--c:' + lab.color + '"><a class="back" href="labs.html">← All labs</a><br><span class="badge" style="--c:' + lab.color + '">' + lab.level + ' · ' + lab.time + '</span><h1>' + esc(lab.title) + '</h1><p class="lv-meta">' + esc(lab.desc) + '</p></section><div class="lx-lab" id="lx-lab" style="--vc:' + lab.color + '"></div>';
-  ({ term: runTerminal, siem: runSiem, dnd: runDnd, desk: runDesk, ad: runAd, mail: runMail })[lab.kind](lab, $("lx-lab"));
+  ({ term: runTerminal, siem: runSiem, dnd: runDnd, desk: runDesk, ad: runAd, mail: runMail, sql: runSql, wt: runWinTools })[lab.kind](lab, $("lx-lab"));
 })();
