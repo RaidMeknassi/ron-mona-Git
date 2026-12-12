@@ -239,11 +239,12 @@ const TOOLS = [
       { title: "Notepad and Notepad++", role: "Everyday user", color: "#5aa13c", lessons: ["Notepad and Notepad++ for Beginners"] }
     ]},
   { id: "vscode", name: "Visual Studio Code", group: "editors", color: "#007acc", tags: ["Free", "Code Editor", "Scripting"],
-    desc: "The most popular free code editor. Used for PowerShell, Bash, Python, HTML, JSON and Git.",
+    desc: "The most popular free code editor. 13 short lessons from installing VS Code to Git, debugging, remote work and a final project.",
     note: "VS Code has no certification. Learn it once and use it for every language on this site.",
     levels: [
-      { title: "VS Code Basics", role: "Beginner", color: "#5bb6ea", lessons: ["What Is VS Code? Install and First Look", "Files, Folders and the Command Palette", "Extensions for IT People", "The Built-in Terminal"] },
-      { title: "VS Code for IT and Scripting", role: "IT Support and Admin", color: "#007acc", lessons: ["Writing and Running PowerShell and Bash in VS Code", "Git and GitHub in VS Code", "Debugging a Script", "Settings, Themes and Productivity Tips"] }
+      { title: "VS Code Basics", role: "Beginner", color: "#5bb6ea", lessons: ["What Is VS Code and Why Everyone Uses It", "Install VS Code on Windows and Take the Tour", "Files, Folders and the Explorer", "Editing Like a Pro"] },
+      { title: "Working Faster", role: "Intermediate", color: "#2a95d8", lessons: ["Extensions", "Settings, Themes and Profiles", "The Built-in Terminal", "Search, Replace and Navigating Code"] },
+      { title: "Pro Workflows", role: "Advanced", color: "#007acc", lessons: ["Git and GitHub Inside VS Code", "Debugging Step by Step", "Remote Work, SSH, WSL and Dev Containers", "AI Help, Snippets and Tasks", "Final Project: Build and Publish a Small Website"] }
     ]},
   { id: "bitwarden", name: "Bitwarden", group: "everyday", color: "#175ddc", tags: ["Passwords", "Free", "Security"],
     desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely. One short lesson.",

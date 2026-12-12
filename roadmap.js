@@ -855,6 +855,19 @@ const VIDEOS = {
   "apache.1.2": "q3CLJiZHN7s", // Apache: Logs: access.log and error.log
   "apache.1.3": "EabuoiN-Yko", // Apache: Modules, .htaccess and URL Rewriting
   "apache.1.4": "o-5hJtoXwgI", // Apache: HTTPS with SSL Certificates and Basic Hardening
+  "vscode.0.1": "mbsWoK8fogI", // VS Code: What Is VS Code and Why Everyone Uses It
+  "vscode.0.2": "n5s6Lu9rTVA", // VS Code: Install VS Code on Windows and Take the Tour
+  "vscode.0.3": "64lJes0k73U", // VS Code: Files, Folders and the Explorer
+  "vscode.0.4": "aBVZdWVDY_Q", // VS Code: Editing Like a Pro
+  "vscode.1.1": "8dHryAaDX40", // VS Code: Extensions
+  "vscode.1.2": "a-Ne-IF8JFs", // VS Code: Settings, Themes and Profiles
+  "vscode.1.3": "-JNYX3Z6cw4", // VS Code: The Built-in Terminal
+  "vscode.1.4": "X1T_JnywqqE", // VS Code: Search, Replace and Navigating Code
+  "vscode.2.1": "0T7lvpaaRR4", // VS Code: Git and GitHub Inside VS Code
+  "vscode.2.2": "pZXMHU4Q5fM", // VS Code: Debugging Step by Step
+  "vscode.2.3": "wKlqMZXNefg", // VS Code: Remote Work, SSH, WSL and Dev Containers
+  "vscode.2.4": "TCMBfD8FHLE", // VS Code: AI Help, Snippets and Tasks
+  "vscode.2.5": "NEl0hBaM8oU", // VS Code: Final Project: Build and Publish a Small Website
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

@@ -531,6 +531,28 @@
 
 - [Notepad and Notepad++ for Beginners](https://10minitroadmap.com/learn/notepad-and-notepad-for-beginners/): A text editor opens and saves plain text with no hidden formatting, which is what logs, configuration files and scripts need. Notepad is…
 
+## Tools · Visual Studio Code · Level 1: VS Code Basics
+
+- [What Is VS Code and Why Everyone Uses It](https://10minitroadmap.com/learn/what-is-vs-code-and-why-everyone-uses-it/): What Visual Studio Code is, what a code editor does, why extensions make it so popular, and the main parts of its window.
+- [Install VS Code on Windows and Take the Tour](https://10minitroadmap.com/learn/install-vs-code-on-windows-and-take-the-tour/): How to download and install VS Code on Windows, which install options to tick, and a first tour of the Activity Bar, the Side Bar and the…
+- [Files, Folders and the Explorer](https://10minitroadmap.com/learn/files-folders-and-the-explorer/): How to open a project folder, what Workspace Trust means, and how to create, rename, move and delete files, split the editor and turn on…
+- [Editing Like a Pro](https://10minitroadmap.com/learn/editing-like-a-pro/): The editing tricks that save you hours: Emmet, IntelliSense, moving and copying lines, multi-cursor editing and the Command Palette.
+
+## Tools · Visual Studio Code · Level 2: Working Faster
+
+- [Extensions](https://10minitroadmap.com/learn/extensions/): How to find, install, manage and remove extensions, and how to check that an extension is safe before you install it.
+- [Settings, Themes and Profiles](https://10minitroadmap.com/learn/settings-themes-and-profiles/): How to change settings in the Settings editor and in settings.json, pick a theme, turn on Settings Sync and use profiles.
+- [The Built-in Terminal](https://10minitroadmap.com/learn/the-built-in-terminal/): How to use the built-in terminal: run commands, pick a shell, open several terminals, split them, stop a running program and click links.
+- [Search, Replace and Navigating Code](https://10minitroadmap.com/learn/search-replace-and-navigating-code/): How to find and replace in one file, search across all your files, and jump around your code with Go to Definition (F12) and Rename Symbol…
+
+## Tools · Visual Studio Code · Level 3: Pro Workflows
+
+- [Git and GitHub Inside VS Code](https://10minitroadmap.com/learn/git-and-github-inside-vs-code/): How to use Git and GitHub inside VS Code: make commits, use .gitignore, read a diff, publish to GitHub, sync and work with branches.
+- [Debugging Step by Step](https://10minitroadmap.com/learn/debugging-step-by-step/): How to debug step by step: set breakpoints, start with F5, step with F10, and read the Variables, Watch and Debug Console panels.
+- [Remote Work, SSH, WSL and Dev Containers](https://10minitroadmap.com/learn/remote-work-ssh-wsl-and-dev-containers/): How to work on other machines from VS Code with Remote - SSH, WSL and Dev Containers, and how the Remote Explorer helps.
+- [AI Help, Snippets and Tasks](https://10minitroadmap.com/learn/ai-help-snippets-and-tasks/): How AI help like GitHub Copilot and Chat works in VS Code, how to make your own snippets, and how to automate jobs with tasks.json.
+- [Final Project: Build and Publish a Small Website](https://10minitroadmap.com/learn/final-project-build-and-publish-a-small-website/): How to put it all together: build a small website with Emmet and Live Server, fix problems, track it with Git and publish it on GitHub.
+
 ## Tools · Bitwarden
 
 - [Bitwarden Tutorial for Beginners: Free Password Manager Step by Step](https://10minitroadmap.com/learn/bitwarden-tutorial-for-beginners-free-password-manager-step-by-step/): Bitwarden is a free password manager. You remember one strong master password, and it creates and stores a different strong password for…
