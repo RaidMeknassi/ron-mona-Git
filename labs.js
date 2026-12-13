@@ -1509,14 +1509,48 @@
   var main = $("labs-main"); if (!main) return;
   var id = new URLSearchParams(location.search).get("lab"), lab = LABS.filter(function (l) { return l.id === id; })[0];
   if (!lab) {
-    var d = load();
-    main.innerHTML = '<section class="lvhero cx-hero"><span class="badge" style="--c:#a3e635">Practice</span><h1>Practice Labs</h1><p class="lv-meta">Learn by doing. Every lab runs in your browser: nothing to install, and nothing real to break.</p></section>' +
-      GROUPS.map(function (g) {
-        return '<section class="lx-group"><h2>' + g[1] + '</h2><p>' + g[2] + '</p><div class="lx-grid">' + LABS.filter(function (l) { return l.group === g[0]; }).map(function (l) {
-          var p = d[l.id] || {};
-          return '<a class="lx-card' + (p.done ? " is-done" : "") + '" style="--vc:' + l.color + '" href="labs.html?lab=' + l.id + '"><span class="lx-lvl">' + l.level + ' · ' + l.time + '</span><h3>' + esc(l.title) + '</h3><p>' + esc(l.desc) + '</p><span class="lx-go">' + (p.done ? "Done ✓ · best " + p.best + " / " + p.max : p.best !== undefined ? "Best " + p.best + " / " + p.max + " · continue" : "Start lab →") + '</span></a>';
-        }).join("") + '</div></section>';
-      }).join("");
+    var d = load(), tab = "all", fq = "", flen = "", flvl = "", fsort = "";
+    var TABS = [["all", "All"], ["terminal", "Terminal"], ["soc", "Security"], ["admin", "Admin tools"], ["desk", "Help desk"], ["dnd", "Drag and drop"]];
+    var TAG = { "linux-basics": "LINUX", "nmap-scan": "NMAP", "cmd-basics": "CMD", "ps-basics": "PS>", "net-troubleshoot": "PING", "bash-logs": "GREP", "docker-basics": "DOCKER", "linux-perms": "CHMOD", "git-basics": "GIT", "switch-cli": "VLAN", "soc-triage": "SIEM", "phishing-inbox": "PHISH", "firewall-rules": "RULES", "ad-users": "AD", "sql-queries": "SQL", "windows-tools": "TOOLS", "helpdesk-queue": "INC", "dnd-ports": "PORTS", "dnd-osi": "OSI", "dnd-cloud": "CLOUD" };
+    var FEAT = ["helpdesk-queue", "soc-triage", "linux-basics"];
+    var ART = { term: '<rect x="30" y="38" width="60" height="44" rx="6"/><path d="m42 54 9 7-9 7M57 69h18"/>', siem: '<path d="M60 32 84 41v18c0 15-10 25-24 30-14-5-24-15-24-30V41z"/><path d="m50 60 7 7 14-15"/>', mail: '<rect x="32" y="42" width="56" height="38" rx="5"/><path d="m33 46 27 20 27-20"/>', fw: '<rect x="32" y="40" width="56" height="42" rx="3"/><path d="M32 54h56M32 68h56M52 40v14M72 40v14M42 54v14M62 54v14M82 54v14M52 68v14M72 68v14"/>', ad: '<circle cx="60" cy="50" r="10"/><path d="M40 84c2-13 10-19 20-19s18 6 20 19"/><circle cx="84" cy="54" r="6"/><circle cx="36" cy="54" r="6"/>', sql: '<ellipse cx="60" cy="42" rx="22" ry="8"/><path d="M38 42v36c0 4 10 8 22 8s22-4 22-8V42M38 60c0 4 10 8 22 8s22-4 22-8"/>', wt: '<rect x="32" y="36" width="56" height="48" rx="4"/><path d="M32 48h56M42 76V62M54 76V56M66 76V66M78 76V58"/>', desk: '<path d="M34 44h52v12a6 6 0 0 0 0 12v12H34V68a6 6 0 0 0 0-12z"/><path d="M48 56h24M48 66h16"/>', dnd: '<rect x="34" y="38" width="22" height="22" rx="4"/><rect x="64" y="38" width="22" height="22" rx="4" stroke-dasharray="4 4"/><rect x="34" y="66" width="22" height="18" rx="4" stroke-dasharray="4 4"/><rect x="64" y="66" width="22" height="18" rx="4"/>' };
+    function mins(l) { return parseInt(l.time, 10); }
+    function card(l, start) {
+      var p = d[l.id] || {}, beg = l.level === "Beginner";
+      return '<a class="lb' + (p.done ? " is-done" : "") + '" style="--vc:' + l.color + '" href="labs.html?lab=' + l.id + '"><div class="lb-art">' +
+        (start ? '<span class="lb-start">START<br>HERE!</span>' : "") + (p.done ? '<span class="lb-badge ok">DONE ✓</span>' : p.best !== undefined ? '<span class="lb-badge">IN PROGRESS</span>' : "") +
+        '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r1" cx="60" cy="60" r="52"/><path class="r2" d="M60 8a52 52 0 0 1 45 78"/><circle class="r3" cx="60" cy="60" r="43"/><g class="ic">' + ART[l.kind] + '</g></svg><b>' + TAG[l.id] + '</b></div>' +
+        '<div class="lb-body"><h3>' + esc(l.title) + '</h3><p>' + esc(l.desc) + '</p><div class="lb-foot"><span class="lb-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + l.time + '</span><span class="lb-lvl ' + (beg ? "e" : "m") + '"><i></i><i></i><i></i>' + (beg ? "Easy" : "Medium") + '</span><span class="lb-go">▶ ' + (p.done ? "Again" : p.best !== undefined ? "Continue" : "Start") + '</span></div></div></a>';
+    }
+    function grid(list, start) { return '<div class="lb-grid">' + list.map(function (l) { return card(l, start && l.id === FEAT[0]); }).join("") + '</div>'; }
+    function results() {
+      var q = fq.trim().toLowerCase(), filtered = !!(q || flen || flvl || fsort || tab !== "all");
+      var list = LABS.filter(function (l) { return (tab === "all" || l.group === tab) && (!q || (l.title + " " + l.desc + " " + TAG[l.id]).toLowerCase().indexOf(q) >= 0) && (!flen || (flen === "s" ? mins(l) <= 10 : mins(l) > 10)) && (!flvl || l.level === flvl); });
+      if (fsort === "short") list.sort(function (a, b) { return mins(a) - mins(b); });
+      if (fsort === "todo") list.sort(function (a, b) { return ((d[a.id] || {}).done ? 1 : 0) - ((d[b.id] || {}).done ? 1 : 0); });
+      var h;
+      if (!filtered) h = '<section class="lb-sec"><h2>Featured</h2>' + grid(FEAT.map(function (i) { return LABS.filter(function (l) { return l.id === i; })[0]; }), true) + '</section>' +
+        [["Beginner", "Easy"], ["Intermediate", "Medium"]].map(function (s) { var ls = LABS.filter(function (l) { return l.level === s[0]; }); return '<section class="lb-sec"><h2>' + s[1] + ' <small>' + ls.length + ' labs</small></h2>' + grid(ls) + '</section>'; }).join("");
+      else h = '<section class="lb-sec"><h2>' + (TABS.filter(function (t) { return t[0] === tab; })[0][1]) + ' labs <small>' + list.length + ' found</small></h2>' + (list.length ? grid(list) : '<p class="lb-none">No lab matches these filters. <button type="button" id="lb-clear">Clear the filters</button></p>') + '</section>';
+      $("lb-results").innerHTML = h;
+      [].forEach.call(main.querySelectorAll(".lb-tabs button"), function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
+    }
+    var doneN = LABS.filter(function (l) { return (d[l.id] || {}).done; }).length;
+    main.innerHTML = '<section class="lb-hero"><div><span class="badge" style="--c:#a3e635">Practice</span><h1>Practice Labs</h1><p>Learn by doing. Every lab runs in your browser: nothing to install, and nothing real to break.</p></div><div class="lb-prog"><b>' + doneN + ' / ' + LABS.length + '</b><span>labs done</span><i><u style="width:' + Math.round(doneN / LABS.length * 100) + '%"></u></i></div></section>' +
+      '<div class="lb-tabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="lb-filters"><label class="lb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lb-q" type="search" placeholder="Search for a lab" autocomplete="off"></label>' +
+      '<select id="lb-len" aria-label="Lab length"><option value="">Lab length</option><option value="s">10 minutes or less</option><option value="l">More than 10 minutes</option></select>' +
+      '<select id="lb-lvl" aria-label="Difficulty"><option value="">Difficulty</option><option value="Beginner">Easy</option><option value="Intermediate">Medium</option></select>' +
+      '<select id="lb-sort" aria-label="Sort"><option value="">Recommended</option><option value="short">Shortest first</option><option value="todo">Not done first</option></select></div><div id="lb-results"></div>';
+    main.addEventListener("click", function (e) {
+      var t = e.target.closest(".lb-tabs button"); if (t) { tab = t.dataset.tab; results(); return; }
+      if (e.target.id === "lb-clear") { tab = "all"; fq = flen = flvl = fsort = ""; $("lb-q").value = ""; $("lb-len").value = ""; $("lb-lvl").value = ""; $("lb-sort").value = ""; results(); }
+    });
+    $("lb-q").addEventListener("input", function (e) { fq = e.target.value; results(); });
+    $("lb-len").addEventListener("change", function (e) { flen = e.target.value; results(); });
+    $("lb-lvl").addEventListener("change", function (e) { flvl = e.target.value; results(); });
+    $("lb-sort").addEventListener("change", function (e) { fsort = e.target.value; results(); });
+    results();
     return;
   }
   document.title = lab.title + " · Practice Lab · 10-Minute IT Roadmap";
