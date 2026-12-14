@@ -1,0 +1,11 @@
+students:
+  - name: Sara
+    age: 20
+    grades:
+      - 90
+      - 85
+  - name: Omar
+    age: 22
+  - name: Lina
+    age: 19
+hobbies: [reading, football, music]

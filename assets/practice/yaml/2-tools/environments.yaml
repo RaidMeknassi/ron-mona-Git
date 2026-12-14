@@ -1,0 +1,15 @@
+defaults: &default_settings
+  timeout: 30
+  retries: 3
+  log_level: info
+
+development:
+  settings: *default_settings
+
+testing:
+  settings: *default_settings
+
+production:
+  settings:
+    <<: *default_settings
+    timeout: 60

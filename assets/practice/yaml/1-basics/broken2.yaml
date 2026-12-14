@@ -1,0 +1,12 @@
+library:
+  - title: The Hobbit
+    author:J. R. R. Tolkien
+    tags: [fantasy, classic]
+  - title: Dune
+     author: Frank Herbert
+    tags:
+    - sci-fi
+  - title: Note: a book
+    title: Matilda
+	author: Roald Dahl
+    available: yes

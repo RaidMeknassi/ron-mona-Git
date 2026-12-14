@@ -881,6 +881,52 @@ const VIDEOS = {
   "docker.2.2": "0tdjAAD6hPQ", // Docker: Smaller, Faster Images
   "docker.2.3": "GkUTXELuep0", // Docker: Push Your Image to Docker Hub
   "docker.2.4": "eUJA-3Kb1tQ", // Docker: Security Basics and Cleaning Up
+  "lang.python.1.1": "JbdhP_I7kbM", // Python: What Is Programming? Beginner Introduction
+  "lang.python.1.2": "mpMjmlRsbt0", // Python: Install Python and VS Code and Write Your First Script
+  "lang.python.1.3": "IxwDXHxXZ54", // Python: Variables, Data Types and Operators
+  "lang.python.1.4": "6rN4DRJKJTI", // Python: Strings and f-strings: Slicing, Methods and Formatting
+  "lang.python.1.5": "camST3FC0Og", // Python: If, Elif, Else, While and For Loops
+  "lang.python.1.6": "hhW5l1DCfPM", // Python: Functions and Modules
+  "lang.python.1.7": "Jp4PqG2W1rQ", // Python: Lists, Dictionaries, Tuples and Sets
+  "lang.python.1.8": "qNR1MaKvnzI", // Python: Error Handling: Try, Except, Else and Finally
+  "lang.python.1.9": "dPYLyOqrEoY", // Python: Working with Files: Read, Write and Append
+  "lang.python.1.10": "N8-9ixet0AQ", // Python: Python Automation for IT: Practical Scripts
+  "lang.python.2.1": "9kyBTWf7l08", // Python: range, enumerate and zip: Smarter For Loops
+  "lang.python.2.2": "jCaAAnGoJ1U", // Python: List and Dictionary Comprehensions
+  "lang.python.2.3": "d5bQPiIVp00", // Python: Sorting, lambda, *args and **kwargs
+  "lang.python.2.4": "ap52YcZLmWA", // Python: Virtual Environments (venv) and requirements.txt
+  "lang.python.2.5": "uTKdZhzNO8Q", // Python: Classes and Objects: OOP for Beginners
+  "lang.python.2.6": "8aEOrdexsds", // Python: Inheritance, super() and Method Overriding
+  "lang.python.2.7": "xIqqj4crxIo", // Python: CSV Files: Read and Write Spreadsheets
+  "lang.python.2.8": "HjqVMGtRF5M", // Python: Dates and Times with datetime and timedelta
+  "lang.python.3.1": "BREG277IYVs", // Python: Regular Expressions (re) for Log Files
+  "lang.python.3.2": "gdwFOfjTEUY", // Python: requests: Call Web APIs and Read JSON
+  "lang.python.3.3": "q1O3yR0HXz4", // Python: argparse: Build Real Command-Line Tools
+  "lang.python.3.4": "DDpDeJDWugs", // Python: logging: Stop Using print for Your Scripts
+  "lang.python.3.5": "m2kI6g_Af0E", // Python: subprocess: Run System Commands from Python
+  "lang.python.3.6": "InRCb4UcY-Q", // Python: Testing with pytest for Beginners
+  "lang.python.3.7": "X_-4utZs-L8", // Python: Python and SQLite Databases with sqlite3
+  "lang.python.3.8": "K2SjEYIeCh4", // Python: Final Project: Build an IT Health-Check Report Tool
+  "lang.yaml.1.1": "V9F_bWsuJhI", // YAML: What Is YAML and Where Is It Used?
+  "lang.yaml.1.2": "ljtvK6p-jBE", // YAML: Your First YAML File in VS Code
+  "lang.yaml.1.3": "miY1pyOzou4", // YAML: YAML Syntax Rules: Indentation, Colons and Spaces
+  "lang.yaml.1.4": "RYilCo0VkaU", // YAML: YAML Data Types: Strings, Numbers, Booleans and Null
+  "lang.yaml.1.5": "25U-DnaaPVs", // YAML: Lists and Mappings: Nesting Data
+  "lang.yaml.1.6": "zXFbm--YLNw", // YAML: Comments, Quotes and Multi-line Text
+  "lang.yaml.1.7": "bLplgP3QiPE", // YAML: Finding and Fixing YAML Errors
+  "lang.yaml.2.1": "rPuuIDLOGzk", // YAML: YAML and JSON: Converting Between Them
+  "lang.yaml.2.2": "V_BSKPKwpdU", // YAML: Reading and Writing YAML in Python
+  "lang.yaml.2.3": "0P_ufsliozI", // YAML: Multiple Documents, Anchors and Aliases
+  "lang.yaml.2.4": "2Ms8k-v1P_0", // YAML: Docker Compose with YAML
+  "lang.yaml.2.5": "zNEIQJ9LHGU", // YAML: GitHub Actions Workflows in YAML
+  "lang.yaml.2.6": "bjvb8bInf_M", // YAML: Ansible Playbooks in YAML
+  "lang.yaml.3.1": "i3Bx2TDP5Jg", // YAML: Kubernetes Manifests in YAML
+  "lang.yaml.3.2": "WWVzi6qlB9M", // YAML: yq: YAML on the Command Line
+  "lang.yaml.3.3": "eQr-l3GTjDs", // YAML: YAML Traps: The Norway Problem and Other Surprises
+  "lang.yaml.3.4": "tTmkyRmyvAc", // YAML: Validating YAML with yamllint and JSON Schema
+  "lang.yaml.3.5": "tJZRewasBsY", // YAML: YAML Security and Best Practices
+  "lang.yaml.3.6": "4gsbvOqealc", // YAML: Final Project: A Config-Driven Website Checker
+  "im9.7": "XV0SZiimRpM", // Introduction to SIEM Tools: What a SIEM Does, Correlation and SOAR
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

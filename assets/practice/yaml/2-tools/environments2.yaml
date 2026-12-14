@@ -1,0 +1,13 @@
+# Practice: remove the repeated lines with an anchor and a merge key
+development:
+  timeout: 30
+  retries: 3
+  log_level: debug
+testing:
+  timeout: 30
+  retries: 3
+  log_level: info
+production:
+  timeout: 90
+  retries: 3
+  log_level: warning

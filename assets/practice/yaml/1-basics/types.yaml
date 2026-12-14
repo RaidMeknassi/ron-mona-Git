@@ -1,0 +1,13 @@
+name: Sara
+city: "Madrid"
+country: 'Spain'
+age: 20
+price: 9.99
+active: true
+admin: false
+phone: null
+nickname: ~
+middle_name:
+zip_code: "01234"
+version: "1.10"
+country_code: "NO"

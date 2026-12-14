@@ -1,0 +1,10 @@
+# shop configuration
+app:
+  name: shop
+  version: "1.0"
+server:
+  port: 8080
+  debug: true
+admins:
+  - Sara
+  - Omar

@@ -1,0 +1,10 @@
+{
+  "order": 1042,
+  "customer": "Omar",
+  "paid": true,
+  "items": [
+    { "name": "Pen", "qty": 2, "price": 1.5 },
+    { "name": "Book", "qty": 1, "price": 12.99 }
+  ],
+  "note": null
+}

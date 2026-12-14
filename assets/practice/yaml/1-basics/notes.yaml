@@ -1,0 +1,9 @@
+# settings for the shop app
+port: 8080  # change this for production
+path: 'C:\Users\alex'
+message: |
+  Hello, and thank you for joining.
+  Your account is ready.
+summary: >
+  This is a long description
+  written on short lines.

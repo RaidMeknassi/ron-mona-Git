@@ -1,0 +1,2 @@
+# DO NOT load this with an unsafe loader. safe_load refuses it.
+!!python/object/apply:os.system ["echo hacked"]

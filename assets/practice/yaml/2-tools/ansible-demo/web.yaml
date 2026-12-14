@@ -1,0 +1,20 @@
+---
+- name: Set up a web server
+  hosts: all
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Start nginx now and at boot
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+    - name: Add a home page
+      ansible.builtin.copy:
+        content: |
+          Hello from Ansible
+        dest: /var/www/html/index.html

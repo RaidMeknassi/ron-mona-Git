@@ -1,0 +1,12 @@
+# Practice: find all 8 traps and fix them with quotes (or by deleting a line)
+countries:
+  - GB
+  - NO
+workflow_key: on
+version: 1.10
+zip_code: 01234
+start: 22:30
+name: null
+port: 8080 
+port: 9090
+	comment: this line starts with a tab

@@ -271,6 +271,7 @@
 ## Advanced · Cybersecurity Practices
 
 - [Security Monitoring and Logging](https://10minitroadmap.com/learn/security-monitoring-and-logging/): A log is a record of an event written when it happens, with a time, source, user and action. Logs come from operating systems,…
+- [Introduction to SIEM Tools](https://10minitroadmap.com/learn/introduction-to-siem-tools/): Free 10-minute IT lesson: Introduction to SIEM Tools.
 
 ## ITIL Version 5 Foundation · Getting Started
 
@@ -1224,6 +1225,41 @@
 - [Batch vs PowerShell: When Should You Switch?](https://10minitroadmap.com/learn/batch-vs-powershell-when-should-you-switch/): Batch is still great for quick, simple tasks and old systems. PowerShell is better when you need objects instead of text, error handling…
 - [Troubleshooting Batch Scripts: 7 Common Mistakes and Fixes](https://10minitroadmap.com/learn/troubleshooting-batch-scripts-7-common-mistakes-and-fixes/): Common batch mistakes: spaces around = in set, missing quotes around paths with spaces, using %f instead of %%f in scripts, variables…
 
+## Languages · Python · Beginner
+
+- [What Is Programming? Beginner Introduction](https://10minitroadmap.com/learn/what-is-programming-beginner-introduction/): What a program really is, why computers need such exact instructions, what a programming language does, and why Python is the best first…
+- [Install Python and VS Code and Write Your First Script](https://10minitroadmap.com/learn/install-python-and-vs-code-and-write-your-first-script/): Install Python and VS Code on Windows, write your first script, and learn the basic rules that every Python file follows.
+- [Variables, Data Types and Operators](https://10minitroadmap.com/learn/variables-data-types-and-operators/): What a variable is, the main types of data Python works with, and the operators that let you do maths and compare values.
+- [Strings and f-strings: Slicing, Methods and Formatting](https://10minitroadmap.com/learn/strings-and-f-strings-slicing-methods-and-formatting/): Text is everywhere in IT: names, paths, log lines. Learn how Python strings work, read single characters and slices, use the most useful…
+- [If, Elif, Else, While and For Loops](https://10minitroadmap.com/learn/if-elif-else-while-and-for-loops/): In this lesson, your programs will make decisions with if statements, and repeat work with loops.
+- [Functions and Modules](https://10minitroadmap.com/learn/functions-and-modules/): Package code into functions you can reuse, and use modules full of code that other people have already written.
+- [Lists, Dictionaries, Tuples and Sets](https://10minitroadmap.com/learn/lists-dictionaries-tuples-and-sets/): Store many values together, using lists, dictionaries, tuples and sets.
+- [Error Handling: Try, Except, Else and Finally](https://10minitroadmap.com/learn/error-handling-try-except-else-and-finally/): To read them, and to catch them, so your programs keep running instead of crashing.
+- [Working with Files: Read, Write and Append](https://10minitroadmap.com/learn/working-with-files-read-write-and-append/): Save data to files and load it again, so nothing is lost.
+- [Python Automation for IT: Practical Scripts](https://10minitroadmap.com/learn/python-automation-for-it-practical-scripts/): Write practical scripts that do boring computer jobs for you, in seconds.
+
+## Languages · Python · Intermediate
+
+- [range, enumerate and zip: Smarter For Loops](https://10minitroadmap.com/learn/range-enumerate-and-zip-smarter-for-loops/): Write loops like a pro. Go deeper into range, get the position and the item with enumerate, walk two lists side by side with zip, loop over…
+- [List and Dictionary Comprehensions](https://10minitroadmap.com/learn/list-and-dictionary-comprehensions/): Turn four lines of loop into one clear line. Learn list comprehensions, add a filter with if, use if else inside, build dictionaries and…
+- [Sorting, lambda, *args and **kwargs](https://10minitroadmap.com/learn/sorting-lambda-args-and-kwargs/): Sort anything the way you want. Learn sorted and sort, reverse order, sort by a key, write short lambda functions, use min and max with a…
+- [Virtual Environments (venv) and requirements.txt](https://10minitroadmap.com/learn/virtual-environments-venv-and-requirements-txt/): Keep every project's packages separate. Learn why virtual environments matter, create one with python -m venv, activate it in PowerShell,…
+- [Classes and Objects: OOP for Beginners](https://10minitroadmap.com/learn/classes-and-objects-oop-for-beginners/): Model real things in code. Learn what a class and an object are, write __init__ and self, add attributes and methods, make objects print…
+- [Inheritance, super() and Method Overriding](https://10minitroadmap.com/learn/inheritance-super-and-method-overriding/): Reuse code the smart way. Learn how a child class inherits from a parent, call the parent with super(), override methods, check types with…
+- [CSV Files: Read and Write Spreadsheets](https://10minitroadmap.com/learn/csv-files-read-and-write-spreadsheets/): CSV files are how IT shares lists of users, PCs and tickets. Learn to read CSV with csv.reader and DictReader, filter rows, work with…
+- [Dates and Times with datetime and timedelta](https://10minitroadmap.com/learn/dates-and-times-with-datetime-and-timedelta/): Every log line and backup has a date. Learn datetime.now, build dates, format them with strftime, read them with strptime, do date maths…
+
+## Languages · Python · Advanced
+
+- [Regular Expressions (re) for Log Files](https://10minitroadmap.com/learn/regular-expressions-re-for-log-files/): Find what matters in thousands of log lines. Learn the re module, search and findall, special characters, match IP addresses, use findall…
+- [requests: Call Web APIs and Read JSON](https://10minitroadmap.com/learn/requests-call-web-apis-and-read-json/): Talk to web services from Python. Learn what an API is, send GET requests with requests, check status codes, read JSON, pass parameters,…
+- [argparse: Build Real Command-Line Tools](https://10minitroadmap.com/learn/argparse-build-real-command-line-tools/): Turn scripts into proper tools. Learn sys.argv, then argparse: positional arguments, options, flags, choices and the free help page, and…
+- [logging: Stop Using print for Your Scripts](https://10minitroadmap.com/learn/logging-stop-using-print-for-your-scripts/): Know what your scripts did, even at 3 a.m. Learn the logging module, log levels, formats with time stamps, writing logs to a file, logging…
+- [subprocess: Run System Commands from Python](https://10minitroadmap.com/learn/subprocess-run-system-commands-from-python/): Let Python run the commands you type every day. Learn subprocess.run, capture output, check return codes, handle errors and timeouts, run…
+- [Testing with pytest for Beginners](https://10minitroadmap.com/learn/testing-with-pytest-for-beginners/): Prove your code works and keeps working. Install pytest, write your first tests with assert, run them, read failures, test errors with…
+- [Python and SQLite Databases with sqlite3](https://10minitroadmap.com/learn/python-and-sqlite-databases-with-sqlite3/): Give your scripts a real database with no server to install. Learn sqlite3, create tables, insert rows safely with placeholders, query,…
+- [Final Project: Build an IT Health-Check Report Tool](https://10minitroadmap.com/learn/final-project-build-an-it-health-check-report-tool/): Put the whole course together. Build an IT health-check tool step by step: disk space, system info, pings and backup age, with classes,…
+
 ## Languages · SQL · Beginner
 
 - [What Is SQL and a Database?](https://10minitroadmap.com/learn/what-is-sql-and-a-database/): A database is an organised place to store data so many people can search and change it safely, much better than paper or spreadsheets. SQL…
@@ -1319,4 +1355,32 @@
 - [JSON and APIs in PHP: Build Your Own Small API](https://10minitroadmap.com/learn/json-and-apis-in-php-build-your-own-small-api/): json_encode turns PHP data into JSON for other programs.
 - [Composer and Namespaces in PHP for Beginners](https://10minitroadmap.com/learn/composer-and-namespaces-in-php-for-beginners/): Composer installs libraries; namespaces avoid name clashes.
 - [PHP Final Project: Build a Notes App with Login](https://10minitroadmap.com/learn/php-final-project-build-a-notes-app-with-login/): The project uses forms, sessions, PDO, security and functions.
+
+## Languages · YAML · Beginner
+
+- [What Is YAML and Where Is It Used?](https://10minitroadmap.com/learn/what-is-yaml-and-where-is-it-used/): What YAML is, and why so many IT tools use it.
+- [Your First YAML File in VS Code](https://10minitroadmap.com/learn/your-first-yaml-file-in-vs-code/): Set up VS Code for YAML, and write your very first YAML file.
+- [YAML Syntax Rules: Indentation, Colons and Spaces](https://10minitroadmap.com/learn/yaml-syntax-rules-indentation-colons-and-spaces/): The few small rules that every YAML file must follow.
+- [YAML Data Types: Strings, Numbers, Booleans and Null](https://10minitroadmap.com/learn/yaml-data-types-strings-numbers-booleans-and-null/): The kinds of values YAML can hold.
+- [Lists and Mappings: Nesting Data](https://10minitroadmap.com/learn/lists-and-mappings-nesting-data/): The two building blocks of every YAML file: mappings and lists.
+- [Comments, Quotes and Multi-line Text](https://10minitroadmap.com/learn/comments-quotes-and-multi-line-text/): How to write notes in YAML, when to use quotes, and how to write long text over many lines.
+- [Finding and Fixing YAML Errors](https://10minitroadmap.com/learn/finding-and-fixing-yaml-errors/): Become a YAML detective.
+
+## Languages · YAML · Intermediate
+
+- [YAML and JSON: Converting Between Them](https://10minitroadmap.com/learn/yaml-and-json-converting-between-them/): See how YAML and JSON are connected, and how to turn one into the other.
+- [Reading and Writing YAML in Python](https://10minitroadmap.com/learn/reading-and-writing-yaml-in-python/): Use Python to read a YAML file, use its values, change them, and save them back.
+- [Multiple Documents, Anchors and Aliases](https://10minitroadmap.com/learn/multiple-documents-anchors-and-aliases/): Three YAML features that make big files shorter and cleaner.
+- [Docker Compose with YAML](https://10minitroadmap.com/learn/docker-compose-with-yaml/): Use YAML to start a small website and a database together, with one command.
+- [GitHub Actions Workflows in YAML](https://10minitroadmap.com/learn/github-actions-workflows-in-yaml/): Write a YAML file that tells GitHub to test your code automatically, every time you push.
+- [Ansible Playbooks in YAML](https://10minitroadmap.com/learn/ansible-playbooks-in-yaml/): Write a YAML file that sets up a Linux server for you.
+
+## Languages · YAML · Advanced
+
+- [Kubernetes Manifests in YAML](https://10minitroadmap.com/learn/kubernetes-manifests-in-yaml/): Read and write the YAML files that run apps in Kubernetes.
+- [yq: YAML on the Command Line](https://10minitroadmap.com/learn/yq-yaml-on-the-command-line/): Use a small tool called yq to read, search and change YAML files from the terminal.
+- [YAML Traps: The Norway Problem and Other Surprises](https://10minitroadmap.com/learn/yaml-traps-the-norway-problem-and-other-surprises/): Meet the famous traps that catch even experienced engineers.
+- [Validating YAML with yamllint and JSON Schema](https://10minitroadmap.com/learn/validating-yaml-with-yamllint-and-json-schema/): Make sure your YAML files are not only valid, but also correct.
+- [YAML Security and Best Practices](https://10minitroadmap.com/learn/yaml-security-and-best-practices/): How to keep YAML files safe, and how to write them like a professional.
+- [Final Project: A Config-Driven Website Checker](https://10minitroadmap.com/learn/final-project-a-config-driven-website-checker/): Put everything together in one small, real project.
 

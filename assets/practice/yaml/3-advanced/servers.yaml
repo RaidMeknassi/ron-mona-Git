@@ -1,0 +1,23 @@
+# team servers
+team: Platform team
+settings:
+  timeout: 30
+  debug: false
+  port: 8080
+servers:
+  - name: web1
+    ip: 10.0.0.11
+    env: prod
+    ports: [80, 443]
+  - name: web2
+    ip: 10.0.0.12
+    env: prod
+    ports: [80]
+  - name: dev1
+    ip: 10.0.1.21
+    env: dev
+    ports: [8080]
+  - name: dev2
+    ip: 10.0.1.22
+    env: dev
+    ports: [8080, 9000]

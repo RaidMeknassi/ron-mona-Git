@@ -1,0 +1,12 @@
+shop:
+  name: My Shop
+	port:8080
+  slogan: Fast: cheap: friendly
+  email: info@shop.test
+  products:
+    - name: Pen
+      price: 2
+    - name: Book
+       price: 9
+  email: sales@shop.test
+  open: yes
