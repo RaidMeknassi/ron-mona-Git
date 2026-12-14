@@ -271,6 +271,9 @@ const SPEC_LESSONS = {
   "Linux Server": { path: "Systems Engineering", tag: "LX", lessons: [
     ["im3.6", "Linux Networking Configuration"], ["im3.7", "Linux Logs and Troubleshooting"], ["im3.8", "Remote Administration with SSH"]
   ]},
+  "SOC Level 1": { path: "Cybersecurity", tag: "SOC", lessons: [
+    ["im9.6", "Security Monitoring and Logging"], ["im9.7", "Introduction to SIEM Tools"], ["im9.8", "Incident Detection and Response Fundamentals"]
+  ]},
   "SIEM and Incident Response": { path: "Cybersecurity", tag: "SEC", lessons: [
     ["im9.7", "Introduction to SIEM Tools"], ["im9.8", "Incident Detection and Response Fundamentals"]
   ]},
