@@ -45,6 +45,7 @@
   }
 
   /* a specialization path that already has lessons: card with its lesson list */
+  var TOOLS_AFTER = { "Security Analyst": 0 };   // Security Analyst: SIEM tools right after SOC Level 1
   function specLessonsCard(t) {
     var S = (typeof SPEC_LESSONS !== "undefined") && SPEC_LESSONS[t]; if (!S) return null;
     if (typeof specPathReady === "function" && !specPathReady(t)) return pathCard(t, null, P.color, S.lessons.length + " lessons \u00B7 coming soon");
@@ -174,6 +175,12 @@
       else if (g.icon) { gh.classList.add("sp-gimg", "sp-gsvg"); var ic = el("div", "sp-gico"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.icon + '</svg>'; gh.appendChild(ic); gh.appendChild(lt); gh.title = g.blurb; }
       else { gh.appendChild(el("h3", "", g.name)); gh.appendChild(el("p", "", g.blurb)); }
       col.appendChild(gh);
+      var key = "spec-" + (CIMG[g.name] || tid + "-" + gi);
+      if (g.tools && g.tools.length && typeof LEVEL_TOOLS !== "undefined") LEVEL_TOOLS[key] = g.tools;
+      if (g.certs && g.certs.length && typeof COMPTIA_REC !== "undefined") COMPTIA_REC[key] = g.certs;
+      var tb = (typeof levelToolsBox === "function") ? levelToolsBox(key) : null;
+      if (tb) { var tt = el("div", "lang-sugg-t", "Recommended tools"); tb.insertBefore(tt, tb.firstChild); tb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); tb.classList.add("sp-extra"); }
+      var toolsAt = typeof TOOLS_AFTER !== "undefined" && TOOLS_AFTER[g.name] !== undefined ? TOOLS_AFTER[g.name] : -1;   // show the tools right after this path card
       g.paths.forEach(function (pt, pi) {
         col.appendChild(link());
         var SL = typeof SPEC_LESSONS !== "undefined" && SPEC_LESSONS[pt.name] && SPEC_LESSONS[pt.name].path === P.name && (typeof specPathReady !== "function" || specPathReady(pt.name)) ? SPEC_LESSONS[pt.name] : null;   // this path already has lessons
@@ -182,13 +189,11 @@
           : pathCard(pt.name, null, g.color, pt.topics.length + " topics · coming soon");
         if (SL) { pcard.querySelector(".sp-bar i").style.width = (slDone / SL.lessons.length * 100) + "%"; if (slDone === SL.lessons.length) pcard.classList.add("is-done"); }
         col.appendChild(lvCard(pcard, pt.name));
+        if (tb && pi === toolsAt) { col.appendChild(link()); col.appendChild(tb); }
       });
       /* tools and certificates for this career */
-      var key = "spec-" + (CIMG[g.name] || tid + "-" + gi);
-      if (g.tools && g.tools.length && typeof LEVEL_TOOLS !== "undefined") LEVEL_TOOLS[key] = g.tools;
-      if (g.certs && g.certs.length && typeof COMPTIA_REC !== "undefined") COMPTIA_REC[key] = g.certs;
-      var tb = (typeof levelToolsBox === "function") ? levelToolsBox(key) : null;
-      if (tb) { col.appendChild(link()); var tt = el("div", "lang-sugg-t", "Recommended tools"); tb.insertBefore(tt, tb.firstChild); tb.querySelectorAll(".tools-group-title").forEach(function (x) { x.remove(); }); tb.classList.add("sp-extra"); col.appendChild(tb); }
+      /* tools after the last path, unless placed earlier */
+      if (tb && toolsAt < 0) { col.appendChild(link()); col.appendChild(tb); }
       var lb = (typeof levelLabsBox === "function") ? levelLabsBox(key) : null;
       if (lb) { col.appendChild(link()); lb.insertBefore(el("div", "lang-sugg-t", "Practice labs"), lb.firstChild); lb.classList.add("sp-extra"); col.appendChild(lb); }
       var cr = (typeof comptiaRecNode === "function") ? comptiaRecNode(key) : null;
