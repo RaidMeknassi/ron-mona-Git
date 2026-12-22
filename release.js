@@ -22,11 +22,11 @@ var RELEASE = {
   "adv-im1":  "live",   // Operating System Internals
   "adv-im2":  "soon",   // Windows
   "adv-im3":  "soon",   // Linux
-  "adv-im5":  "soon",   // Active Directory
+  "adv-im5":  "live",   // Active Directory
   "adv-im8":  "soon",   // Web
   "adv-im10": "soon",   // Virtualization and Containers
   "adv-im7":  "soon",   // Databases
-  "adv-im12": "soon",   // Artificial Intelligence
+  "adv-im12": "live",   // Artificial Intelligence
   "adv-im11": "soon",   // Cloud
   "adv-im9":  "live",   // Cybersecurity
   "adv-dev":  "soon"    // DevOps and Automation

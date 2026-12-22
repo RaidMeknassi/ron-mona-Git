@@ -940,6 +940,31 @@ const VIDEOS = {
   "lang.yaml.3.5": "tJZRewasBsY", // YAML: YAML Security and Best Practices
   "lang.yaml.3.6": "4gsbvOqealc", // YAML: Final Project: A Config-Driven Website Checker
   "im9.7": "XV0SZiimRpM", // Introduction to SIEM Tools: What a SIEM Does, Correlation and SOAR
+  "av.im4.rec": "DcDjhUDjQXc", // DNS Records
+  "nw.sw.2": "QY6boVkpf0g", // VLAN Configuration and Management
+  "nw.sw.3": "0nIUbCbcL20", // Trunking and 802.1Q
+  "nw.rt.2": "DGpnk9DL96c", // Static and Default Routing
+  "nw.ns.5": "Agos1SKy8CY", // Network Security Fundamentals
+  "nw.ns.1": "Z17bFVt3gvY", // Network Firewalls
+  "nw.ns.2": "W4X8Y97CJeQ", // ACLs: Access Control Lists
+  "nw.ns.3": "-UT2-MzXYHc", // VPN Fundamentals
+  "nw.tr.2": "bXfVzvnuj3I", // Network Diagnostic Tools
+  "nw.tr.3": "QvXQkbhbl9I", // Packet Analysis with Wireshark
+  "av.im4.1": "GBviIMk7rIk", // VLSM and Address Planning
+  "av.im5.3": "G3nFG8IqB5U", // Advanced Group Policy: Design, Loopback, Targeting and Troubleshooting
+  "av.im5.4": "u62tovzZOBI", // Kerberos in Depth: Tickets, SPNs, Delegation and Kerberos Attacks
+  "av.im5.5": "5YEJAKBSOrQ", // Active Directory Security and Tiered Administration (Tier 0, PAW, LAPS)
+  "av.im5.6": "TRJp7kxdZ40", // Hybrid Identity with Microsoft Entra Connect and Cloud Sync Explained
+  "ai.it.1": "wYDIDRfqnoE", // AI Assistants for IT Support: Use ChatGPT, Copilot and Claude Like a Pro Technician
+  "ai.it.2": "McoL2e0kgS0", // Writing Scripts and Commands with AI: PowerShell and Bash the Safe Way
+  "ai.it.4": "s8fBKvTouu4", // Automating IT Tasks with AI Workflows: Ticket Triage with Power Automate, n8n and Zapier
+  "ai.it.5": "5U6BuKQARLw", // Reviewing and Testing AI-Generated Code: A Six-Step Checklist
+  "ai.sec.4": "giewcvPuAFE", // AI-Powered Threats: Phishing, Deepfakes, Voice Cloning and Prompt Injection
+  "ai.b.1": "QFcFyBGP0qs", // Calling an AI API with Python: Your First Claude API Request Step by Step
+  "ai.b.2": "Z-UjMvrgG4c", // RAG Explained: Retrieval-Augmented Generation for IT Knowledge Bases
+  "ai.b.4": "of24wbFNEHQ", // AI Agents and Tools Explained: The Agent Loop and MCP (Model Context Protocol)
+  "ai.g.1": "O2r43ZG5D4s", // Responsible AI Principles: Fairness, Transparency, Accountability and NIST AI RMF
+  "ai.g.2": "h7VMPePpF20", // AI, Privacy and GDPR: Using AI Tools Safely with Personal Data (and the EU AI Act)
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
