@@ -246,6 +246,12 @@ const TOOLS = [
       { title: "Working Faster", role: "Intermediate", color: "#2a95d8", lessons: ["Extensions", "Settings, Themes and Profiles", "The Built-in Terminal", "Search, Replace and Navigating Code"] },
       { title: "Pro Workflows", role: "Advanced", color: "#007acc", lessons: ["Git and GitHub Inside VS Code", "Debugging Step by Step", "Remote Work, SSH, WSL and Dev Containers", "AI Help, Snippets and Tasks", "Final Project: Build and Publish a Small Website"] }
     ]},
+  { id: "obsidian", name: "Obsidian", group: "editors", color: "#7c3aed", tags: ["Free", "Notes", "Markdown"],
+    desc: "A free note-taking app that keeps your notes as plain Markdown files on your own computer. Build your own IT knowledge base and runbooks. One lesson.",
+    note: "Obsidian has no certification. Use it to keep your fixes, commands and study notes in one place.",
+    levels: [
+      { title: "Obsidian", role: "Everyday user", color: "#7c3aed", lessons: ["Obsidian Tutorial for Beginners: Notes, Links, Graph, Canvas and Bases"] }
+    ]},
   { id: "bitwarden", name: "Bitwarden", group: "everyday", color: "#175ddc", tags: ["Passwords", "Free", "Security"],
     desc: "A free, open-source password manager. Create strong, different passwords for every account and fill them in safely. One short lesson.",
     note: "Bitwarden has no certification. It is the practical answer to the password lessons in Module 5.",

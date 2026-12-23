@@ -598,6 +598,10 @@
 - [AI Help, Snippets and Tasks](https://10minitroadmap.com/learn/ai-help-snippets-and-tasks/): How AI help like GitHub Copilot and Chat works in VS Code, how to make your own snippets, and how to automate jobs with tasks.json.
 - [Final Project: Build and Publish a Small Website](https://10minitroadmap.com/learn/final-project-build-and-publish-a-small-website/): How to put it all together: build a small website with Emmet and Live Server, fix problems, track it with Git and publish it on GitHub.
 
+## Tools · Obsidian
+
+- [Obsidian Tutorial for Beginners: Notes, Links, Graph, Canvas and Bases](https://10minitroadmap.com/learn/obsidian-tutorial-for-beginners-notes-links-graph-canvas-and-bases/): Obsidian is a free note-taking app that keeps your notes as plain Markdown files on your own computer. You create a vault, write notes,…
+
 ## Tools · Bitwarden
 
 - [Bitwarden Tutorial for Beginners: Free Password Manager Step by Step](https://10minitroadmap.com/learn/bitwarden-tutorial-for-beginners-free-password-manager-step-by-step/): Bitwarden is a free password manager. You remember one strong master password, and it creates and stores a different strong password for…
