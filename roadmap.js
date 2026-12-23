@@ -965,6 +965,18 @@ const VIDEOS = {
   "ai.b.4": "of24wbFNEHQ", // AI Agents and Tools Explained: The Agent Loop and MCP (Model Context Protocol)
   "ai.g.1": "O2r43ZG5D4s", // Responsible AI Principles: Fairness, Transparency, Accountability and NIST AI RMF
   "ai.g.2": "h7VMPePpF20", // AI, Privacy and GDPR: Using AI Tools Safely with Personal Data (and the EU AI Act)
+  "im9.8": "L0qr_qMKybw", // Incident Detection and Response Explained (SOC, Triage, NIST 800-61r3)
+  "av.im9.1": "X31u2arM014", // Cyber Kill Chain vs MITRE ATT&CK Explained (7 Steps, 15 Tactics, TTPs)
+  "av.im9.2": "0fWc8jXvPBw", // Phishing Email Analysis: Headers, SPF/DKIM/DMARC, Links and Attachments
+  "av.im9.3": "baAoH93QBt8", // Malware Types and Basic Malware Analysis (Static vs Dynamic)
+  "av.im9.4": "qVTF9wC5w9o", // EDR Explained: Endpoint Detection and Response for Beginners
+  "av.im9.5": "dOUfh7fng4g", // Network Attacks and How to Detect Them (Scans, DDoS, MITM, C2)
+  "av.im9.6": "xk1bJOi3BN8", // Threat Intelligence and IOCs Explained (Pyramid of Pain, STIX/TAXII)
+  "av.im9.7": "S3wk2rLxYeY", // Vulnerability Management and CVSS Scores Explained (CVSS 4.0, CVE, KEV)
+  "av.im9.8": "HVhYseI8FQc", // Identity and Access Management Explained: SSO, MFA and PAM
+  "av.im9.12": "MYVmciU0YQs", // Security Frameworks Explained: NIST CSF 2.0, ISO 27001 and CIS Controls
+  "av.im9.13": "RkrVx9y-TpU", // GRC Explained: Governance, Risk and Compliance for Beginners
+  "av.im9.14": "s99n-VwoPbY", // Phishing Incident Lab: Investigate from Alert to Report (Microsoft Defender)
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
