@@ -811,6 +811,10 @@
 - [Nmap Exam Questions: Security+ and CEH Practice](https://10minitroadmap.com/learn/nmap-exam-questions-security-and-ceh-practice/): Practise ten Nmap questions in the style of CompTIA Security+ and CEH exams, with clear explanations, plus exam tips for scan types, port…
 - [Nmap Lab: Audit Your Home Network Step by Step](https://10minitroadmap.com/learn/nmap-lab-audit-your-home-network-step-by-step/): A full hands-on lab: find your network, discover every device, scan ports and versions, review each device, check your router, look for…
 
+## Tools · VirusTotal
+
+- [VirusTotal Explained: Check a File or a Link Before You Open It](https://10minitroadmap.com/learn/virustotal-explained-check-a-file-or-a-link-before-you-open-it/): VirusTotal checks a suspicious file or link with many antivirus engines before you open it. You learn what never to upload, how to check a…
+
 ## Tools · XAMPP
 
 - [What Is XAMPP and Why Use a Local Server?](https://10minitroadmap.com/learn/what-is-xampp-and-why-use-a-local-server/): Learn what XAMPP is, what a local server is, and why beginners use one to learn PHP and databases.

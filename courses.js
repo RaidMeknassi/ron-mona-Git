@@ -401,6 +401,12 @@ const TOOLS = [
       { title: "Kali Basics", role: "Getting started", color: "#6fa2f4", lessons: ["What Is Kali Linux and Is It Legal?", "Installing Kali in a Virtual Machine", "The Kali Desktop and Terminal", "Building a Safe Practice Lab"] },
       { title: "Testing a Lab", role: "Penetration Tester", color: "#367bf0", lessons: ["Information Gathering", "Vulnerability Scanning", "Password Attacks in a Lab", "Exploiting a Practice Machine", "Writing a Penetration Test Report"] }
     ]},
+  { id: "virustotal", name: "VirusTotal", group: "sectools", color: "#397bff", tags: ["Free", "Malware", "Phishing"],
+    desc: "A free online service that checks a file, a link, an IP address or a domain with many antivirus engines. Learn to check before you open. One lesson.",
+    note: "VirusTotal has no certification. SOC analysts use it every day to check hashes, links and addresses.",
+    levels: [
+      { title: "VirusTotal", role: "Everyday user and SOC analyst", color: "#397bff", lessons: ["VirusTotal Explained: Check a File or a Link Before You Open It"] }
+    ]},
   { id: "burp", name: "Burp Suite", group: "sectools", color: "#ff6633", tags: ["Web Security", "Testing", "Proxy"],
     desc: "The standard tool to test the security of websites: it sits between your browser and the site so you can see and change requests.",
     note: "Use it only on sites you own or have permission to test. PortSwigger offers the Burp Suite Certified Practitioner exam.",
@@ -669,8 +675,8 @@ var LEVEL52 = (function () {
 })();
 /* tools shown under a level (they also stay in the Tools section) */
 var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "xampp", "postman", "composer", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
-  "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali"], "adv-dev": ["vscode", "ansible", "docker"],
-  "spec-analyst": ["sentinel", "splunk", "qradar"], "spec-pentester": ["burp"] };
+  "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali", "virustotal"], "adv-dev": ["vscode", "ansible", "docker"],
+  "spec-analyst": ["sentinel", "splunk", "qradar", "virustotal"], "spec-pentester": ["burp"] };
 /* practice labs that fit a module: shown on the module page */
 var LEVEL_LABS = { "l2": [["cmd-basics", "Windows Command Prompt Basics"], ["linux-basics", "Linux Command Line Basics"]], "l4": [["phishing-inbox", "Phishing Inbox: Report or Keep?"]], "im2": [["windows-tools", "Windows Tools: Task Manager, Services, Event Viewer"], ["ps-basics", "PowerShell Basics"], ["cmd-basics", "Windows Command Prompt Basics"]], "im5": [["ad-users", "Active Directory: Users and Groups"]], "l3": [["dnd-osi", "Build the OSI Model"], ["dnd-ports", "Match the Ports to the Services"]],
   "l5": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"]], "l55": [["helpdesk-queue", "Help Desk: Work the Ticket Queue"], ["net-troubleshoot", "Network Troubleshooting: No Internet"], ["windows-tools", "Windows Tools: Task Manager, Services, Event Viewer"]],

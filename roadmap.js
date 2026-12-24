@@ -978,6 +978,7 @@ const VIDEOS = {
   "av.im9.13": "RkrVx9y-TpU", // GRC Explained: Governance, Risk and Compliance for Beginners
   "av.im9.14": "s99n-VwoPbY", // Phishing Incident Lab: Investigate from Alert to Report (Microsoft Defender)
   "obsidian.0.1": "IWbOj8JF0H8", // Obsidian Tutorial for Beginners: Notes, Links, Graph, Canvas and Bases
+  "virustotal.0.1": "588OAcMhsN0", // VirusTotal Explained: Check a File or a Link Before You Open It
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

@@ -712,3 +712,6 @@ LESSON_WHY["onepassword.0.1"] = "Many companies use 1Password. Knowing it helps 
 
 LESSON_OBJECTIVES["obsidian.0.1"] = "Create a vault, write and link notes with Markdown, and build a simple IT runbook.";
 LESSON_WHY["obsidian.0.1"] = "Good notes save hours: the next time a problem comes back, the fix is one search away.";
+
+LESSON_OBJECTIVES["virustotal.0.1"] = "Check a file by its hash, read the report, and check a link, an IP address or a domain safely.";
+LESSON_WHY["virustotal.0.1"] = "Checking before you open stops many infections, and it is one of the first things a SOC analyst does.";
