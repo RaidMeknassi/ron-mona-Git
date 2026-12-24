@@ -715,3 +715,6 @@ LESSON_WHY["obsidian.0.1"] = "Good notes save hours: the next time a problem com
 
 LESSON_OBJECTIVES["virustotal.0.1"] = "Check a file by its hash, read the report, and check a link, an IP address or a domain safely.";
 LESSON_WHY["virustotal.0.1"] = "Checking before you open stops many infections, and it is one of the first things a SOC analyst does.";
+
+LESSON_OBJECTIVES["linpeas.0.1"] = "Run LinPEAS on a lab machine, read its colored output, and confirm and fix a privilege escalation finding.";
+LESSON_WHY["linpeas.0.1"] = "Finding the easy paths to root first, before an attacker does, is a key job for both pentesters and defenders.";

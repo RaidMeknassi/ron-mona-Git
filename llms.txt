@@ -815,6 +815,10 @@
 
 - [VirusTotal Explained: Check a File or a Link Before You Open It](https://10minitroadmap.com/learn/virustotal-explained-check-a-file-or-a-link-before-you-open-it/): VirusTotal checks a suspicious file or link with many antivirus engines before you open it. You learn what never to upload, how to check a…
 
+## Tools · LinPEAS
+
+- [LinPEAS Explained: Linux Privilege Escalation for Beginners](https://10minitroadmap.com/learn/linpeas-explained-linux-privilege-escalation-for-beginners/): LinPEAS is a script that checks a Linux system for ways to become root. You learn what privilege escalation means, how to run LinPEAS, what…
+
 ## Tools · XAMPP
 
 - [What Is XAMPP and Why Use a Local Server?](https://10minitroadmap.com/learn/what-is-xampp-and-why-use-a-local-server/): Learn what XAMPP is, what a local server is, and why beginners use one to learn PHP and databases.
