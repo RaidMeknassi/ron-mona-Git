@@ -980,6 +980,14 @@ const VIDEOS = {
   "obsidian.0.1": "IWbOj8JF0H8", // Obsidian Tutorial for Beginners: Notes, Links, Graph, Canvas and Bases
   "virustotal.0.1": "588OAcMhsN0", // VirusTotal Explained: Check a File or a Link Before You Open It
   "linpeas.0.1": "KwsB1OpwQVM", // LinPEAS Explained: Linux Privilege Escalation for Beginners
+  "av.im11.1": "MpxEAr_Y3pc", // Cloud IAM Explained: Users, Roles, Policies and Least Privilege (AWS + Azure)
+  "av.im11.2": "RFn-X3pl_rI", // Infrastructure as Code with Terraform: Write, Plan and Apply Cloud Resources
+  "av.im11.3": "f7ky-6x6nmg", // Cloud Monitoring and Logging: Metrics, Logs, Alerts and Dashboards
+  "av.im11.4": "1Dh6XVBkY_Y", // Cloud High Availability and Disaster Recovery: Zones, Regions, RTO and RPO
+  "av.im11.5": "SSlX-e2SOyg", // Serverless Computing Explained: AWS Lambda, Azure Functions and Event-Driven Apps
+  "av.im11.6": "ld1IPjiFmkU", // Containers in the Cloud: Docker, Kubernetes, ECS, EKS, AKS and Serverless Containers
+  "av.im11.7": "qhCaHUHUEfg", // Cloud Cost Management and FinOps: Budgets, Tags, Reserved and Spot Savings
+  "av.im11.9": "8UeH4NN6AEQ", // Cloud Networking: VPC, Subnets, Gateways, Security Groups and NFV
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
