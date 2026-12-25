@@ -988,6 +988,12 @@ const VIDEOS = {
   "av.im11.6": "ld1IPjiFmkU", // Containers in the Cloud: Docker, Kubernetes, ECS, EKS, AKS and Serverless Containers
   "av.im11.7": "qhCaHUHUEfg", // Cloud Cost Management and FinOps: Budgets, Tags, Reserved and Spot Savings
   "av.im11.9": "8UeH4NN6AEQ", // Cloud Networking: VPC, Subnets, Gateways, Security Groups and NFV
+  "av.im7.1": "vg3EAdI6ubE", // Advanced SQL: Joins, Subqueries and Window Functions
+  "av.im7.2": "XvsaFn_a3PM", // Indexes and Query Optimization
+  "av.im7.3": "SdCcLeQNMXQ", // Transactions, ACID and Locking
+  "av.im7.5": "DZbjKqJJmPY", // Database Security and Auditing
+  "av.im7.6": "cCzbC-EVnck", // NoSQL Databases in Practice
+  "av.im7.7": "VvQZIMKLxQA", // Backup Strategies and Point-in-Time Recovery
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
