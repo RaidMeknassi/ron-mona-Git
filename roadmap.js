@@ -995,6 +995,13 @@ const VIDEOS = {
   "av.im7.5": "DZbjKqJJmPY", // Database Security and Auditing
   "av.im7.6": "cCzbC-EVnck", // NoSQL Databases in Practice
   "av.im7.7": "VvQZIMKLxQA", // Backup Strategies and Point-in-Time Recovery
+  "av.dev.1": "bJ8VwYbZ2UM", // Git Fundamentals: Commits, History and Undo
+  "av.dev.2": "-sfQ_DgTSmk", // GitHub: Branches, Merges and Pull Requests
+  "av.dev.3": "kED5ZUwLTHQ", // Python Scripting for IT Automation
+  "av.dev.4": "dPyj6OyunRM", // YAML and JSON for Configuration
+  "av.dev.5": "oByJNSNe9Wg", // CI/CD Pipelines with GitHub Actions
+  "av.dev.7": "ID6WOMI6oUI", // Monitoring and Observability: Metrics, Logs and Traces
+  "av.dev.9": "GwOv2wh_ENI", // Lab: Automate a Deployment with Git and CI/CD
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
