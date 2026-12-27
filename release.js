@@ -21,7 +21,7 @@ var RELEASE = {
   "adv-im4":  "live",   // Networking
   "adv-im1":  "live",   // Operating System Internals
   "adv-im2":  "soon",   // Windows
-  "adv-im3":  "soon",   // Linux
+  "adv-im3":  "live",   // Linux
   "adv-im5":  "live",   // Active Directory
   "adv-im8":  "soon",   // Web
   "adv-im10": "soon",   // Virtualization and Containers

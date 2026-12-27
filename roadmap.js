@@ -1002,6 +1002,16 @@ const VIDEOS = {
   "av.dev.5": "oByJNSNe9Wg", // CI/CD Pipelines with GitHub Actions
   "av.dev.7": "ID6WOMI6oUI", // Monitoring and Observability: Metrics, Logs and Traces
   "av.dev.9": "GwOv2wh_ENI", // Lab: Automate a Deployment with Git and CI/CD
+  "im3.6": "pQM34DkroGY", // Linux Networking Configuration
+  "im3.7": "xi17eOQ5sCc", // Linux Logs and Troubleshooting
+  "im3.8": "M1EACXDKiRk", // Remote Administration with SSH
+  "av.im3.1": "KHg_drxTo3M", // Bash Shell Scripting
+  "av.im3.2": "yfLPd1HZiyk", // Scheduling Tasks with cron and systemd Timers
+  "av.im3.3": "Nt_Iu5QEKQY", // Disks, Partitions, LVM and Mounting
+  "av.im3.4": "dLddsHCWPos", // Linux Firewalls: ufw, firewalld and iptables
+  "av.im3.5": "HzZqkmuOCrM", // Linux Security Hardening: sudo, SSH Keys and SELinux
+  "av.im3.7": "5zzc3DLogPE", // Linux Performance Monitoring
+  "av.im3.8": "VzTHPS4980c", // Backup and Restore with tar and rsync
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
