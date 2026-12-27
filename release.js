@@ -24,7 +24,7 @@ var RELEASE = {
   "adv-im3":  "live",   // Linux
   "adv-im5":  "live",   // Active Directory
   "adv-im8":  "soon",   // Web
-  "adv-im10": "soon",   // Virtualization and Containers
+  "adv-im10": "live",   // Virtualization and Containers
   "adv-im7":  "live",   // Databases
   "adv-im12": "live",   // Artificial Intelligence
   "adv-im11": "live",   // Cloud

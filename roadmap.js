@@ -1012,6 +1012,12 @@ const VIDEOS = {
   "av.im3.5": "HzZqkmuOCrM", // Linux Security Hardening: sudo, SSH Keys and SELinux
   "av.im3.7": "5zzc3DLogPE", // Linux Performance Monitoring
   "av.im3.8": "VzTHPS4980c", // Backup and Restore with tar and rsync
+  "av.im10.1": "kCADJyokXpM", // VMware vSphere and Hyper-V Administration
+  "av.im10.3": "h4hrHy6LRGA", // Docker Images and Dockerfiles
+  "av.im10.4": "JBgfzUEmwgM", // Docker Networking and Volumes
+  "av.im10.5": "8hQ5bZjLleQ", // Docker Compose
+  "av.im10.6": "Qk9yyK05jrE", // Kubernetes Fundamentals
+  "av.im10.7": "v5seOb-CrkI", // Container Security
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows
