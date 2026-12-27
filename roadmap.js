@@ -1245,7 +1245,7 @@ const ADV_FROM_SPEC = {
   im9: ["SIEM and Incident Response"]
 };
 const ADV_SEC_NAME = { "Switching Technologies": "Advanced Switching", "Routing Technologies": "Advanced Routing", "Troubleshooting and Monitoring": "Troubleshooting" };
-const ADV_TITLE = { im4: "Advanced Networking", im12: "Artificial Intelligence" };
+const ADV_TITLE = { im4: "Advanced Networking", im5: "Active Directory", im8: "Web Technologies", im7: "Database Administration", im12: "Artificial Intelligence", im11: "Cloud Computing" };
 /* lessons moved here from the Intermediate level (keys unchanged, so videos, quizzes and progress stay) */
 const ADV_EXTRA = { im9: { title: "Security Monitoring", tag: "MON", rows: [["im9.6", "Security Monitoring and Logging"]] }, im4: { title: "Subnetting and Addressing", tag: "SN", rows: [["im4.21", "Subnetting Practice"], ["im4.22", "ARP and Default Gateway"], ["im4.35", "IPv6 Addressing in Depth"], ["av.im4.dhcp", "DHCP and the DORA Process"], ["av.im4.natvlan", "NAT and VLAN Fundamentals"], ["av.im4.dns", "DNS Resolution"], ["av.im4.ttl", "DNS TTL and Caching"], ["av.im4.rec", "DNS Records"]] } };
 const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
@@ -1264,11 +1264,11 @@ const ADVANCED_LEVELS = INTERMEDIATE_LEVELS.map(function (lv) {
   var S = SPEC_LESSONS["Operating System Internals"]; if (!S) return;
   ADVANCED_LEVELS.splice(1, 0, { id: "adv-im1", title: "Operating System Internals", color: "#2dd4bf",
     desc: "How an operating system works inside: the kernel, processes, threads, memory, scheduling and system calls.", lessons: S.lessons, sections: [] });
-  /* Advanced Module 12: DevOps and Automation Foundations (prepares for DevOps, Kubernetes, IaC, SRE and developer specializations) */
+  /* Advanced Module 12: DevOps and Automation (prepares for DevOps, Kubernetes, IaC, SRE and developer specializations) */
   var DEV = ["Git Fundamentals: Commits, History and Undo", "GitHub: Branches, Merges and Pull Requests", "Python Scripting for IT Automation", "YAML and JSON for Configuration",
     "CI/CD Pipelines with GitHub Actions", "Configuration Management with Ansible", "Monitoring and Observability: Metrics, Logs and Traces", "SRE Basics: SLIs, SLOs and Postmortems",
     "Lab: Automate a Deployment with Git and CI/CD"];
-  ADVANCED_LEVELS.push({ id: "adv-dev", title: "DevOps and Automation Foundations", color: "#a78bfa",
+  ADVANCED_LEVELS.push({ id: "adv-dev", title: "DevOps and Automation", color: "#a78bfa",
     desc: "Version control, scripting, pipelines and monitoring: the base for DevOps, cloud and developer careers.",
     lessons: DEV.map(function (t, k) { var key = "av.dev." + (k + 1); LBL[key] = "DEV." + (k + 1); return [key, t]; }), sections: [] });
   /* Advanced keeps what every specialist needs; lessons for one specialization are only on that specialization's path */
