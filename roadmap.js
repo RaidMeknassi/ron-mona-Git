@@ -1018,6 +1018,12 @@ const VIDEOS = {
   "av.im10.5": "8hQ5bZjLleQ", // Docker Compose
   "av.im10.6": "Qk9yyK05jrE", // Kubernetes Fundamentals
   "av.im10.7": "v5seOb-CrkI", // Container Security
+  "av.im8.1": "nWF5FKQIC9c", // TLS and Certificates in Depth
+  "av.im8.2": "IHtlRI7dzr0", // Nginx and Apache Configuration
+  "av.im8.3": "DlD_xbK6CN8", // Reverse Proxies and Load Balancers
+  "av.im8.5": "FVFvKlfQQVY", // Web Application Security and the OWASP Top 10
+  "av.im8.7": "aUusmlfEMV8", // Web Performance and Troubleshooting
+  "av.im8.8": "YZZ2VxtR1jI", // Web Authentication - Sessions, Cookies, JWT and OAuth
   "lang.sql.1.1": "hTsCFiTLorQ", // SQL: What Is SQL and a Database?
   "lang.sql.1.2": "mhhONIWh1mA", // SQL: SELECT and FROM: Your First Query
   "lang.sql.1.3": "7NknyDyrvdY", // SQL: WHERE: Filtering Rows

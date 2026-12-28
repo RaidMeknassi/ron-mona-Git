@@ -23,7 +23,7 @@ var RELEASE = {
   "adv-im2":  "soon",   // Windows
   "adv-im3":  "live",   // Linux
   "adv-im5":  "live",   // Active Directory
-  "adv-im8":  "soon",   // Web
+  "adv-im8":  "live",   // Web
   "adv-im10": "live",   // Virtualization and Containers
   "adv-im7":  "live",   // Databases
   "adv-im12": "live",   // Artificial Intelligence
