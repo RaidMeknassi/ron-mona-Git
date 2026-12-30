@@ -359,6 +359,13 @@ const TOOLS = [
       { title: "Nginx Basics", role: "Web and Linux Admin", color: "#4cc27a", lessons: ["What Is Nginx?", "Installing Nginx on Linux", "Server Blocks: Hosting Websites", "HTTPS with TLS Certificates"] },
       { title: "Advanced Nginx", role: "Senior Admin", color: "#009639", lessons: ["Nginx as a Reverse Proxy", "Load Balancing", "Caching and Performance", "Securing Nginx", "Reading Nginx Logs"] }
     ]},
+  { id: "iis", name: "IIS", group: "webserver", color: "#0078d4", tags: ["Web Server", "Windows", "HTTPS"],
+    desc: "Microsoft's web server built into Windows. Admins use it to host websites and web apps, secure them with HTTPS and read the logs.",
+    note: "IIS has no official certification. Practise on Windows 11 or a Windows Server virtual machine.",
+    levels: [
+      { title: "IIS Basics", role: "Getting started", color: "#38bdf8", lessons: ["What Is a Web Server? Meet IIS", "Install IIS on Windows 11 and Windows Server", "Serving Your First Website", "IIS Manager: Sites, Bindings and Default Documents", "Start, Stop, Restart and Check IIS"] },
+      { title: "IIS Administration", role: "Windows Admin", color: "#0078d4", lessons: ["Host Many Websites on One Server", "Application Pools", "Logs and Troubleshooting Common Errors", "HTTPS Certificates and Basic Hardening"] }
+    ]},
   { id: "kubernetes", name: "Kubernetes", group: "containers", color: "#326ce5", tags: ["Containers", "Orchestration", "DevOps"],
     desc: "The system that runs and manages many containers across many servers: it starts, scales and heals your applications.",
     note: "The Certified Kubernetes Administrator (CKA) exam tests these skills. Learn Docker first.",
@@ -681,7 +688,7 @@ var LEVEL52 = (function () {
 })();
 /* tools shown under a level (they also stay in the Tools section) */
 var LEVEL_TOOLS = { "l2": ["notepadpp"], "l4": ["bitwarden", "onepassword"], "im4": ["packettracer"], "im2": ["wintools"], "im8": ["apache", "xampp", "postman", "composer", "vscode"], "im10": ["virtual", "docker"], "im7": ["dbtools"], "im9": ["nmap"],
-  "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["nginx"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali", "virustotal"], "adv-dev": ["vscode", "ansible", "docker"],
+  "adv-im4": ["wireshark"], "adv-im2": ["intune"], "adv-im3": ["ansible"], "adv-im8": ["apache", "nginx", "iis"], "adv-im10": ["kubernetes"], "adv-im7": ["powerbi"], "adv-im9": ["kali", "virustotal"], "adv-dev": ["vscode", "ansible", "docker"],
   "spec-analyst": ["sentinel", "splunk", "qradar", "virustotal"], "spec-pentester": ["burp", "linpeas"] };
 /* practice labs that fit a module: shown on the module page */
 var LEVEL_LABS = { "l2": [["cmd-basics", "Windows Command Prompt Basics"], ["linux-basics", "Linux Command Line Basics"]], "l4": [["phishing-inbox", "Phishing Inbox: Report or Keep?"]], "im2": [["windows-tools", "Windows Tools: Task Manager, Services, Event Viewer"], ["ps-basics", "PowerShell Basics"], ["cmd-basics", "Windows Command Prompt Basics"]], "im5": [["ad-users", "Active Directory: Users and Groups"]], "l3": [["dnd-osi", "Build the OSI Model"], ["dnd-ports", "Match the Ports to the Services"]],
